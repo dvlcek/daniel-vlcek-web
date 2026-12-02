@@ -9,9 +9,11 @@ export function System() {
       <MarketingReveal />
       <Container className={styles.container}>
         <p className={styles.intro} data-marketing-reveal="intro">
-          See how <span>different enquiries</span> reach the right team, get a follow-up draft and update reporting.
+          See how a <span>website enquiry</span> reaches the right team, triggers a follow-up draft and updates reporting.
         </p>
-        <SystemDiagram />
+        <div className={styles.display}>
+          <SystemDiagram />
+        </div>
       </Container>
     </section>
   );

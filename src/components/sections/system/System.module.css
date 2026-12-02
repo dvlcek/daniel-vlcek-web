@@ -2,9 +2,29 @@
   background: var(--marketing-bg-light);
   color: var(--marketing-fg-light);
   padding-block: var(--marketing-section-space);
+  scroll-margin-block-start: 104px;
 }
 
 .container { width: 100%; max-width: var(--marketing-wide); margin-inline: auto; min-width: 0; }
+
+.display { width: min(100%, 1256px); margin-inline: auto; }
+
+@media (min-width: 1024px) {
+  .display::after {
+    /* Show the bottom 334 pixels of the original 2003 × 1486 monitor artwork. */
+    content: "";
+    display: block;
+    position: relative;
+    aspect-ratio: 2003 / 334;
+    margin-block-start: -1px;
+    background: url("/images/work/pro-display-xdr-workflow.webp") center bottom / 100% auto no-repeat;
+    background-image: image-set(
+      url("/images/work/pro-display-xdr-workflow.webp") 1x,
+      url("/images/work/pro-display-xdr-workflow-2x.webp") 2x
+    );
+    pointer-events: none;
+  }
+}
 
 .intro {
   max-width: 46ch;
