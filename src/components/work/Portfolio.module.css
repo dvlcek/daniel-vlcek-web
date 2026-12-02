@@ -133,7 +133,13 @@
   .editorial .meta { grid-template-columns: repeat(5, minmax(0, 1fr)); }
   .editorial .split, .editorial .intro { grid-template-columns: minmax(0, 0.9fr) minmax(0, 1fr); }
   .editorialDetails:not(.outcomes) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .editorialSection[aria-labelledby="connected-foundation-heading"] .editorialDetails {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 @media (min-width: 1280px) {
   .lifecycleSteps { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .editorialSection[aria-labelledby="connected-foundation-heading"] .editorialDetails {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
 }

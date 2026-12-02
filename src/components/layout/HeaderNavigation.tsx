@@ -1,21 +1,31 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import Link from "@/components/site/MarketingLink";
 import { usePathname } from "next/navigation";
 
 import { BrandLogo } from "@/components/ui/BrandLogo";
 import { Container } from "@/components/ui/Container";
+import styles from "./HeaderNavigation.module.css";
 
 const navigation = [
-  { label: "Work", href: "/#work", id: "work" },
   { label: "Services", href: "/services", id: "services" },
-  { label: "About", href: "/about", id: "about" },
+  { label: "Work", href: "/#work", id: "work" },
   { label: "Process", href: "/#process", id: "process" },
+  { label: "About", href: "/about", id: "about" },
 ];
+
+function subscribeToScroll(onScroll: () => void) {
+  window.addEventListener("scroll", onScroll, { passive: true });
+  return () => window.removeEventListener("scroll", onScroll);
+}
+
+const isHeaderCompact = () => window.scrollY >= 32;
+const isHeaderCompactOnServer = () => false;
 
 export function HeaderNavigation({ workHref, launch = false }: { workHref: string; launch?: boolean }) {
   const pathname = usePathname();
+  const compact = useSyncExternalStore(subscribeToScroll, isHeaderCompact, isHeaderCompactOnServer);
   const items = launch
     ? [{ label: "Services", href: "/#services", id: "services" }]
     : navigation.map(item => item.id === "work" ? { ...item, href: workHref } : item);
@@ -92,14 +102,14 @@ export function HeaderNavigation({ workHref, launch = false }: { workHref: strin
   }, [pathname]);
 
   return (
-    <header className="absolute inset-x-0 top-0 z-50">
+    <header className={styles.header} data-compact={compact}>
       <Container>
-        <div className="flex h-[82px] items-center justify-between border-b border-white/5 text-white">
+        <div className={`${styles.bar} flex items-center justify-between text-white`}>
           {/* Brand */}
           <Link
             href="/"
             className="
-              inline-flex min-h-11 items-center
+              inline-flex min-h-11 min-w-0 items-center
               text-[13px]
               font-semibold
               uppercase
@@ -110,7 +120,7 @@ export function HeaderNavigation({ workHref, launch = false }: { workHref: strin
               hover:opacity-75
             "
           >
-            <BrandLogo className="w-32 sm:w-36" />
+            <BrandLogo className="w-32 max-w-full sm:w-36" />
           </Link>
 
           {/* Navigation */}
@@ -128,6 +138,7 @@ export function HeaderNavigation({ workHref, launch = false }: { workHref: strin
                   href={item.href}
                   aria-current={current}
                   className={`
+                    ${styles.barLink}
                     group
                     relative
                     py-2
@@ -167,25 +178,26 @@ export function HeaderNavigation({ workHref, launch = false }: { workHref: strin
             })}
           </nav>
 
-          <div className="flex items-center gap-2">
+          <div className="flex shrink-0 items-center gap-2">
           <button
             ref={menuButtonRef}
             type="button"
+            aria-label="Open menu"
             aria-expanded={menuOpen}
             aria-controls="mobile-navigation"
             aria-haspopup="dialog"
             onClick={() => setMenuOpen(true)}
-            className="min-h-11 px-2 text-xs text-white lg:hidden focus-visible:outline-2 focus-visible:outline-[var(--accent)]"
+            className={`${styles.menuButton} lg:hidden`}
           >
-            Menu
+            <span aria-hidden="true" className={styles.menuIcon} />
           </button>
           {/* CTA */}
           <Link
             href="/contact" data-contact-source="header"
             aria-current={pathname === "/contact" ? "page" : undefined}
-            className={`button-secondary
+            className={`${styles.barLink} button-secondary
               group
-              flex
+              hidden lg:flex
               min-h-11
               items-center
               gap-2 sm:gap-4
@@ -201,8 +213,7 @@ export function HeaderNavigation({ workHref, launch = false }: { workHref: strin
               ${pathname === "/" ? "marketing-acrylic" : ""}
             `}
           >
-            <span className="lg:hidden">Book a call</span>
-            <span className="hidden lg:inline">Book a strategy call</span>
+            <span>Book a strategy call</span>
 
             <span
               aria-hidden="true"
@@ -218,7 +229,7 @@ export function HeaderNavigation({ workHref, launch = false }: { workHref: strin
         ref={menuRef}
         id="mobile-navigation"
         aria-label="Mobile navigation"
-        onCancel={() => setMenuOpen(false)}
+        onCancel={(event) => { event.preventDefault(); setMenuOpen(false); }}
         onClose={() => setMenuOpen(false)}
         onKeyDown={(event) => {
           if (event.key !== "Tab") return;
@@ -232,20 +243,22 @@ export function HeaderNavigation({ workHref, launch = false }: { workHref: strin
           }
         }}
         onClick={(event) => { if (event.target === event.currentTarget) setMenuOpen(false); }}
-        className="fixed inset-0 m-0 h-dvh max-h-none w-full max-w-none border-0 bg-[#020608] p-0 text-white backdrop:bg-black/60 lg:hidden"
+        className={`${styles.menu} lg:hidden`}
       >
-        <Container>
-          <div className="flex h-[82px] items-center justify-between border-b border-white/5">
+        <div className={styles.menuPanel}>
+          <div className={styles.menuHeader}>
             <BrandLogo className="w-32 sm:w-36" />
-            <button type="button" onClick={() => setMenuOpen(false)} className="min-h-11 px-2 text-sm focus-visible:outline-2 focus-visible:outline-[var(--accent)]">Close menu</button>
+            <button type="button" aria-label="Close menu" onClick={() => setMenuOpen(false)} className={styles.menuButton}>
+              <span aria-hidden="true" className={`${styles.menuIcon} ${styles.closeIcon}`} />
+            </button>
           </div>
-          <nav aria-label="Mobile sections" className="flex flex-col gap-3 py-8">
+          <nav aria-label="Mobile sections" className={styles.menuLinks}>
             {items.map((item) => (
-              <Link key={item.id} href={item.href} aria-current={currentFor(item)} style={currentFor(item) ? { color: "#FF8054" } : undefined} onClick={() => setMenuOpen(false)} className="min-h-11 py-3 nav-text aria-[current=page]:text-[#FF8054] aria-[current=location]:text-[#FF8054] focus-visible:outline-2 focus-visible:outline-[var(--accent)]">{item.label}</Link>
+              <Link key={item.id} href={item.href} aria-current={currentFor(item)} onClick={() => setMenuOpen(false)}>{item.label}</Link>
             ))}
-            <Link href="/contact" data-contact-source="header" aria-current={pathname === "/contact" ? "page" : undefined} onClick={() => setMenuOpen(false)} className="min-h-11 py-3 nav-text text-[var(--accent)] focus-visible:outline-2 focus-visible:outline-[var(--accent)]">Book a strategy call</Link>
+            <Link href="/contact" data-contact-source="header" aria-current={pathname === "/contact" ? "page" : undefined} onClick={() => setMenuOpen(false)}>Book a strategy call</Link>
           </nav>
-        </Container>
+        </div>
       </dialog>
     </header>
   );

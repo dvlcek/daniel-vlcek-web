@@ -9,7 +9,7 @@ const focusClass = "rounded-sm focus-visible:outline-2 focus-visible:outline-off
 
 export function ContactPage() {
   return (
-    <main className="bg-[#020609] text-white">
+    <main id="main-content" tabIndex={-1} className="bg-[#020609] text-white">
       <header className="border-b border-white/[0.08]">
         <Container>
           <div className="flex min-h-[76px] items-center justify-between gap-4">

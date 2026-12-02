@@ -5,6 +5,8 @@ import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { Container } from "@/components/ui/Container";
 import { ServiceContactLink, ServiceNextStep } from "@/components/services/ServicePage";
+import { miniSklady } from "@/content/mini-sklady";
+import { getPublishedProject, pokracujStudio } from "@/content/projects";
 import { services } from "@/content/services";
 import { pageMetadata } from "@/lib/metadata";
 import styles from "@/components/services/ServicesOverview.module.css";
@@ -47,10 +49,7 @@ const process = [
   { title: "Launch & handover", description: "We verify the agreed requirements and clarify ownership, operation and any further improvements." },
 ];
 
-const projects = [
-  { name: "Mini Sklady", image: "/images/work/mini-sklady.webp", href: "/work/mini-sklady" },
-  { name: "Pokracuj Studio", image: "/images/work/pokracuj-studio.webp", href: "/work/pokracuj-studio" },
-];
+const projects = [miniSklady, pokracujStudio];
 
 const questions = [
   { question: "What if I don't know which service I need?", answer: "Describe the problem, who it affects and the tools you use. The discovery call helps us decide whether a website, a dedicated application or an integration is the right starting point." },
@@ -166,14 +165,23 @@ export default function Services() {
               <Link href="/work" className={styles.textLink}>View all work <ArrowUpRight size={18} aria-hidden="true" /></Link>
             </div>
             <div className={styles.projects}>
-              {projects.map(project => (
-                <article key={project.href} data-marketing-reveal="project">
-                  <Link href={project.href} className={styles.projectLink}>
-                    <div className={`${styles.visual} ${styles.projectVisual}`}><Image src={project.image} alt="" fill sizes="(min-width: 1440px) 600px, (min-width: 768px) 45vw, 90vw" className={styles.image} /></div>
-                    <div className={styles.projectLabel}><h3>{project.name}</h3><ArrowUpRight size={20} aria-hidden="true" /></div>
-                  </Link>
-                </article>
-              ))}
+              {projects.map(project => {
+                const href = getPublishedProject(project.slug) ? `/work/${project.slug}` : null;
+                const card = <>
+                  <div className={`${styles.visual} ${styles.projectVisual}`}>
+                    <Image src={project.media[0].src} alt="" fill sizes="(min-width: 1440px) 600px, (min-width: 768px) 45vw, 90vw" className={styles.image} />
+                  </div>
+                  <div className={styles.projectLabel}>
+                    <h3>{project.name}</h3>
+                    {href ? <ArrowUpRight size={20} aria-hidden="true" /> : null}
+                  </div>
+                </>;
+                return (
+                  <article key={project.slug} data-marketing-reveal="project">
+                    {href ? <Link href={href} className={styles.projectLink}>{card}</Link> : card}
+                  </article>
+                );
+              })}
             </div>
           </Container>
         </section>
