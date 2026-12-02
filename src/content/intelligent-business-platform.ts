@@ -1,5 +1,12 @@
 import type { EditorialProject } from "./projects";
 
+export const platformHighlights = [
+  { title: "Turn enquiries into projects", description: "Track leads in the CRM and link qualified clients to their projects." },
+  { title: "Keep delivery on track", description: "Assign tasks and owners, set deadlines and track milestones." },
+  { title: "Spot what needs attention", description: "See active projects, upcoming deadlines and recent activity in one overview." },
+  { title: "Give clients their own space", description: "Share updates and deliverables in the client portal, and let clients submit requests." },
+] satisfies NonNullable<EditorialProject["editorial"]["sections"][number]["capabilities"]>;
+
 /** Public-facing editorial copy only. No private business records. */
 export const intelligentBusinessPlatform: EditorialProject = {
   slug: "intelligent-business-platform",
@@ -16,8 +23,8 @@ export const intelligentBusinessPlatform: EditorialProject = {
   industry: "Cross-industry business operations",
   projectType: "Modular Business Software",
   scope: "CRM, Operations, Business Intelligence & Automation",
-  headline: "Your business. Fully connected.",
-  introduction: "A modular business platform designed to connect customers, sales, projects and operations — creating a foundation for smarter decisions, tailored automation and sustainable growth.",
+  headline: "From first contact to finished project.",
+  introduction: "Track enquiries, coordinate delivery and share progress with clients in one workspace.",
   summary: "A connected business platform bringing together customer management, operational workflows and business intelligence.",
   description: "A custom-built business platform designed to centralize customer relationships, sales, projects and operational data. Its modular architecture provides a foundation for tailored automation, industry-specific analytics and AI-assisted decision-making.",
   seo: {
@@ -41,29 +48,21 @@ export const intelligentBusinessPlatform: EditorialProject = {
   editorial: {
     sections: [
       {
+        id: "connected-foundation",
+        label: "What the platform does",
+        heading: "Run sales and delivery in one place.",
+        paragraphs: [
+          "The current build connects CRM, project delivery and client collaboration. Each qualified lead can become a client record tied to the work your team delivers.",
+        ],
+        capabilities: platformHighlights,
+      },
+      {
         id: "business-challenge",
         label: "The challenge",
         heading: "A growing business shouldn't mean growing complexity.",
         paragraphs: [
           "As businesses grow, customer information, projects, financial records and operational knowledge often end up in disconnected tools. Teams spend time collecting information instead of acting on it.",
           "The challenge is not necessarily a lack of software. It is the lack of connection between the systems a company already depends on. The Intelligent Business Platform explores a different approach: building a digital foundation around the way a business actually operates.",
-        ],
-      },
-      {
-        id: "connected-foundation",
-        label: "The foundation",
-        heading: "One platform. A connected business.",
-        paragraphs: [
-          "The platform is an independent software project in active development. Its current foundation brings customer relationships, project execution and operational oversight into a shared environment.",
-          "The aim is not to force companies into a rigid software product. A modular foundation can be adapted to different processes, priorities and growth ambitions. More advanced intelligence and integrations are part of its development direction.",
-        ],
-        capabilities: [
-          { title: "Customer relationships", description: "Lead management, customer records and connected projects form the foundation of the CRM." },
-          { title: "Business operations", description: "Projects, tasks, milestones and responsibilities connect planning with execution." },
-          { title: "Operational visibility", description: "A central overview brings active work, deadlines and items needing attention together." },
-          { title: "Controlled collaboration", description: "Role-based access and a client portal foundation support separate staff and customer experiences." },
-          { title: "Connected infrastructure — direction", description: "Tailored integrations can connect websites, e-commerce, financial software and internal tools." },
-          { title: "Intelligent assistance — direction", description: "Industry-specific analytics and AI-assisted workflows are planned extensions of the operational foundation." },
         ],
       },
       {

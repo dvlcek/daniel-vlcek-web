@@ -1,5 +1,6 @@
 import { Header } from "@/components/layout/Header";
 import { Hero } from "@/components/sections/hero/Hero";
+import { BusinessValue } from "@/components/sections/business-value/BusinessValue";
 import { System } from "@/components/sections/system/System";
 import { WhatIBuild } from "@/components/sections/build/WhatIBuild";
 import { SelectedWork } from "@/components/sections/work/SelectedWork";
@@ -15,6 +16,7 @@ export function HomePageContent() {
       <Header />
       <main id="main-content" tabIndex={-1}>
         <div className="relative"><Hero /></div>
+        <BusinessValue />
         <WhatIBuild />
         <SelectedWork />
         <System />

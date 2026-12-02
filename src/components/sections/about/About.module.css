@@ -117,10 +117,6 @@
 }
 
 .eyebrow {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-
   margin: 0 0 16px;
   color: var(--about-muted);
 
@@ -128,14 +124,6 @@
   font-size: var(--marketing-type-eyebrow);
   font-weight: 600;
   letter-spacing: var(--marketing-eyebrow-tracking);
-}
-
-.eyebrow::before {
-  content: "";
-  width: 28px;
-  height: 1px;
-  flex-shrink: 0;
-  background: var(--about-accent);
 }
 
 .heading {

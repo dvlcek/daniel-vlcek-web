@@ -141,3 +141,5 @@ export const services = [
     ],
   },
 ] as const satisfies readonly Service[];
+
+export type ServiceSlug = (typeof services)[number]["slug"];

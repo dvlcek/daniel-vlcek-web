@@ -57,7 +57,7 @@ export function WhyWorkWithDaniel() {
           <div className={styles.content}>
             <header data-marketing-reveal="intro">
               <p className={styles.eyebrow}>
-                About Daniel
+                About me
               </p>
 
               <h2
@@ -82,11 +82,10 @@ export function WhyWorkWithDaniel() {
               </p>
 
               <p>
-                I want to understand how your business works,
-                where you want to go and what&apos;s holding
-                you back. I ask questions, challenge ideas
-                when it makes sense and value honest
-                conversations.
+                I start by understanding how your business works,
+                where you want to go and what&apos;s getting in the way.
+                I ask questions, challenge assumptions and look for
+                ways to make the whole workflow easier.
               </p>
 
               <p>

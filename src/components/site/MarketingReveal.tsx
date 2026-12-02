@@ -8,6 +8,8 @@ const presets = {
   heading: { y: 14, opacity: .74, duration: 620 },
   subheading: { y: 7, opacity: .88, duration: 440 },
   intro: { y: 8, opacity: .88, duration: 480 },
+  value: { y: 8, opacity: .88, duration: 420 },
+  service: { y: 11, opacity: .89, duration: 540 },
   project: { y: 10, opacity: .86, duration: 560 },
   portrait: { y: 10, opacity: .87, duration: 640 },
   step: { y: 7, opacity: .9, duration: 460 },
@@ -29,7 +31,8 @@ export function MarketingSiteMotion({ pathname, coverRef }: {
 }) {
   useEffect(() => {
     if (!pathname || !isMarketingPath(pathname) || typeof IntersectionObserver === "undefined" ||
-        typeof MutationObserver === "undefined" || typeof Element.prototype.animate !== "function") return;
+        typeof MutationObserver === "undefined" || typeof Element.prototype.animate !== "function" ||
+        typeof Element.prototype.getAnimations !== "function") return;
     const completed = new WeakSet<HTMLElement>();
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
     const mobile = window.matchMedia("(max-width: 767px)");
@@ -68,9 +71,28 @@ export function MarketingSiteMotion({ pathname, coverRef }: {
         { opacity: opacity * preset.opacity, ...(canMove ? { translate: `0 ${y}px` } : {}) },
         { opacity, ...(canMove ? { translate: '0 0' } : {}) },
       ];
-      const animation = el.animate(frames, { duration: mobile.matches ? Math.min(preset.duration, 480) : preset.duration, easing: ease });
+      const isService = key === "service";
+      const delay = (key === "value" || (isService && !mobile.matches))
+        ? Number(el.dataset.marketingRevealDelay) || 0 : 0;
+      const animation = el.animate(frames, {
+        duration: mobile.matches && !isService ? Math.min(preset.duration, 480) : preset.duration,
+        easing: ease,
+        ...(delay ? { delay, fill: "backwards" } : {}),
+      });
       active.set(el, animation);
-      const forget = () => { if (active.get(el) === animation) active.delete(el); };
+      if (isService) {
+        el.style.setProperty("--service-motion-delay", `${delay}ms`);
+        el.setAttribute("data-service-revealing", "");
+        observer?.observe(el);
+      }
+      const forget = () => {
+        if (active.get(el) === animation) active.delete(el);
+        if (isService) {
+          observer?.unobserve(el);
+          el.removeAttribute("data-service-revealing");
+          el.style.removeProperty("--service-motion-delay");
+        }
+      };
       animation.onfinish = forget; animation.oncancel = forget;
     }
     function enter(el: HTMLElement, key: Preset) {
@@ -135,6 +157,7 @@ export function MarketingSiteMotion({ pathname, coverRef }: {
         for (const entry of entries) {
           const el = entry.target as HTMLElement, key = pending.get(el);
           if (entry.isIntersecting && key) enter(el, key);
+          if (!entry.isIntersecting && el.hasAttribute("data-service-revealing")) active.get(el)?.cancel();
         }
       }, { threshold: 0, rootMargin: '0px 0px -5% 0px' });
       schedule();

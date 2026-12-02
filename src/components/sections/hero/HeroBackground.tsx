@@ -6,13 +6,12 @@ import {
   motion,
   useScroll,
   useTransform,
-  useReducedMotion,
 } from "motion/react";
 
 import { useRef } from "react";
+import styles from "./Hero.module.css";
 
 export function HeroBackground() {
-  const reduceMotion = useReducedMotion();
   const backgroundRef = useRef<HTMLDivElement>(null);
 
   const { scrollYProgress } = useScroll({
@@ -82,54 +81,38 @@ export function HeroBackground() {
           absolute
           inset-0
           will-change-transform
+          motion-reduce:will-change-auto
+          motion-reduce:[transform:translateY(-18px)]!
+          motion-reduce:opacity-100!
+          motion-reduce:filter-none!
         "
         style={{
-          scale: reduceMotion ? 1 : scale,
-          y: reduceMotion ? -18 : y,
-          opacity: reduceMotion ? 1 : opacity,
-          filter: reduceMotion ? "blur(0px)" : blur,
+          scale,
+          y,
+          opacity,
+          filter: blur,
           transformOrigin: "50% 66%",
         }}
       >
-        {/* ===================================================
-            MOBILE
-        =================================================== */}
-        <Image
-          src="/images/hero/pp.jpg"
-          alt=""
-          fill
-          priority
-          draggable={false}
-          sizes="100vw"
-          className="
-            select-none
-            object-contain
-            object-center
-            translate-y-[13vh]
-            scale-[1]
-            md:hidden
-          "
-        />
-
-        {/* ===================================================
-            DESKTOP
-        =================================================== */}
-        <Image
-          src="/images/hero/pp.jpg"
-          alt=""
-          fill
-          priority
-          draggable={false}
-          sizes="100vw"
-          className="
-            hidden
-            select-none
-            object-cover
-            object-[center_8%]
-            scale-[0.88]
-            md:block
-          "
-        />
+        <div className={styles.planet}>
+          <Image
+            src="/images/hero/pp.jpg"
+            alt=""
+            fill
+            preload
+            draggable={false}
+            sizes="(max-width: 767px) 166vw, 100vw"
+            className="
+              select-none
+              object-contain
+              object-center
+              md:object-cover
+              md:object-[center_8%]
+              md:translate-y-0
+              md:scale-[0.88]
+            "
+          />
+        </div>
       </motion.div>
 
       {/* =====================================================
@@ -161,7 +144,8 @@ export function HeroBackground() {
           It only lowers the contrast of Earth beneath text.
       ===================================================== */}
       <div
-        className="
+        className={`
+          ${styles.copyShade}
           absolute
           left-1/2
           top-[15%]
@@ -171,7 +155,7 @@ export function HeroBackground() {
           -translate-x-1/2
           rounded-full
           blur-[32px]
-        "
+        `}
         style={{
           background: `
             radial-gradient(

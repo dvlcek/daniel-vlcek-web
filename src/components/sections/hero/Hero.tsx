@@ -3,6 +3,7 @@ import Image from "next/image";
 
 import { HeroBackground } from "@/components/sections/hero/HeroBackground";
 import { Container } from "@/components/ui/Container";
+import styles from "./Hero.module.css";
 
 /* =========================================================
    TECHNOLOGY LOGOS
@@ -54,7 +55,7 @@ export function Hero({
         relative
         isolate
         flex
-        min-h-[100svh]
+        md:min-h-[100svh]
         flex-col
         overflow-hidden
         bg-[#020609]
@@ -78,24 +79,26 @@ export function Hero({
         "
       >
         <div
-          className="
+          className={`
+            ${styles.content}
             mx-auto
             w-full
             max-w-[960px]
             pb-[clamp(3rem,8svh,6rem)]
             pt-[clamp(8rem,20svh,13rem)]
             text-center
-          "
+          `}
         >
           {/* Positioning */}
 
           <p
-            className="
+            className={`
+              ${styles.eyebrow}
               eyebrow
               mb-6
               text-white/75
               sm:mb-7
-            "
+            `}
           >
             Software Developer &amp; Automation Architect
           </p>
@@ -104,17 +107,21 @@ export function Hero({
 
           <h1
             id="hero-heading"
-            className="display-heading text-balance"
+            className={`display-heading text-balance ${styles.heading}`}
             style={{
               textShadow:
                 "0 4px 20px rgba(0,0,0,0.72), 0 16px 56px rgba(0,0,0,0.52)",
             }}
           >
-            Build the next version
+            Build the next
+            <br className="md:hidden" />
+            {" "}version
 
             <br className="hidden md:block" />
 
-            {" "}of{" "}
+            {" "}of
+            <br className="md:hidden" />
+            {" "}
 
             <span className="text-[var(--marketing-accent)]">
               your business.
@@ -124,28 +131,28 @@ export function Hero({
           {/* Supporting copy */}
 
           <p
-            className="
+            className={`
+              ${styles.copy}
               section-copy
               intro-gap
               mx-auto
               max-w-[650px]
               text-pretty
               text-white/70
-            "
+            `}
             style={{
               textShadow:
                 "0 3px 16px rgba(0,0,0,0.82)",
             }}
           >
-             High-performance websites, custom software and
-intelligent automation. Built for businesses
-ready to scale.
+             Custom software, high-performance websites and intelligent automation that help your business operate smarter, move faster and scale.
           </p>
 
           {/* Primary actions */}
 
           <div
-            className="
+            className={`
+              ${styles.actions}
               action-gap
               flex
               flex-col
@@ -153,7 +160,7 @@ ready to scale.
               justify-center
               gap-3
               sm:flex-row
-            "
+            `}
           >
             <Link
               href="/contact"
@@ -208,14 +215,15 @@ ready to scale.
       ================================================== */}
 
       <div
-        className="
+        className={`
+          ${styles.technology}
           relative
           z-20
           mt-auto
           pb-7
           pt-6
           sm:pb-8
-        "
+        `}
       >
         {/* Background transition */}
 
@@ -259,13 +267,14 @@ ready to scale.
             {/* Label */}
 
             <p
-              className="
+              className={`
+                ${styles.technologyLabel}
                 eyebrow
                 mb-5
                 text-center
                 text-white/60
                 sm:mb-6
-              "
+              `}
             >
               Technologies I build with
             </p>
@@ -274,7 +283,8 @@ ready to scale.
 
             <ul
               aria-label="Technologies I build with"
-              className="
+              className={`
+                ${styles.logos}
                 mx-auto
                 flex
                 max-w-[900px]
@@ -286,7 +296,7 @@ ready to scale.
                 sm:gap-x-12
                 lg:flex-nowrap
                 lg:justify-between
-              "
+              `}
             >
               {technologies.map((technology) => (
                 <li

@@ -18,31 +18,18 @@ export function FinalCTA() {
         <div className={styles.layout}>
           <div className={styles.content} data-marketing-reveal="closing">
 
-            {/* Editorial introduction */}
-
-            <p className={styles.eyebrow}>
-              Your next step
-            </p>
-
             <h2
               id="closing-heading"
               className={`section-heading ${styles.heading}`}
             >
-              <span>Your vision.</span>
-
-              <span>
-                Our next{" "}
-                <em>challenge.</em>
-              </span>
+              Let&apos;s talk about{" "}
+              <span>what you need.</span>
             </h2>
 
             <p className={styles.description}>
-              Whether you have a clear vision or simply
-              know something could work better,
-              let&apos;s explore what&apos;s possible together.
+              Tell me what you want to build or what keeps slowing your team
+              down. We&apos;ll use the call to work out where to start.
             </p>
-
-            {/* Contact actions */}
 
             <div className={styles.actions}>
               <Link
@@ -50,7 +37,7 @@ export function FinalCTA() {
                 data-contact-source="final-cta"
                 className={styles.primary}
               >
-                <span>Book a strategy call</span>
+                <span>Book a free 30-minute call</span>
 
                 <ArrowRight
                   size={18}
@@ -67,21 +54,9 @@ export function FinalCTA() {
               </a>
             </div>
 
-            {/* Booking information */}
-
-            <p className={styles.bookingInfo}>
-              30 minutes
-              <span aria-hidden="true">·</span>
-              Free
-              <span aria-hidden="true">·</span>
-              No commitment
-            </p>
-
           </div>
         </div>
       </Container>
-
-      {/* Cinematic background */}
 
       <div
         className={styles.visual}

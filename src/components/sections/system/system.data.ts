@@ -1,21 +1,36 @@
 export const workflowStages = [
-  { id: "website", title: "Website", subtitle: "Customer experience", event: "New enquiry received" },
-  { id: "crm", title: "CRM", subtitle: "Customer data", event: "Lead created automatically" },
-  { id: "automation", title: "Automation", subtitle: "Connected workflows", event: "Follow-up prepared" },
-  { id: "analytics", title: "Analytics", subtitle: "Business intelligence", event: "Business data updated" },
+  { id: "website", title: "Website", progress: "Receiving a website enquiry…" },
+  { id: "crm", title: "CRM", progress: "Matching the contact and routing the enquiry…" },
+  { id: "automation", title: "Automation", progress: "Drafting a reply and preparing a sales task…" },
+  { id: "analytics", title: "Analytics", progress: "Updating totals by project and campaign…" },
 ] as const;
 
-export type WorkflowStep = 0 | 1 | 2 | 3 | 4;
-// Ready, enquiry, CRM, automation, completed. Total cycle: 8.4 seconds.
-export const stepDurations = [900, 1500, 1500, 1500, 3000] as const;
-export const sampleEnquiries = 128;
-export const sampleContacts = [
-  { initials: "SN", name: "Studio North", status: "Qualified" },
-  { initials: "AC", name: "Example Co.", status: "Active client" },
-] as const;
+export const initialEnquiryCount = 128;
+export const knownContactEmails = ["maya@northline.example"];
 
-export const benefits = [
-  { title: "Less manual work", description: "Let routine tasks run automatically." },
-  { title: "Connected operations", description: "Keep information moving between tools." },
-  { title: "Built to scale", description: "Extend your systems as your business grows." },
+export const sampleEnquiries = [
+  {
+    name: "Maya Reed",
+    email: "maya@northline.example",
+    project: "Website redesign",
+    budget: "€5,000–€8,000",
+    timeline: "Within 6 weeks",
+    source: "Partner campaign",
+    team: "Web projects",
+    task: "Confirm page scope and availability",
+    projectCount: 18,
+    sourceCount: 7,
+  },
+  {
+    name: "Noah Chen",
+    email: "noah@cedarworks.example",
+    project: "CRM integration",
+    budget: "€9,000–€14,000",
+    timeline: "Within 10 weeks",
+    source: "Organic search",
+    team: "Automation",
+    task: "Review CRM and accounting tools",
+    projectCount: 11,
+    sourceCount: 23,
+  },
 ] as const;

@@ -1,0 +1,15 @@
+.artwork {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1.4;
+  margin: 0;
+  overflow: clip;
+  align-self: start;
+  border: 1px solid var(--marketing-line-light);
+  border-radius: var(--marketing-radius-image);
+  background: #eae5dd;
+}
+
+.image {
+  object-fit: cover;
+}

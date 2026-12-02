@@ -6,14 +6,12 @@ import { processSteps } from "./process.data";
 import styles from "./Process.module.css";
 
 export function Process() {
-
   return (
     <section id="process" aria-labelledby="process-heading" className={styles.section}>
       <MarketingReveal />
       <Container className={styles.container}>
         <header className={styles.header} data-marketing-reveal="intro">
           <div>
-            <p className={styles.eyebrow}>How we work</p>
             <h2 id="process-heading" className={`section-heading ${styles.heading}`}>
               Built with purpose.<br />
               <span>Designed for the long run.</span>
@@ -25,8 +23,13 @@ export function Process() {
         </header>
 
         <ol className={styles.steps} role="list">
-          {processSteps.map((step, index) => (
-            <li key={step.number} className={styles.step} data-marketing-reveal="step" data-partnership={index === processSteps.length - 1}>
+          {processSteps.map((step) => (
+            <li key={step.number} className={styles.step} data-marketing-reveal="step">
+              <div className={styles.diagram} aria-hidden="true">
+                <step.from size={32} strokeWidth={1.4} />
+                <ArrowRight size={18} strokeWidth={1.4} className={styles.diagramArrow} />
+                <step.to size={32} strokeWidth={1.4} className={styles.diagramResult} />
+              </div>
               <span className={styles.number} aria-hidden="true">{step.number}</span>
               <div className={styles.stepBody}>
                 <h3 className={styles.stepTitle}>{step.title}</h3>

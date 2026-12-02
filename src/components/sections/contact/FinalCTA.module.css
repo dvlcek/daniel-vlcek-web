@@ -27,7 +27,7 @@
 
   width: 100%;
   max-width: var(--marketing-container);
-  min-height: clamp(540px, 42vw, 620px);
+  min-height: clamp(460px, 37vw, 560px);
 
   margin-inline: auto;
   padding-block: var(--marketing-section-space-large);
@@ -48,33 +48,6 @@
   min-width: 0;
 }
 
-/* Eyebrow */
-
-.eyebrow {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-
-  margin: 0 0 22px;
-
-  color: var(--cta-muted);
-
-  font-size: var(--marketing-type-eyebrow);
-  font-weight: 600;
-  letter-spacing: var(--marketing-eyebrow-tracking);
-  text-transform: uppercase;
-}
-
-.eyebrow::before {
-  content: "";
-
-  width: 28px;
-  height: 1px;
-  flex-shrink: 0;
-
-  background: var(--cta-accent);
-}
-
 /* Hero headline */
 
 .heading {
@@ -91,11 +64,6 @@
 
 .heading > span {
   display: block;
-}
-
-.heading em {
-  color: var(--cta-accent);
-  font-style: normal;
 }
 
 /* Supporting text */
@@ -182,27 +150,6 @@
   outline: 2px solid var(--cta-accent);
   outline-offset: 5px;
   border-radius: 2px;
-}
-
-/* Booking reassurance */
-
-.bookingInfo {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 8px;
-
-  margin: 15px 0 0;
-
-  color: #a1acb5;
-
-  font-size: .8125rem;
-  font-weight: 400;
-  line-height: 1.5;
-}
-
-.bookingInfo span {
-  color: #77838d;
 }
 
 /* Cinematic Earth visual */
@@ -300,7 +247,7 @@
 
 @media (max-width: 1023px) {
   .container {
-    min-height: 520px;
+    min-height: 460px;
   }
 
   .content {
@@ -354,10 +301,6 @@
     max-width: none;
   }
 
-  .eyebrow {
-    margin-bottom: 18px;
-  }
-
   .heading {
     font-size: var(--marketing-type-closing);
     line-height: 1.08;
@@ -379,11 +322,6 @@
 
   .primary {
     min-height: var(--marketing-button-height);
-  }
-
-  .bookingInfo {
-    margin-top: 12px;
-    font-size: .75rem;
   }
 
   /* Earth sits below the content on mobile */
