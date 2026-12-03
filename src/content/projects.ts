@@ -1,6 +1,7 @@
 import { miniSklady } from "./mini-sklady";
 import { pokracujStudio } from "./pokracuj-studio";
 import { intelligentBusinessPlatform } from "./intelligent-business-platform";
+import { aiAutomationSystems } from "./ai-automation-systems";
 
 export type ProjectMedia = {
   src: string;
@@ -45,6 +46,7 @@ export type EditorialProject = CaseStudy & {
     sections: {
       id: string;
       label: string;
+      navDescription?: string;
       heading: string;
       paragraphs: string[];
       capabilities?: ProjectDetail[];
@@ -52,9 +54,8 @@ export type EditorialProject = CaseStudy & {
       workflow?: ProjectDetail[];
       outcomes?: ProjectDetail[];
     }[];
-    closing: string;
     relatedSlugs: string[];
-    cta: { heading: string; subheading: string; description: string; primary: string; secondary: string };
+    cta: { heading: string; subheading?: string; description: string; primary: string; secondary: string };
   };
 };
 
@@ -158,8 +159,11 @@ export const vlkoMotion: PortfolioListing = {
   media: [],
 };
 
-export const homepageProjects = [intelligentBusinessPlatform, miniSklady, pokracujStudio] as const;
-export const projects: readonly (PublicCaseStudy | PortfolioListing)[] = [...homepageProjects, financeos, vlkoMotion];
+// Public overview curation is independent of permission to open a full case study.
+export const portfolioProjects = [miniSklady, pokracujStudio, aiAutomationSystems, intelligentBusinessPlatform] as const;
+const [mini, studio, automation, platform] = portfolioProjects;
+export const homepageProjects = [mini, studio, platform, automation] as const;
+export const projects: readonly (PublicCaseStudy | PortfolioListing)[] = [...portfolioProjects, financeos, vlkoMotion];
 
 export function isPublishedProject(project: PublicCaseStudy | PortfolioListing): project is PublicCaseStudy {
   return project.status === "published"
@@ -182,31 +186,28 @@ export function getPublishedProject(slug: string): PublicCaseStudy | undefined {
   return getPublishedProjects().find(project => project.slug === slug);
 }
 
-// Explicit development-only review of this one draft. Never alters publication,
-// sitemap, approved media, or other drafts. Bind the dev server to loopback.
-export function getPlatformDraftForReview(): EditorialProject | undefined {
+// The Platform draft is opt-in for local review. Bind the dev server to loopback.
+export function getWorkDraftsForReview(): EditorialProject[] {
   return process.env.NODE_ENV === "development"
     && process.env.WORK_PLATFORM_PREVIEW === "1"
     && intelligentBusinessPlatform.status === "draft"
-    ? intelligentBusinessPlatform
-    : undefined;
+    ? [intelligentBusinessPlatform]
+    : [];
 }
 
 export function getWorkReviewProject(slug: string): PublicCaseStudy | undefined {
   const published = getPublishedProject(slug);
   if (published) return published;
-  const draft = getPlatformDraftForReview();
-  return draft?.slug === slug ? draft : undefined;
+  return getWorkDraftsForReview().find(draft => draft.slug === slug);
 }
 
 export function getWorkProjectHref(project: PublicCaseStudy | PortfolioListing): string | undefined {
   if (isPublishedProject(project)) return `/work/${project.slug}`;
-  const draft = getPlatformDraftForReview();
-  return draft?.slug === project.slug ? `/work/${project.slug}` : undefined;
+  return getWorkDraftsForReview().some(draft => draft.slug === project.slug) ? `/work/${project.slug}` : undefined;
 }
 
 export function getPortfolioEntries() {
-  return projects.map(project => ({
+  return portfolioProjects.map(project => ({
     project,
     href: getWorkProjectHref(project),
   }));

@@ -1,8 +1,8 @@
-import { MarketingPageTransition } from "@/components/site/MarketingPageTransition";
 import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
 import { Geist } from "next/font/google";
 
+import { MarketingPageTransition } from "@/components/site/MarketingPageTransition";
 import { PrivacyProvider } from "@/components/site/PrivacyProvider";
 
 import { ConsoleEasterEgg } from "@/components/site/ConsoleEasterEgg";
@@ -36,6 +36,7 @@ export const metadata: Metadata = {
   description: siteConfig.description,
 
   applicationName: siteConfig.name,
+  manifest: "/manifest.webmanifest",
 
   authors: [
     {
@@ -111,26 +112,20 @@ export default function RootLayout({
   children: ReactNode;
 }>) {
   return (
-    <html lang="en" className={geist.variable}>
+    <html lang="en" className={geist.variable} data-scroll-behavior="smooth">
       <head>
-        <link
-          rel="alternate"
-          type="text/markdown"
-          href="/index.md"
-        />
-
         <link
           rel="describedby"
           href="/llms.txt"
         />
       </head>
 
-      <body>
+      <body suppressHydrationWarning>
+        <a href="#main-content" className="skip-link">Skip to main content</a>
         <ConsoleEasterEgg />
 
         <PrivacyProvider>{children}</PrivacyProvider>
         <MarketingPageTransition />
-
       </body>
     </html>
   );

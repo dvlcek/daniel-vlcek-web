@@ -1,79 +1,139 @@
+import Image from "next/image";
+import { ClipboardCheck, MessageCircle, Wrench } from "lucide-react";
 import Link from "@/components/site/MarketingLink";
-import { ArrowRight } from "lucide-react";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { Container } from "@/components/ui/Container";
 import { about } from "@/content/about";
-import { getPortfolioNavigation } from "@/lib/portfolio-navigation";
+import { getPublishedProject } from "@/content/projects";
+import { DanielPortrait } from "./DanielPortrait";
 import styles from "./AboutPage.module.css";
 
+const collaborationIcons = [MessageCircle, ClipboardCheck, Wrench] as const;
+
 function ContactLink() {
-  return <Link href="/contact" data-contact-source="about" className={`button-primary button-size button-text ${styles.primary}`}>Book a discovery call<ArrowRight size={17} aria-hidden="true" className="button-arrow shrink-0" /></Link>;
+  return (
+    <Link href="/contact#booking" data-contact-source="about" className={`button-primary button-size button-text ${styles.primary}`}>
+      Book a discovery call
+    </Link>
+  );
 }
 
 export function AboutPage() {
-  const { workHref } = getPortfolioNavigation();
+  const project = getPublishedProject("mini-sklady");
+  const projectImage = project?.media[0];
+
   return (
     <>
-      <Header />
+      <Header showBookingArrow={false} />
       <main id="main-content" tabIndex={-1} className={styles.page}>
-        <section aria-labelledby="about-title" className={`${styles.section} ${styles.hero}`}>
-          <Container>
-            <nav aria-label="Breadcrumb"><ol className={`small-copy ${styles.breadcrumbs}`}><li><Link href="/">Home</Link></li><li aria-current="page">About</li></ol></nav>
-            <div className={styles.split}>
-              <div>
-                <p className={`eyebrow ${styles.accent}`}>01 / About</p>
-                <h1 id="about-title" className={`display-heading ${styles.name}`}>Daniel VLKO.</h1>
-                <p className={`card-title ${styles.role}`}>Software Developer &amp; Automation Architect</p>
-                <div className="action-gap"><ContactLink /></div>
+        <section aria-labelledby="about-title" className={`${styles.section} ${styles.hero} ${styles.dark}`}>
+          <Container className={styles.shell}>
+            <nav aria-label="Breadcrumb">
+              <ol className={`small-copy ${styles.breadcrumbs}`} role="list">
+                <li><Link href="/">Home</Link></li>
+                <li aria-current="page"><span aria-hidden="true">/</span> About</li>
+              </ol>
+            </nav>
+            <div className={styles.heroGrid}>
+              <div className={styles.heroCopy}>
+                <p className={`eyebrow ${styles.accent}`}>About me</p>
+                <h1 id="about-title" className={`display-heading ${styles.title}`}>I build around the people doing the work.</h1>
+                <p className={`section-copy ${styles.muted}`}>{about.introduction}</p>
+                <div className={styles.actions}>
+                  <ContactLink />
+                  <Link href="/work" className={styles.textLink}>See my work</Link>
+                </div>
               </div>
-              <div>
-                <p className={`section-copy ${styles.muted} ${styles.heroIntro}`}>{about.introduction}</p>
-                <ul className={styles.focus}>{about.focus.map(item => <li key={item.label}><span className={`eyebrow ${styles.accent}`}>{item.label}</span><span className={`body-copy ${styles.muted}`}>{item.text}</span></li>)}</ul>
-              </div>
+              <div className={styles.heroPortrait}><DanielPortrait priority /></div>
             </div>
           </Container>
         </section>
 
-        <section aria-labelledby="what-heading" className={styles.section}>
-          <Container>
-            <p className={`eyebrow ${styles.accent}`}>02 / What I do</p><h2 id="what-heading" className="section-heading intro-gap">The customer experience. The business behind it.</h2>
-            <div className={styles.rows}>{about.services.map(service => <article key={service.href} className={styles.row}><h3 className="card-title">{service.title}</h3><div><p className={`body-copy ${styles.muted}`}>{service.text}</p><Link href={service.href} className={`button-text intro-gap ${styles.textLink}`}>Explore {service.title.toLowerCase()}</Link></div></article>)}</div>
+        <section id="my-story" aria-labelledby="story-heading" className={`${styles.section} ${styles.dark} ${styles.story}`}>
+          <Container className={`${styles.shell} ${styles.split}`}>
+            <h2 id="story-heading" className={`section-heading ${styles.heading}`}>My background</h2>
+            <div className={`section-copy ${styles.muted} ${styles.paragraphs}`}>
+              {about.story.map(paragraph => <p key={paragraph}>{paragraph}</p>)}
+            </div>
           </Container>
         </section>
-        <section aria-labelledby="thinking-heading" className={`${styles.section} ${styles.dark}`}>
-          <Container>
-            <p className={`eyebrow ${styles.accent}`}>03 / How I think</p><h2 id="thinking-heading" className="section-heading intro-gap">Start with the workflow. Then choose what to build.</h2>
-            <ol className={styles.steps}>{about.thinking.map((item, i) => <li key={item.title}><span aria-hidden="true" className={`eyebrow ${styles.accent}`}>0{i + 1}</span><h3 className="card-title card-title--small">{item.title}</h3><p className={`body-copy ${styles.muted}`}>{item.text}</p></li>)}</ol>
+
+        <section aria-labelledby="approach-heading" className={styles.section}>
+          <Container className={styles.shell}>
+            <div className={styles.split}>
+              <h2 id="approach-heading" className={`section-heading ${styles.heading}`}>How I design and deliver business systems</h2>
+              <div className={`section-copy ${styles.muted} ${styles.paragraphs}`}>
+                {about.perspective.map(paragraph => <p key={paragraph}>{paragraph}</p>)}
+              </div>
+            </div>
+            <ul className={styles.principles} role="list" aria-label="What to expect when we work together">
+              {about.collaboration.map((item, index) => {
+                const Icon = collaborationIcons[index];
+                return (
+                  <li key={item.title}>
+                    <Icon aria-hidden="true" size={23} strokeWidth={1.6} />
+                    <h3 className="card-title card-title--small">{item.title}</h3>
+                    <p className={`body-copy ${styles.muted}`}>{item.text}</p>
+                  </li>
+                );
+              })}
+            </ul>
           </Container>
         </section>
-        <section aria-labelledby="expertise-heading" className={styles.section}>
-          <Container>
-            <p className={`eyebrow ${styles.accent}`}>04 / Technical expertise</p><h2 id="expertise-heading" className="section-heading intro-gap">From the interface to the information underneath.</h2>
-            <dl className={styles.rows}>{about.expertise.map(item => <div key={item.title} className={styles.row}><dt className="card-title card-title--small">{item.title}</dt><dd className={`body-copy ${styles.muted}`}>{item.text}</dd></div>)}</dl>
+
+        {project && projectImage && (
+          <section aria-labelledby="about-work-heading" className={`${styles.section} ${styles.dark}`}>
+            <Container className={`${styles.shell} ${styles.split} ${styles.proof}`}>
+              <div>
+                <p className={`eyebrow ${styles.accent}`}>Mini Sklady</p>
+                <h2 id="about-work-heading" className={`section-heading ${styles.heading}`}>The work continued after launch.</h2>
+                <p className={`section-copy ${styles.muted}`}>
+                  The project grew from a website brief into a system for online reservations, recurring billing and digital access.
+                  I continue to look after its hosting, maintenance and improvements.
+                </p>
+                <Link href={`/work/${project.slug}`} className={styles.textLink}>Read the Mini Sklady case study</Link>
+              </div>
+              <figure className={styles.proofVisual}>
+                <Image
+                  src={projectImage.src}
+                  alt={projectImage.alt}
+                  width={projectImage.width}
+                  height={projectImage.height}
+                  sizes="(min-width: 1280px) 600px, (min-width: 900px) 50vw, calc(100vw - 40px)"
+                />
+              </figure>
+            </Container>
+          </section>
+        )}
+
+        <section aria-labelledby="services-heading" className={styles.section}>
+          <Container className={`${styles.shell} ${styles.split}`}>
+            <h2 id="services-heading" className={`section-heading ${styles.heading}`}>What I can help you with.</h2>
+            <ul className={styles.services} role="list">
+              {about.services.map(service => (
+                <li key={service.href}>
+                  <Link href={service.href} className={styles.service}>
+                    <h3 className="card-title card-title--small">{service.title}</h3>
+                    <p className={`body-copy ${styles.muted}`}>{service.text}</p>
+                  </Link>
+                </li>
+              ))}
+            </ul>
           </Container>
         </section>
-        <section aria-labelledby="approach-heading" className={`${styles.section} ${styles.continuation}`}>
-          <Container>
-            <p className={`eyebrow ${styles.accent}`}>05 / My approach</p><h2 id="approach-heading" className="section-heading intro-gap">Clear decisions. Practical collaboration.</h2>
-            <dl className={styles.rows}>{about.collaboration.map(item => <div key={item.title} className={styles.row}><dt className="card-title card-title--small">{item.title}</dt><dd className={`body-copy ${styles.muted}`}>{item.text}</dd></div>)}</dl>
-          </Container>
-        </section>
-        <section aria-labelledby="about-work-heading" className={`${styles.section} ${styles.dark}`}>
-          <Container className={styles.split}>
-            <div><p className={`eyebrow ${styles.accent}`}>06 / Selected work</p><h2 id="about-work-heading" className="section-heading intro-gap">Put the approach in context.</h2></div>
-            <div><p className={`section-copy ${styles.muted}`}>Explore the kinds of systems I build, the problems they address and the connections between the interface and the workflow.</p><Link href={workHref} className={`button-text action-gap ${styles.textLink}`}>Explore selected work</Link></div>
-          </Container>
-        </section>
-        <section aria-labelledby="about-contact-heading" className={`${styles.section} ${styles.dark} ${styles.continuation}`}>
-          <Container>
-            <p className={`eyebrow ${styles.accent}`}>07 / The next step</p><h2 id="about-contact-heading" className="section-heading intro-gap">What needs to work better?</h2>
-            <p className={`section-copy intro-gap ${styles.muted}`}>Tell me what you want to build, connect or improve. We will discuss the priorities and the most useful next step.</p>
-            <div className="action-gap"><ContactLink /></div><p className={`small-copy intro-gap ${styles.muted}`}>Free 30-minute discovery call. No obligation.</p>
+
+        <section aria-labelledby="about-contact-heading" className={`${styles.section} ${styles.dark}`}>
+          <Container className={styles.contact}>
+            <h2 id="about-contact-heading" className={`section-heading ${styles.heading}`}>Tell me where work gets stuck.</h2>
+            <p className={`section-copy ${styles.muted}`}>
+              Bring one thing your team wishes worked better. We’ll talk it through in a free 30-minute discovery call.
+            </p>
+            <ContactLink />
           </Container>
         </section>
       </main>
-      <Footer />
+      <Footer showBookingArrow={false} />
     </>
   );
 }

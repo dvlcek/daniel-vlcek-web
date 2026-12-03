@@ -1,4 +1,4 @@
-import { ArrowUpRight } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import Link from "@/components/site/MarketingLink";
 import type { ServiceSlug } from "@/content/services";
 import { ServiceArtwork } from "./ServiceArtwork";
@@ -8,36 +8,36 @@ const services = [
   {
     id: "web-development",
     title: "Websites & Digital Experiences",
-    description: "Custom websites designed to attract customers, strengthen your brand and turn visitors into enquiries.",
+    description: "I build websites where customers can understand your offer, get in touch, book or buy.",
     capabilities: [
-      "Custom websites & redesigns",
-      "Landing pages & e-commerce",
-      "Responsive, high-performance development",
-      "SEO & analytics foundations",
+      "Business websites & redesigns",
+      "Campaign landing pages",
+      "Online stores & checkout",
+      "Enquiry forms & online booking",
     ],
     link: "Explore websites",
   },
   {
     id: "custom-software",
     title: "Business Platforms & Custom Software",
-    description: "Bring your customers, operations and business processes together in one tailored digital system.",
+    description: "I build software around how your team manages customers, projects and day-to-day operations.",
     capabilities: [
-      "Admin panels & CRM systems",
-      "Client portals & booking systems",
-      "Business dashboards & analytics",
-      "Custom applications & integrations",
+      "CRM systems for leads & customers",
+      "Client portals for approvals & files",
+      "Admin tools for projects & tasks",
+      "Dashboards for operations & reporting",
     ],
-    link: "Explore business platforms",
+    link: "Explore software",
   },
   {
     id: "automation-ai",
     title: "AI & Business Automation",
-    description: "Automate repetitive work, connect your tools and give your team more time to focus on growing the business.",
+    description: "I connect the tools you already use and automate the manual steps between them.",
     capabilities: [
-      "Business process automation",
-      "AI-powered workflows",
-      "Connected tools & data",
-      "Ongoing monitoring & optimization",
+      "Data sync between your tools",
+      "Lead routing & CRM follow-ups",
+      "Data extraction from documents",
+      "AI-drafted replies for human review",
     ],
     link: "Explore automation",
   },
@@ -61,14 +61,16 @@ export function ServiceShowcase() {
           data-marketing-reveal-delay={index * 90}
         >
           <ServiceArtwork service={service.id} />
-          <h3 id={`home-${service.id}`} className={styles.serviceTitle}>{service.title}</h3>
-          <p className={styles.description}>{service.description}</p>
-          <ul className={styles.capabilities} role="list">
-            {service.capabilities.map(capability => <li key={capability}>{capability}</li>)}
-          </ul>
-          <Link href={`/services/${service.id}`} className={styles.detailLink}>
-            {service.link}<ArrowUpRight size={17} aria-hidden="true" />
-          </Link>
+          <div className={styles.serviceBody}>
+            <h3 id={`home-${service.id}`} className={styles.serviceTitle}>{service.title}</h3>
+            <p className={styles.description}>{service.description}</p>
+            <ul className={styles.capabilities} role="list">
+              {service.capabilities.map(capability => <li key={capability}>{capability}</li>)}
+            </ul>
+            <Link href={`/services/${service.id}`} className={styles.detailLink}>
+              {service.link}<ArrowRight size={17} aria-hidden="true" />
+            </Link>
+          </div>
         </article>
       ))}
     </div>

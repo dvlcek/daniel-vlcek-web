@@ -143,3 +143,14 @@ export const services = [
 ] as const satisfies readonly Service[];
 
 export type ServiceSlug = (typeof services)[number]["slug"];
+
+export const enquiryWorkflowExample = {
+  id: "workflow-example",
+  title: "AI-assisted enquiry triage",
+  summary: "Sort a new enquiry, draft a reply and give your team the final say before anything is sent.",
+  steps: [
+    { title: "Capture", description: "A website enquiry goes into a review queue with the original message attached." },
+    { title: "Draft", description: "AI pulls out the key details, suggests a category and drafts a reply. Unclear details are flagged for review." },
+    { title: "Review", description: "A teammate checks the details, edits the draft if needed and approves the reply before it is sent." },
+  ],
+} as const;

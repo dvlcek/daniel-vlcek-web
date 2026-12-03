@@ -1,5 +1,6 @@
 import Link from "@/components/site/MarketingLink";
 import { ArrowLeft, ArrowUpRight, Clock3, Mail, Video } from "lucide-react";
+import { ContactForm } from "@/components/contact/ContactForm";
 
 import { BookingWizard } from "@/components/booking/BookingWizard";
 import { Container } from "@/components/ui/Container";
@@ -48,13 +49,19 @@ export function ContactPage() {
                 <span className="break-all">{legalContactEmail}</span>
                 <ArrowUpRight size={15} className="shrink-0" aria-hidden="true" />
               </a>
+              <details className="mt-3">
+                <summary className={`${focusClass} cursor-pointer py-2 text-sm font-medium text-white/90`}>Send an enquiry</summary>
+                <div className="mt-3"><ContactForm /></div>
+              </details>
             </div>
           </section>
 
           <section id="booking" aria-labelledby="booking-heading" className="min-w-0 scroll-mt-6 overflow-hidden rounded-2xl border border-white/[0.1] bg-[#060B0F]">
             <div className="border-b border-white/[0.08] px-5 py-6 sm:px-7">
               <h2 id="booking-heading" className="text-[24px] font-medium leading-tight tracking-[-0.035em] sm:text-[28px]">Book a discovery call.</h2>
-              <p className="mt-2 text-[13px] leading-6 text-white/65">Choose a time, then share a little about your project.</p>
+              <p className="mt-2 text-[13px] leading-6 text-white/65">
+                Choose a time, then share a little about your project.
+              </p>
             </div>
 
             <BookingWizard />

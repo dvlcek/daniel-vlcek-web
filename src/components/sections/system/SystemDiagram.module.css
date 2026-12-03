@@ -37,16 +37,26 @@
 
 .monitor :is(button, input, h2) { scroll-margin-block: 104px 20px; }
 
+:is(.systemBar, .dock, .run, .segmentControl) {
+  background-color: var(--marketing-acrylic-fallback);
+}
+
+@supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  :is(.systemBar, .dock, .run, .segmentControl) {
+    background-color: var(--marketing-acrylic-tint);
+    -webkit-backdrop-filter: blur(var(--marketing-acrylic-blur)) saturate(140%);
+    backdrop-filter: blur(var(--marketing-acrylic-blur)) saturate(140%);
+  }
+}
+
 .systemBar {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 0 12px;
-  padding: 5px clamp(15px, 2.6vw, 32px);
+  gap: 8px;
+  padding: 3px clamp(15px, 2.6vw, 32px);
   border-bottom: 1px solid var(--edge);
   border-radius: 15px 15px 0 0;
-  background: rgb(12 14 16 / 76%);
 }
 
 .brand, .systemActions, .playback {
@@ -57,18 +67,8 @@
 .brand { gap: 9px; }
 .brand strong { font-size: .9375rem; letter-spacing: -.025em; white-space: nowrap; }
 
-.workspaceName {
-  margin-inline-start: 5px;
-  padding-inline-start: 14px;
-  border-inline-start: 1px solid var(--edge);
-  color: var(--muted);
-  font-size: .75rem;
-}
-
-.systemActions { gap: 15px; }
-.operational, .demoBadge { display: inline-flex; align-items: center; gap: 7px; color: var(--muted); font-size: .72rem; white-space: nowrap; }
-.operational i { width: 6px; height: 6px; background: #87c6a9; border-radius: 50%; }
-.demoBadge { padding: 4px 8px; border: 1px solid var(--edge); border-radius: 6px; color: #dddde0; }
+.systemActions { gap: 9px; }
+.demoLabel { color: #c3c9d1; font-size: .73rem; white-space: nowrap; }
 .playback { gap: 2px; }
 
 .iconButton {
@@ -223,7 +223,6 @@
   padding: 10px 13px;
   border: 1px solid var(--edge);
   border-radius: 11px;
-  background: rgb(13 15 18 / 73%);
 }
 
 .runIcon { display: grid; width: 32px; height: 32px; flex: none; place-items: center; border: 1px solid var(--edge); border-radius: 8px; color: var(--accent); }
@@ -246,30 +245,25 @@
 .dock {
   display: grid;
   grid-template-columns: repeat(6, minmax(0, 1fr));
-  width: min(100%, 480px);
-  padding: 4px;
-  border: 1px solid rgb(255 255 255 / 17%);
-  border-radius: 16px;
-  background: rgb(31 34 39 / 86%);
-  box-shadow: inset 0 1px 0 rgb(255 255 255 / 8%), 0 10px 24px -12px #000e;
-  backdrop-filter: blur(14px);
+  width: min(100%, 312px);
+  padding: 3px 2px;
+  border: 1px solid rgb(255 255 255 / 18%);
+  border-radius: 17px;
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 7%), 0 9px 22px -12px #000d;
 }
 .dockButton {
   position: relative;
   display: grid;
-  justify-items: center;
-  align-content: center;
-  gap: 3px;
-  min-height: 60px;
-  padding: 4px 0 8px;
-  border-radius: 11px;
-  color: #c1c6cc;
-  transition: background-color 160ms, color 160ms;
+  place-items: center;
+  min-height: 48px;
+  padding-bottom: 3px;
+  border-radius: 12px;
+  color: #d3dae4;
 }
-.dockButton[aria-current="true"] { color: var(--ink); background: rgb(255 255 255 / 7%); }
+.dockButton[aria-current="true"] { color: var(--ink); }
 .dockButton[aria-current="true"]::after {
   position: absolute;
-  bottom: 3px;
+  bottom: 4px;
   left: calc(50% - 2px);
   width: 4px;
   height: 4px;
@@ -277,17 +271,14 @@
   background: var(--accent);
   content: "";
 }
-.dockIcon { display: grid; height: 25px; place-items: center; transition: transform 185ms var(--ease); }
-.dockButton[aria-current="true"] .dockIcon { color: var(--accent); }
-.dockLabel { font-size: .7rem; font-weight: 530; }
+.dockIcon { transition: transform 180ms var(--ease); }
 .tooltip {
   position: absolute;
-  bottom: calc(100% + 10px);
+  bottom: calc(100% + 8px);
   left: 50%;
   z-index: 3;
   width: max-content;
-  max-width: 168px;
-  padding: 6px 9px;
+  padding: 4px 8px;
   border: 1px solid var(--edge);
   border-radius: 7px;
   background: #17191c;
@@ -296,12 +287,12 @@
   font-size: .72rem;
   text-align: center;
   opacity: 0;
-  transform: translate(-50%, 4px);
+  transform: translate(var(--tip-offset, -50%), 4px);
   transition: opacity 150ms, transform 160ms var(--ease);
   pointer-events: none;
 }
 .dockButton:focus-visible { z-index: 1; }
-.dockButton:focus-visible .tooltip { opacity: 1; transform: translate(-50%, 0); }
+.dockButton:focus-visible .tooltip { opacity: 1; transform: translate(var(--tip-offset, -50%), 0); }
 
 .panelHeader .iconButton { border: 1px solid var(--edge); background: #202327; }
 .split { display: grid; grid-template-columns: minmax(0, .86fr) minmax(0, 1.14fr); gap: 14px; align-items: start; }
@@ -356,7 +347,7 @@
 
 .analyticsView { display: grid; gap: 11px; }
 .reportControls { display: flex; align-items: center; justify-content: space-between; gap: 8px; color: var(--muted); font-size: .77rem; }
-.segmentControl { display: flex; gap: 2px; flex: none; padding: 3px; border: 1px solid var(--edge); border-radius: 8px; background: #181b1e; }
+.segmentControl { display: flex; gap: 2px; flex: none; padding: 3px; border: 1px solid var(--edge); border-radius: 8px; }
 .segmentControl button { min-height: 35px; padding: 0 9px; border-radius: 5px; white-space: nowrap; color: #c6cacf; }
 .segmentControl button[aria-pressed="true"] { color: var(--ink); background: #34373d; }
 .metrics { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); padding: 10px 0; border-block: 1px solid var(--edge); }
@@ -381,10 +372,8 @@
 
 @media (hover: hover) and (pointer: fine) {
   .node:hover { transform: translateY(-2px); border-color: #7d6861; box-shadow: 0 8px 14px -10px #000; }
-  .dockButton:hover { z-index: 2; background: rgb(255 255 255 / 9%); }
-  .dockButton:hover .dockIcon { transform: translateY(-3px) scale(1.14); }
-  .dockButton:has(+ .dockButton:hover) .dockIcon, .dockButton:hover + .dockButton .dockIcon { transform: translateY(-1px) scale(1.05); }
-  .dockButton:hover .tooltip { opacity: 1; transform: translate(-50%, 0); }
+  .dockButton:hover .dockIcon { transform: scale(1.22); }
+  .dockButton:hover .tooltip { opacity: 1; transform: translate(var(--tip-offset, -50%), 0); }
   .iconButton:hover, .action:hover, .row:hover, .segmentControl button:hover { background-color: #31343a; }
   .bars button:hover .barTrack > span { background: var(--accent); }
 }
@@ -394,7 +383,6 @@
 
 @media (max-width: 1023px) {
   .diagram { grid-template-columns: minmax(0, 1fr) clamp(17px, 4vw, 48px) minmax(117px, .63fr) clamp(17px, 4vw, 48px) minmax(0, 1fr); }
-  .operational { display: none; }
 }
 
 @media (max-width: 767px) {
@@ -404,9 +392,9 @@
   .brand { gap: 5px; }
   .brand strong { font-size: .82rem; }
   .brand img { width: 20px; height: 20px; }
-  .workspaceName, .scenario { display: none; }
-  .systemActions { gap: 4px; }
-  .demoBadge { padding: 3px 4px; font-size: .62rem; }
+  .scenario { display: none; }
+  .systemActions { gap: 3px; }
+  .demoLabel { font-size: .68rem; }
   .iconButton { width: 44px; height: 44px; }
   .playback { gap: 0; }
   .workspace { min-height: 0; padding: 16px 10px 12px; }
@@ -443,11 +431,11 @@
   .runText > span, .progress > span { font-size: .64rem; }
   .progress { width: 55px; }
   .dockArea { padding: 2px 2px 8px; }
-  .dock { width: min(100%, 430px); padding: 2px; gap: 0; border-radius: 11px; }
-  .dockButton { min-height: 56px; padding-inline: 0; border-radius: 7px; }
-  .dockLabel { font-size: clamp(.58rem, 2.7vw, .7rem); }
-  .dockIcon svg { width: 17px; height: 17px; }
-  .tooltip { display: none; }
+  .dock { border-radius: 14px; }
+  .dockButton { min-height: 46px; border-radius: 10px; }
+  .dockIcon { width: 19px; height: 19px; }
+  .dockButton:first-child .tooltip { --tip-offset: 0px; left: 0; }
+  .dockButton:last-child .tooltip { --tip-offset: 0px; left: auto; right: 0; }
   .split, .split:has(> .detail:first-child) { grid-template-columns: 1fr; gap: 9px; }
   .metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 9px; }
   .metrics > div:nth-child(3) { border-inline-start: 0; }
@@ -457,13 +445,6 @@
 
 @media (max-width: 480px) {
   .nodeDetail { min-height: 2.7em; }
-}
-
-@media (max-width: 360px) {
-  .systemBar { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 3px 4px; padding-block: 6px; }
-  .systemActions { display: contents; }
-  .demoBadge { grid-area: 2 / 1; justify-self: start; border: 0; padding: 0 0 0 25px; }
-  .playback { grid-area: 1 / 2 / span 2; }
 }
 
 @media (prefers-reduced-motion: reduce) {

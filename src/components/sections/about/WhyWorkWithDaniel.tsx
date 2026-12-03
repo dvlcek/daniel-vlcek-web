@@ -1,138 +1,42 @@
-import Image from "next/image";
+import { ClipboardCheck, MessageCircle, Wrench } from "lucide-react";
 import Link from "@/components/site/MarketingLink";
-import { ArrowRight } from "lucide-react";
-
+import { DanielPortrait } from "@/components/about/DanielPortrait";
 import { MarketingReveal } from "@/components/site/MarketingReveal";
 import { Container } from "@/components/ui/Container";
 import styles from "./About.module.css";
 
 const principles = [
-  "Direct collaboration",
-  "Understanding before building",
-  "Long-term commitment",
+  { title: "Work directly with me", icon: MessageCircle },
+  { title: "See progress as we go", icon: ClipboardCheck },
+  { title: "Know who to call", icon: Wrench },
 ] as const;
 
 export function WhyWorkWithDaniel() {
-
   return (
-    <section
-      id="about"
-      aria-labelledby="about-heading"
-      className={styles.section}
-    >
+    <section id="about" aria-labelledby="about-heading" className={styles.section}>
       <MarketingReveal />
       <Container className={styles.container}>
         <div className={styles.layout}>
-          <figure
-            className={styles.profile}
-            data-marketing-reveal="portrait"
-          >
-            <div className={styles.portrait}>
-              <Image
-                src="/images/about/daniel-portrait-dark.png"
-                alt="Portrait of Daniel VLKO"
-                fill
-                sizes="(max-width: 479px) calc(100vw - 40px), 420px"
-                className={styles.image}
-              />
-            </div>
-
-            <figcaption className={styles.identity}>
-              <p className={styles.name}>
-                Daniel VLKO
-              </p>
-
-              <p className={styles.role}>
-                Software Developer &amp; Automation Architect
-              </p>
-
-              <p className={styles.metadata}>
-                Founder, VLKO Ventures
-                <span aria-hidden="true">·</span>
-                Vienna, Austria
-              </p>
-            </figcaption>
-          </figure>
-
           <div className={styles.content}>
             <header data-marketing-reveal="intro">
-              <p className={styles.eyebrow}>
-                About me
-              </p>
-
-              <h2
-                id="about-heading"
-                className={`section-heading ${styles.heading}`}
-              >
-                Business thinking.
-                <br />
-                <span>Technical execution.</span>
-              </h2>
+              <p className={`eyebrow ${styles.eyebrow}`}>About me</p>
+              <h2 id="about-heading" className={`section-heading ${styles.heading}`}>I care about what happens after launch.</h2>
             </header>
-
-            <div
-              className={styles.copy}
-              data-marketing-reveal="intro"
-            >
-              <p>
-                <strong className={styles.statement}>
-                  For me, good technology starts with
-                  understanding people.
-                </strong>
-              </p>
-
-              <p>
-                I start by understanding how your business works,
-                where you want to go and what&apos;s getting in the way.
-                I ask questions, challenge assumptions and look for
-                ways to make the whole workflow easier.
-              </p>
-
-              <p>
-                I care about how we work together just as
-                much as what we build.
-              </p>
+            <div className={styles.copy}>
+              <p>I’m Daniel, a software developer who works directly with business owners and their teams. I want to see what your people repeat every day and where your customers get stuck.</p>
+              <p>We start there and build what makes their day easier. Before launch, we agree who will look after it and what support you’ll need.</p>
             </div>
-
-            <ul
-              className={styles.principles}
-              role="list"
-              aria-label="My approach to collaboration"
-            >
-              {principles.map((principle) => (
-                <li
-                  key={principle}
-                  className={styles.principle}
-                  data-marketing-reveal="detail"
-                >
-                  <span
-                    className={styles.marker}
-                    aria-hidden="true"
-                  />
-
-                  <span>{principle}</span>
+            <ul className={styles.principles} role="list" aria-label="What to expect when we work together">
+              {principles.map(({ title, icon: Icon }) => (
+                <li key={title}>
+                  <Icon aria-hidden="true" size={20} strokeWidth={1.6} />
+                  <span>{title}</span>
                 </li>
               ))}
             </ul>
-
-            <div
-              className={styles.actions}
-              data-marketing-reveal="intro"
-            >
-              <Link
-                href="/about"
-                className={styles.aboutLink}
-              >
-                More about me
-
-                <ArrowRight
-                  size={18}
-                  strokeWidth={1.6}
-                  aria-hidden="true"
-                />
-              </Link>
-            </div>
+            <Link href="/about" className={styles.aboutLink}>More about me</Link>
           </div>
+          <div className={styles.portrait}><DanielPortrait /></div>
         </div>
       </Container>
     </section>

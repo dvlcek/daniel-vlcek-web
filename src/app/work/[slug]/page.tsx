@@ -1,14 +1,12 @@
 import { notFound } from "next/navigation";
 import { ProjectCaseStudy } from "@/components/work/ProjectCaseStudy";
-import { getPublishedProjects, getWorkReviewProject, getPlatformDraftForReview } from "@/content/projects";
+import { getPublishedProjects, getWorkDraftsForReview, getWorkReviewProject } from "@/content/projects";
 import { pageMetadata } from "@/lib/metadata";
 
 export const dynamicParams = false;
 
 export function generateStaticParams() {
-  const published = getPublishedProjects();
-  const draft = getPlatformDraftForReview();
-  return [...published, ...(draft ? [draft] : [])].map(project => ({ slug: project.slug }));
+  return [...getPublishedProjects(), ...getWorkDraftsForReview()].map(project => ({ slug: project.slug }));
 }
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {

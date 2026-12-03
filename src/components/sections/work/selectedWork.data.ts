@@ -1,4 +1,4 @@
-import { financeos, homepageProjects, isPublishedProject, vlkoMotion } from "@/content/projects";
+import { financeos, intelligentBusinessPlatform, isPublishedProject, portfolioProjects, vlkoMotion } from "@/content/projects";
 
 export type WorkCaseStudy = {
   id?: string;
@@ -14,7 +14,7 @@ export type WorkCaseStudy = {
 };
 
 function toWorkCaseStudy(
-  project: (typeof homepageProjects)[number] | typeof financeos | typeof vlkoMotion,
+  project: (typeof portfolioProjects)[number] | typeof financeos | typeof vlkoMotion,
   id = project.slug,
   title = project.name,
   preferredImage = "",
@@ -35,9 +35,9 @@ function toWorkCaseStudy(
   };
 }
 
-const [featured, ...secondary] = homepageProjects;
+const featured = intelligentBusinessPlatform;
 export const internalCaseStudy = toWorkCaseStudy(featured, "business-os", featured.name, "/images/work/business-os.webp");
-export const websiteCaseStudies = secondary.map(project => toWorkCaseStudy(project));
+export const websiteCaseStudies = portfolioProjects.filter(project => project.ownership === "client").map(project => toWorkCaseStudy(project));
 export const productCaseStudies = [
   toWorkCaseStudy(financeos, "vlko-finance", financeos.portfolioName, "/images/work/vlko-finance.webp"),
   toWorkCaseStudy(vlkoMotion, vlkoMotion.slug, vlkoMotion.name, "/images/work/vlko-motion.webp"),
@@ -128,8 +128,4 @@ export const selectedProjects: WorkCaseStudy[] = [
    Can be consumed by the /work page.
 ===================================================== */
 
-export const allProjects: WorkCaseStudy[] = [
-  internalCaseStudy,
-  ...websiteCaseStudies,
-  ...productCaseStudies,
-];
+export const allProjects: WorkCaseStudy[] = portfolioProjects.map(project => toWorkCaseStudy(project));

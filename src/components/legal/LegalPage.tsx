@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import Link from "@/components/site/MarketingLink";
 import { ArrowLeft } from "lucide-react";
+import { BrandLogo } from "@/components/ui/BrandLogo";
 import { Container } from "@/components/ui/Container";
 import { Footer } from "@/components/layout/Footer";
 import { legalDetails } from "@/lib/legal-details";
@@ -8,11 +9,14 @@ import { legalDetails } from "@/lib/legal-details";
 export function LegalPage({ title, intro, children }: { title: string; intro: string; children: ReactNode }) {
   return (
     <>
-      <main className="min-h-[70vh] bg-[#F6F3EE] text-[#071017]">
+      <main id="main-content" tabIndex={-1} className="min-h-[70vh] bg-[#F6F3EE] text-[#071017]">
         <Container className="py-10 sm:py-16">
+          <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-2">
           <Link href="/" className="inline-flex min-h-11 items-center gap-3 rounded-sm text-[14px] text-[#52616D] transition-colors hover:text-[#071017] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#C2410C]">
             <ArrowLeft size={16} aria-hidden="true" /> Back to the website
           </Link>
+          <BrandLogo surface="light" className="w-32 sm:w-36" />
+          </div>
           <article className="mx-auto mt-8 max-w-[800px] pb-12">
             <h1 className="text-[36px] font-medium leading-[1.1] tracking-[-0.04em] sm:text-[48px]">{title}</h1>
             <p className="mt-5 text-[16px] leading-7 text-[#52616D]">{intro}</p>
@@ -31,7 +35,7 @@ export function LegalPage({ title, intro, children }: { title: string; intro: st
           </article>
         </Container>
       </main>
-      <Footer />
+      <Footer launchAware />
     </>
   );
 }

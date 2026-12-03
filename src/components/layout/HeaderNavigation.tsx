@@ -23,7 +23,11 @@ function subscribeToScroll(onScroll: () => void) {
 const isHeaderCompact = () => window.scrollY >= 32;
 const isHeaderCompactOnServer = () => false;
 
-export function HeaderNavigation({ workHref, launch = false }: { workHref: string; launch?: boolean }) {
+export function HeaderNavigation({ workHref, launch = false, showBookingArrow = true }: {
+  workHref: string;
+  launch?: boolean;
+  showBookingArrow?: boolean;
+}) {
   const pathname = usePathname();
   const compact = useSyncExternalStore(subscribeToScroll, isHeaderCompact, isHeaderCompactOnServer);
   const items = launch
@@ -215,12 +219,12 @@ export function HeaderNavigation({ workHref, launch = false }: { workHref: strin
           >
             <span>Book a strategy call</span>
 
-            <span
+            {showBookingArrow && <span
               aria-hidden="true"
               className="button-arrow hidden sm:inline text-[var(--accent)]"
             >
               →
-            </span>
+            </span>}
           </Link>
           </div>
         </div>

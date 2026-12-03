@@ -1,0 +1,103 @@
+.explorer {
+  display: grid;
+  gap: clamp(1.5rem, 5vw, 4.5rem);
+  margin-top: var(--content-space);
+}
+
+.tabs {
+  align-self: start;
+  border-top: 1px solid var(--border-dark);
+}
+
+.tab {
+  display: grid;
+  width: 100%;
+  min-height: 48px;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: .75rem;
+  padding: .65rem .85rem;
+  border-bottom: 1px solid var(--border-dark);
+  border-inline-start: 2px solid transparent;
+  color: var(--text-on-dark-muted);
+  font-weight: 500;
+  text-align: start;
+  cursor: pointer;
+  transition: background-color 160ms ease, color 160ms ease, border-color 160ms ease;
+}
+
+.tab:hover, .tab[aria-selected="true"] {
+  background-color: var(--surface-dark);
+  color: var(--text-on-dark);
+}
+
+.tab[aria-selected="true"] { border-inline-start-color: var(--accent-hover); }
+
+.tab:focus-visible, .panel:focus-visible {
+  outline: 2px solid var(--accent-hover);
+  outline-offset: 3px;
+}
+
+.panels {
+  min-width: 0;
+  padding: clamp(1.1rem, 3.5vw, 2.75rem);
+  border-block: 1px solid var(--border-dark);
+  background-color: var(--surface-dark);
+}
+
+.panel:not([hidden]) { animation: enter 200ms ease-out both; }
+
+.applications {
+  display: grid;
+  gap: .7rem 1.5rem;
+  margin-block: 1.25rem;
+  color: var(--text-on-dark-muted);
+  list-style: none;
+}
+
+.applications li {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: .65rem;
+}
+
+.applications li::before {
+  width: .32rem;
+  height: .32rem;
+  margin-top: .65em;
+  border-radius: 50%;
+  background-color: var(--accent-hover);
+  content: "";
+}
+
+.value {
+  padding-top: 1rem;
+  border-top: 1px solid var(--border-dark);
+  color: var(--text-on-dark-muted);
+}
+
+.value strong {
+  display: block;
+  margin-bottom: .2rem;
+  color: var(--text-on-dark);
+}
+
+.positioning { margin-top: var(--content-space); }
+
+@keyframes enter {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (min-width: 640px) {
+  .applications { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (min-width: 900px) {
+  .explorer { grid-template-columns: minmax(0, 1fr) minmax(0, 2.2fr); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tab { transition: none; }
+  .panel:not([hidden]) { animation: none; }
+}

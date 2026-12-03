@@ -1,0 +1,15 @@
+.md { display: grid; gap: 10px; font-size: 14px; line-height: 1.6; color: var(--os-text, #e8eaec); overflow-wrap: anywhere; }
+.md h2, .md h3, .md h4 { margin: 6px 0 0; font-weight: 600; letter-spacing: -0.01em; line-height: 1.3; }
+.md h2 { font-size: 18px; }
+.md h3 { font-size: 16px; }
+.md h4 { font-size: 14px; }
+.md p, .md ul, .md ol, .md pre, .md blockquote { margin: 0; }
+.md ul, .md ol { padding-left: 20px; display: grid; gap: 4px; }
+.md a { color: var(--os-accent, #ff5a1f); text-decoration: underline; text-underline-offset: 2px; }
+.md code { font-family: var(--font-geist-mono, ui-monospace, monospace); font-size: 12.5px; background: rgba(255, 255, 255, 0.06); padding: 1px 5px; border-radius: 4px; }
+.md pre { background: rgba(255, 255, 255, 0.04); border: 1px solid var(--os-border, rgba(255, 255, 255, 0.08)); border-radius: 8px; padding: 12px 14px; overflow-x: auto; }
+.md pre code { background: none; padding: 0; }
+.md blockquote { border-left: 2px solid var(--os-border, rgba(255, 255, 255, 0.16)); padding-left: 12px; color: var(--os-muted, #9aa0a6); }
+.tasks { list-style: none; padding-left: 0 !important; }
+.tasks li { display: flex; gap: 8px; align-items: flex-start; }
+.tasks input { margin-top: 5px; accent-color: var(--os-accent, #ff5a1f); }

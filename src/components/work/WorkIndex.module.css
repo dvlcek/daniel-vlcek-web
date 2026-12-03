@@ -1,0 +1,297 @@
+.page {
+  --work-gap: clamp(1.25rem, 2.4vw, 2.25rem);
+  --work-fg: var(--marketing-fg-light);
+  --work-muted: var(--marketing-muted-light);
+  --work-accent: var(--marketing-accent-on-light);
+  --work-line: var(--marketing-line-light);
+  background: var(--marketing-bg-light);
+  color: var(--work-fg);
+}
+
+.shell { max-width: 1440px; }
+.hero, .contact, .platform {
+  --work-fg: var(--marketing-fg-dark);
+  --work-muted: var(--marketing-muted-dark);
+  --work-accent: var(--marketing-accent-on-dark);
+  --work-line: var(--marketing-line-dark);
+  background: var(--marketing-bg-dark);
+  color: var(--work-fg);
+}
+
+.accent { color: var(--work-accent); }
+
+.hero {
+  padding-block: clamp(7rem, 10.5vw, 10rem) clamp(2.75rem, 5vw, 4.5rem);
+  background: radial-gradient(ellipse at 82% 0%, #14202a 0%, transparent 62%), var(--marketing-bg-dark);
+}
+
+.heroGrid, .projectGrid, .serviceGrid, .contactGrid { display: grid; }
+.heroGrid { gap: clamp(1rem, 2.5vw, 2rem); }
+
+.heroLead h1 {
+  font-size: clamp(3rem, 1.75rem + 4.65vw, 6.25rem);
+  line-height: 1;
+  letter-spacing: -.055em;
+  text-wrap: balance;
+}
+
+.heroAside, .contactAside {
+  max-width: 38rem;
+  color: var(--work-muted);
+  font-size: var(--marketing-type-intro);
+  line-height: 1.6;
+}
+
+.action {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--work-fg);
+  font-weight: 600;
+  font-size: .875rem;
+}
+
+.action > span {
+  text-decoration: underline;
+  text-underline-offset: .3em;
+  text-decoration-thickness: 1px;
+  text-decoration-color: var(--work-muted);
+  transition: color var(--marketing-motion-fast), text-decoration-color var(--marketing-motion-fast);
+}
+
+.scrollLink { margin-top: .55rem; }
+
+.projects {
+  padding-block: clamp(2.5rem, 5.2vw, 4.75rem) var(--marketing-section-space);
+  scroll-margin-block-start: 78px;
+}
+
+.projectGrid { row-gap: clamp(2.75rem, 5.3vw, 5rem); }
+
+.project {
+  position: relative;
+  display: grid;
+  align-content: start;
+  gap: clamp(1.15rem, 2.2vw, 2rem);
+  min-width: 0;
+  scroll-margin-block-start: 100px;
+}
+
+.project:focus { outline: none; }
+.project:focus-visible { outline: 2px solid var(--work-accent); outline-offset: 5px; }
+.projectCopy { min-width: 0; }
+.projectCopy :global(.eyebrow) { letter-spacing: .12em; }
+
+.projectName {
+  margin-top: .55rem;
+  font-size: var(--marketing-type-editorial);
+  font-weight: 500;
+  letter-spacing: var(--marketing-heading-tracking);
+  line-height: 1.06;
+  text-wrap: balance;
+}
+
+.projectHeading {
+  max-width: 30ch;
+  margin-top: .75rem;
+  font-size: var(--marketing-type-feature);
+  font-weight: 500;
+  line-height: 1.25;
+  letter-spacing: -.025em;
+  text-wrap: balance;
+}
+
+.paired .projectName {
+  font-size: clamp(1.85rem, 1.35rem + 1.45vw, 2.65rem);
+}
+
+.description, .demonstration {
+  max-width: 55ch;
+  color: var(--work-muted);
+  font-size: var(--marketing-type-body);
+  line-height: 1.6;
+  text-wrap: pretty;
+}
+
+.description { margin-top: .8rem; }
+
+.demonstration { margin-top: 1.05rem; font-size: .85rem; }
+.projectLink { margin-top: .6rem; }
+
+.projectLink::after {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  content: "";
+}
+
+.projectLink:focus-visible { outline: none; }
+.projectLink:focus-visible::after,
+.scrollLink:focus-visible,
+.serviceLink:focus-visible,
+.booking:focus-visible {
+  outline: 2px solid var(--work-accent);
+  outline-offset: 5px;
+}
+
+.paired .projectVisual { grid-row: 1; }
+.projectVisual { min-width: 0; }
+
+.imageFrame {
+  overflow: clip;
+  border: 1px solid var(--work-line);
+  border-radius: var(--marketing-radius-image);
+  background: var(--surface-light);
+}
+
+.image {
+  display: block;
+  width: 100%;
+  height: auto;
+  transition: transform 450ms var(--marketing-ease);
+}
+
+.figureNote { margin-top: .65rem; color: var(--work-muted); font-size: var(--marketing-type-caption); }
+
+.platform {
+  margin-inline: calc(-1 * var(--marketing-gutter));
+  padding: clamp(2.4rem, 5vw, 4.5rem) var(--marketing-gutter);
+}
+
+.platform .imageFrame { background: var(--marketing-bg-dark); }
+
+.pillars {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.15rem var(--work-gap);
+  margin: .25rem 0 0;
+}
+
+.pillars > div { padding-top: .75rem; border-top: 1px solid var(--work-line); }
+.pillars dt { font-weight: 550; letter-spacing: -.02em; }
+.pillars dd {
+  max-width: 26ch;
+  margin-top: .35rem;
+  color: var(--work-muted);
+  font-size: .875rem;
+  line-height: 1.55;
+}
+
+.services { padding-bottom: var(--marketing-section-space); }
+.serviceGrid { gap: clamp(1.6rem, 4vw, 3.5rem); }
+.serviceList {
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--work-line);
+  list-style: none;
+}
+
+.serviceLink {
+  display: grid;
+  gap: .45rem;
+  padding-block: 1.05rem;
+  border-bottom: 1px solid var(--work-line);
+  color: var(--work-fg);
+}
+
+.serviceLink h3 {
+  font-size: var(--marketing-type-feature);
+  font-weight: 550;
+  line-height: 1.2;
+  letter-spacing: -.035em;
+  text-decoration: underline;
+  text-decoration-color: var(--work-muted);
+  text-decoration-thickness: 1px;
+  text-underline-offset: .22em;
+  transition: text-decoration-color var(--marketing-motion-fast);
+}
+
+.serviceLink p {
+  max-width: 57ch;
+  color: var(--work-muted);
+  font-size: var(--marketing-type-body);
+  line-height: 1.55;
+}
+
+.contact { padding-block: var(--marketing-section-space-large); }
+.contactGrid { gap: clamp(1.35rem, 3vw, 2.5rem); }
+.contactLead h2 { max-width: 18ch; }
+
+.booking {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  max-width: 100%;
+  margin-top: 1.2rem;
+  border-radius: var(--marketing-radius-pill);
+  background: var(--marketing-accent);
+  color: var(--marketing-button-fg);
+}
+
+.booking:hover { background: var(--marketing-accent-hover); }
+.contactNote { margin-top: .8rem; font-size: .875rem; }
+
+@media (max-width: 359px) {
+  .heroLead h1 { font-size: 2.35rem; }
+}
+
+@media (max-width: 899px) {
+  .featured:has(.projectVisual) .projectCopy { display: contents; }
+  .featured .projectVisual { grid-row: 2; }
+  .featured:has(.projectVisual) .projectDetails { grid-row: 3; }
+  .featured:has(.projectVisual) .description { margin-top: 0; }
+}
+
+@media (min-width: 640px) {
+  .projectGrid { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--work-gap); }
+  .project { grid-column: 1 / -1; }
+  .platform { margin-inline: 0; }
+  .pillars { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+
+@media (min-width: 900px) {
+  .heroGrid, .serviceGrid, .contactGrid, .featured, .platform {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: var(--work-gap);
+  }
+  .heroLead, .contactLead { grid-column: 1 / span 7; }
+  .heroAside, .contactAside { grid-column: 8 / -1; align-self: center; }
+  .featured { align-items: center; }
+  .featured .projectCopy { grid-column: 1 / span 4; }
+  .featured .projectVisual { grid-column: 5 / -1; }
+  .paired {
+    grid-column: span 6;
+    grid-template-rows: auto 1fr;
+    align-content: stretch;
+  }
+  .paired .imageFrame { aspect-ratio: 16 / 9; }
+  .paired .image { height: 100%; object-fit: cover; }
+  .paired[id="ai-automation-systems"] .imageFrame { background: #f7f7f7; }
+  .paired[id="ai-automation-systems"] .image { object-fit: contain; }
+  .paired .projectCopy, .paired .projectDetails {
+    display: flex;
+    flex-direction: column;
+  }
+  .paired .projectDetails { flex: 1; }
+  .paired .description { margin-bottom: .65rem; }
+  .paired .projectLink { align-self: flex-start; margin-top: auto; }
+  .platform { padding-inline: clamp(2rem, 3.8vw, 3.75rem); }
+  .platform .projectCopy { grid-column: 1 / span 5; }
+  .platform .projectVisual { grid-column: 6 / -1; }
+  .pillars { grid-column: 1 / -1; }
+  .serviceIntro { grid-column: 1 / span 5; }
+  .serviceList { grid-column: 7 / -1; }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .project:has(.projectLink):hover .image { transform: scale(1.02); }
+  .project:has(.projectLink):hover .action > span,
+  .scrollLink:hover > span, .serviceLink:hover h3 { color: var(--work-accent); text-decoration-color: currentColor; }
+}
+
+.action:focus-visible > span, .serviceLink:focus-visible h3 { text-decoration-color: var(--work-accent); }
+
+@media (prefers-reduced-motion: reduce) {
+  .image, .action > span, .serviceLink h3 { transition: none; }
+  .project:has(.projectLink):hover .image { transform: none; }
+}

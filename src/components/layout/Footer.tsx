@@ -22,10 +22,11 @@ const footerLinkClass =
   "inline-flex min-h-11 w-fit items-center rounded-sm text-[11px] leading-5 text-white/70 transition-colors duration-200 hover:text-white motion-reduce:transition-none focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#FF8054]";
 const footerLabelClass = "text-[10px] font-medium uppercase tracking-[0.25em] text-white/60";
 
-export async function Footer({ variant = "site", bookingHref = "/contact", launchAware = false }: {
+export async function Footer({ variant = "site", bookingHref = "/contact", launchAware = false, showBookingArrow = true }: {
   variant?: "site" | "launch";
   bookingHref?: string;
   launchAware?: boolean;
+  showBookingArrow?: boolean;
 }) {
   if (launchAware) await connection();
   const footerLinks = variant === "launch"
@@ -163,12 +164,12 @@ export async function Footer({ variant = "site", bookingHref = "/contact", launc
             >
               {variant === "launch" ? "Discuss your project" : "Book a strategy call"}
 
-              <ArrowUpRight
+              {showBookingArrow && <ArrowUpRight
                 size={14}
                 strokeWidth={1.7}
                 aria-hidden="true"
                 className="shrink-0 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 motion-reduce:transform-none motion-reduce:transition-none"
-              />
+              />}
             </Link>
 
           </div>

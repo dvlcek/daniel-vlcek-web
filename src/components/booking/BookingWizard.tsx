@@ -1,6 +1,9 @@
 "use client";
 
+import Link from "next/link";
+
 import { trackContactEvent } from "@/lib/contact-analytics";
+import { legalContactEmail } from "@/lib/legal-details";
 
 import {
   FormEvent,
@@ -118,7 +121,6 @@ let availabilityPromise:
   | Promise<AvailabilityResponse>
   | null = null;
 
-// VLKO_BOOKING_PERF_V1: keep the existing 30-second browser cache.
 let pendingIsFresh = false;
 
 function getFreshAvailability(): AvailabilityResponse | null {
@@ -211,7 +213,7 @@ const fieldClassName = `
   transition-all
   duration-200
 
-  placeholder:text-white/24
+  placeholder:text-white/65
 
   hover:border-white/[0.14]
 
@@ -230,7 +232,7 @@ const labelClassName = `
   uppercase
   tracking-[0.22em]
 
-  text-white/38
+  text-white/65
 `;
 
 /* =========================================================
@@ -530,12 +532,14 @@ function formatBookingTimeRange(
 function BookingStepper({
   active,
   onTimeClick,
+  submitting,
 }: {
   active:
     | "time"
     | "details";
 
   onTimeClick: () => void;
+  submitting: boolean;
 }) {
   return (
     <div
@@ -554,6 +558,8 @@ function BookingStepper({
     >
       <button
         type="button"
+        aria-current={active === "time" ? "step" : undefined}
+        disabled={active === "time" || submitting}
         onClick={
           onTimeClick
         }
@@ -594,7 +600,7 @@ function BookingStepper({
                 : `
                   border-white/[0.13]
                   bg-white/[0.04]
-                  text-white/55
+                  text-white/65
                 `
             }
           `}
@@ -623,7 +629,7 @@ function BookingStepper({
               active ===
               "time"
                 ? "text-white/75"
-                : "text-white/38"
+                : "text-white/65"
             }
           `}
         >
@@ -660,6 +666,7 @@ function BookingStepper({
       </div>
 
       <div
+        aria-current={active === "details" ? "step" : undefined}
         className="
           flex
           min-w-0
@@ -680,7 +687,7 @@ function BookingStepper({
               active ===
               "details"
                 ? "text-white/75"
-                : "text-white/22"
+                : "text-white/65"
             }
           `}
         >
@@ -712,7 +719,7 @@ function BookingStepper({
                 : `
                   border-white/[0.07]
                   bg-white/[0.015]
-                  text-white/22
+                  text-white/65
                 `
             }
           `}
@@ -1043,38 +1050,21 @@ function AvailabilityPicker({
      CALENDAR MONTH SYNC
   ======================================================= */
 
-  useEffect(
-    () => {
-      if (
-        !selectedDate ||
-        monthKeys.length ===
-          0
-      ) {
-        return;
-      }
+  const selectedMonthIndex = selectedDate ? monthKeys.indexOf(getMonthKey(selectedDate)) : -1;
+  const calendarSelectionKey = `${selectedDate}:${monthKeys.join(",")}`;
+  const [previousCalendarSelectionKey, setPreviousCalendarSelectionKey] = useState(calendarSelectionKey);
+  if (previousCalendarSelectionKey !== calendarSelectionKey) {
+    setPreviousCalendarSelectionKey(calendarSelectionKey);
+    if (selectedMonthIndex >= 0) setCalendarMonthIndex(selectedMonthIndex);
+  }
 
-      const selectedMonth =
-        getMonthKey(
-          selectedDate,
-        );
-
-      const index =
-        monthKeys.indexOf(
-          selectedMonth,
-        );
-
-      if (
-        index >= 0
-      ) {
-        setCalendarMonthIndex(
-          index,
-        );
-      }
-    },
-    [
-      selectedDate,
-      monthKeys,
-    ],
+  const emailFallback = (
+    <a
+      href={`mailto:${legalContactEmail}`}
+      className="inline-flex min-h-11 items-center rounded-sm text-[12px] text-white/80 underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#FF8054]"
+    >
+      Email Daniel to arrange a call
+    </a>
   );
 
   /* =======================================================
@@ -1088,7 +1078,9 @@ function AvailabilityPicker({
   ) {
     return (
       <div className="mt-7">
+        <p role="status" className="mb-3 text-[12px] text-white/65">Loading available times…</p>
         <div
+          aria-hidden="true"
           className="
             flex
             gap-2
@@ -1111,7 +1103,7 @@ function AvailabilityPicker({
                   h-[68px]
                   min-w-[104px]
                   flex-1
-                  animate-pulse
+                  motion-safe:animate-pulse
                   rounded-[13px]
                   border
                   border-white/[0.05]
@@ -1123,6 +1115,7 @@ function AvailabilityPicker({
         </div>
 
         <div
+          aria-hidden="true"
           className="
             mt-5
             rounded-[16px]
@@ -1136,7 +1129,7 @@ function AvailabilityPicker({
             className="
               h-[11px]
               w-[130px]
-              animate-pulse
+              motion-safe:animate-pulse
               rounded-full
               bg-white/[0.05]
             "
@@ -1166,7 +1159,7 @@ function AvailabilityPicker({
                   }
                   className="
                     h-[44px]
-                    animate-pulse
+                    motion-safe:animate-pulse
                     rounded-[11px]
                     bg-white/[0.035]
                   "
@@ -1213,15 +1206,16 @@ function AvailabilityPicker({
             1.5
           }
           className="
-            text-white/25
+            text-white/65
           "
         />
 
         <p
+          role="alert"
           className="
             mt-4
             text-[12px]
-            text-white/48
+            text-white/65
           "
         >
           {error}
@@ -1235,7 +1229,7 @@ function AvailabilityPicker({
           className="
             mt-5
             inline-flex
-            h-[40px]
+            min-h-11
             items-center
             gap-2
             rounded-full
@@ -1244,7 +1238,7 @@ function AvailabilityPicker({
             px-5
             text-[10px]
             font-semibold
-            text-white/60
+            text-white/65
             transition-all
 
             hover:border-white/[0.18]
@@ -1263,6 +1257,7 @@ function AvailabilityPicker({
 
           Try again
         </button>
+        {emailFallback}
       </div>
     );
   }
@@ -1300,11 +1295,12 @@ function AvailabilityPicker({
             1.5
           }
           className="
-            text-white/24
+            text-white/65
           "
         />
 
         <p
+          role="status"
           className="
             mt-4
             text-[13px]
@@ -1321,7 +1317,7 @@ function AvailabilityPicker({
             max-w-[320px]
             text-[10.5px]
             leading-[1.65]
-            text-white/30
+            text-white/65
           "
         >
           There are currently
@@ -1329,6 +1325,7 @@ function AvailabilityPicker({
           slots in the next 30
           days.
         </p>
+        {emailFallback}
       </div>
     );
   }
@@ -1360,7 +1357,7 @@ function AvailabilityPicker({
               uppercase
               tracking-[0.2em]
 
-              text-white/23
+              text-white/65
             "
           >
             Available dates
@@ -1372,7 +1369,7 @@ function AvailabilityPicker({
 
               text-[9px]
 
-              text-white/19
+              text-white/65
             "
           >
             {pickerMode ===
@@ -1420,7 +1417,7 @@ function AvailabilityPicker({
             text-[9px]
             font-semibold
 
-            text-white/43
+            text-white/65
 
             transition-all
             duration-200
@@ -1532,7 +1529,7 @@ function AvailabilityPicker({
 
                   bg-white/[0.02]
 
-                  text-white/38
+                  text-white/65
 
                   transition-all
 
@@ -1580,7 +1577,7 @@ function AvailabilityPicker({
 
                   bg-white/[0.02]
 
-                  text-white/38
+                  text-white/65
 
                   transition-all
 
@@ -1698,6 +1695,7 @@ function AvailabilityPicker({
                           day.date
                         }
                         type="button"
+                        aria-pressed={active}
                         onClick={() =>
                           onDateChange(
                             day.date,
@@ -1768,7 +1766,7 @@ function AvailabilityPicker({
                             ${
                               active
                                 ? "text-[#FF7040]"
-                                : "text-white/25"
+                                : "text-white/65"
                             }
                           `}
                         >
@@ -1845,7 +1843,7 @@ function AvailabilityPicker({
                       1.6
                     }
                     className="
-                      text-white/25
+                      text-white/65
 
                       transition-colors
 
@@ -1860,7 +1858,7 @@ function AvailabilityPicker({
                       text-[9px]
                       font-semibold
 
-                      text-white/42
+                      text-white/65
 
                       transition-colors
 
@@ -1981,7 +1979,7 @@ function AvailabilityPicker({
                     uppercase
                     tracking-[0.16em]
 
-                    text-white/18
+                    text-white/65
                   "
                 >
                   Select an available
@@ -2033,7 +2031,7 @@ function AvailabilityPicker({
 
                     rounded-full
 
-                    text-white/35
+                    text-white/65
 
                     transition-all
 
@@ -2096,7 +2094,7 @@ function AvailabilityPicker({
 
                     rounded-full
 
-                    text-white/35
+                    text-white/65
 
                     transition-all
 
@@ -2167,7 +2165,7 @@ function AvailabilityPicker({
                         uppercase
                         tracking-[0.14em]
 
-                        text-white/17
+                        text-white/65
                       "
                     >
                       {day}
@@ -2236,6 +2234,8 @@ function AvailabilityPicker({
                           dateKey
                         }
                         type="button"
+                        aria-label={formatDateKey(dateKey)}
+                        aria-pressed={active}
                         disabled={
                           !available
                         }
@@ -2282,7 +2282,7 @@ function AvailabilityPicker({
 
                                   bg-white/[0.018]
 
-                                  text-white/57
+                                  text-white/65
 
                                   hover:border-white/[0.10]
                                   hover:bg-white/[0.045]
@@ -2360,7 +2360,7 @@ function AvailabilityPicker({
 
                     text-[8px]
 
-                    text-white/20
+                    text-white/65
                   "
                 >
                   <span
@@ -2381,7 +2381,7 @@ function AvailabilityPicker({
                   className="
                     text-[8px]
 
-                    text-white/14
+                    text-white/65
                   "
                 >
                   Next 30 days
@@ -2429,7 +2429,7 @@ function AvailabilityPicker({
                   uppercase
                   tracking-[0.2em]
 
-                  text-white/23
+                  text-white/65
                 "
               >
                 Available times
@@ -2462,7 +2462,7 @@ function AvailabilityPicker({
                   uppercase
                   tracking-[0.14em]
 
-                  text-white/20
+                  text-white/65
                 "
               >
                 <Clock3
@@ -2558,7 +2558,7 @@ function AvailabilityPicker({
 
                             bg-white/[0.022]
 
-                            text-white/55
+                            text-white/65
 
                             hover:border-white/[0.15]
                             hover:bg-white/[0.04]
@@ -2586,6 +2586,16 @@ function AvailabilityPicker({
 ========================================================= */
 
 export function BookingWizard() {
+  const focusStepHeading = useCallback((heading: HTMLHeadingElement | null) => { heading?.focus(); }, []);
+  const timeHeadingRef = useRef<HTMLHeadingElement | null>(null);
+  const focusOnReturnRef = useRef(false);
+  const mountTimeHeading = useCallback((heading: HTMLHeadingElement | null) => {
+    timeHeadingRef.current = heading;
+    if (heading && focusOnReturnRef.current) {
+      focusOnReturnRef.current = false;
+      heading.focus();
+    }
+  }, []);
   const reduceMotion =
     useReducedMotion();
 
@@ -2596,6 +2606,11 @@ export function BookingWizard() {
     useState<FlowView>(
       "time",
     );
+
+  function returnToTime() {
+    focusOnReturnRef.current = true;
+    setView("time");
+  }
 
   const [
     details,
@@ -2726,33 +2741,31 @@ export function BookingWizard() {
 
   const availabilityRequestId = useRef(0);
 
-  const loadAvailability = useCallback(async (force = false) => {
+  const loadAvailability = useCallback((force = false) => {
     const requestId = ++availabilityRequestId.current;
-    if (force) setAvailability(null);
-    setAvailabilityStatus("loading");
-    setAvailabilityError("");
-    try {
-      const result = await requestAvailability(force);
+    return requestAvailability(force).then(result => {
       if (requestId !== availabilityRequestId.current) return;
       applyAvailability(result);
       setAvailabilityStatus("idle");
-    } catch (error) {
+    }).catch(error => {
       if (requestId !== availabilityRequestId.current) return;
       setAvailability(null);
       setAvailabilityStatus("error");
       setAvailabilityError(error instanceof Error ? error.message : "Could not load availability.");
-    }
+    });
   }, [applyAvailability]);
 
+  useEffect(() => {
+    void loadAvailability();
+    return () => { availabilityRequestId.current += 1; };
+  }, [loadAvailability]);
 
-  useEffect(
-    () => {
-      void loadAvailability();
-    },
-    [
-      loadAvailability,
-    ],
-  );
+  const refreshAvailability = useCallback(() => {
+    setAvailability(null);
+    setAvailabilityStatus("loading");
+    setAvailabilityError("");
+    return loadAvailability(true);
+  }, [loadAvailability]);
 
   /* =======================================================
      DETAILS
@@ -2766,6 +2779,7 @@ export function BookingWizard() {
       value:
         string,
     ) => {
+      setSubmitError("");
       setDetails(
         (
           current,
@@ -2922,9 +2936,7 @@ export function BookingWizard() {
               null,
             );
 
-            setView(
-              "time",
-            );
+            returnToTime();
 
             setSubmitStatus(
               "idle",
@@ -2935,9 +2947,7 @@ export function BookingWizard() {
                 "That time was just booked. Please choose another.",
             );
 
-            await loadAvailability(
-              true,
-            );
+            await refreshAvailability();
 
             return;
           }
@@ -3019,6 +3029,7 @@ export function BookingWizard() {
         view ===
           "details") && (
         <BookingStepper
+          submitting={submitStatus === "loading"}
           active={
             view
           }
@@ -3027,9 +3038,7 @@ export function BookingWizard() {
               "",
             );
 
-            setView(
-              "time",
-            );
+            returnToTime();
           }}
         />
       )}
@@ -3087,6 +3096,8 @@ export function BookingWizard() {
             "
           >
             <h3
+              ref={mountTimeHeading}
+              tabIndex={-1}
               className="
                 text-[20px]
                 font-medium
@@ -3105,7 +3116,7 @@ export function BookingWizard() {
                 text-[11px]
                 leading-[1.7]
 
-                text-white/34
+                text-white/65
               "
             >
               Pick an available
@@ -3114,7 +3125,7 @@ export function BookingWizard() {
             </p>
 
             {submitError && (
-              <div
+              <div role="alert" id="booking-form-error"
                 className="
                   mt-5
 
@@ -3130,7 +3141,7 @@ export function BookingWizard() {
 
                   text-[10.5px]
 
-                  text-white/60
+                  text-white/65
                 "
               >
                 {
@@ -3190,11 +3201,10 @@ export function BookingWizard() {
                   "details",
                 );
               }}
-              onRetry={() =>
-                void loadAvailability(
-                  true,
-                )
-              }
+              onRetry={() => {
+                timeHeadingRef.current?.focus();
+                void refreshAvailability();
+              }}
             />
           </motion.div>
         )}
@@ -3259,6 +3269,8 @@ export function BookingWizard() {
               >
                 <div>
                   <h3
+                    ref={focusStepHeading}
+                    tabIndex={-1}
                     className="
                       text-[20px]
                       font-medium
@@ -3279,7 +3291,7 @@ export function BookingWizard() {
                       text-[11px]
                       leading-[1.7]
 
-                      text-white/34
+                      text-white/65
                     "
                   >
                     So I can come into
@@ -3292,11 +3304,8 @@ export function BookingWizard() {
                 {selectedDay && (
                   <button
                     type="button"
-                    onClick={() =>
-                      setView(
-                        "time",
-                      )
-                    }
+                    onClick={returnToTime}
+                    disabled={submitStatus === "loading"}
                     className="
                       shrink-0
 
@@ -3316,6 +3325,7 @@ export function BookingWizard() {
 
                       hover:border-white/[0.13]
                       hover:bg-white/[0.04]
+                      disabled:opacity-55
                     "
                   >
                     <span
@@ -3347,7 +3357,7 @@ export function BookingWizard() {
                         uppercase
                         tracking-[0.14em]
 
-                        text-white/20
+                        text-white/65
                       "
                     >
                       Change time
@@ -3357,6 +3367,13 @@ export function BookingWizard() {
               </div>
 
               <form
+                aria-describedby={submitError ? "booking-form-error" : undefined}
+                onInvalid={event => {
+                  const field = event.target as HTMLInputElement;
+                  if (field !== field.form?.querySelector(":invalid")) return;
+                  setSubmitStatus("error");
+                  setSubmitError(`${field.labels?.[0]?.textContent?.replace("*", "").trim() ?? "Field"}: ${field.validationMessage}`);
+                }}
                 onSubmit={
                   handleBookingSubmit
                 }
@@ -3392,9 +3409,9 @@ export function BookingWizard() {
                   </label>
                 </div>
 
-                <p className="mb-5 text-[12px] leading-6 text-white/60">
+                <p className="mb-5 text-[12px] leading-6 text-white/65">
                   Your details are used to arrange and manage this call. Read the{" "}
-                  <a href="/privacy" className="rounded-sm underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#FF8054]">privacy notice</a>.
+                  <Link href="/privacy" className="rounded-sm underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#FF8054]">privacy notice</Link>.
                 </p>
 
                 {/* NAME + EMAIL */}
@@ -3524,7 +3541,7 @@ export function BookingWizard() {
                         uppercase
                         tracking-[0.22em]
 
-                        text-white/38
+                        text-white/65
                       "
                     >
                       Website
@@ -3536,7 +3553,7 @@ export function BookingWizard() {
                         uppercase
                         tracking-[0.14em]
 
-                        text-white/17
+                        text-white/65
                       "
                     >
                       Optional
@@ -3623,7 +3640,7 @@ export function BookingWizard() {
                           text-[9.5px]
                           leading-[1.6]
 
-                          text-white/27
+                          text-white/65
                         "
                       >
                         What&apos;s
@@ -3644,7 +3661,7 @@ export function BookingWizard() {
                         uppercase
                         tracking-[0.14em]
 
-                        text-white/17
+                        text-white/65
                       "
                     >
                       Optional
@@ -3701,7 +3718,7 @@ export function BookingWizard() {
                       transition-all
                       duration-200
 
-                      placeholder:text-white/20
+                      placeholder:text-white/65
 
                       hover:border-white/[0.13]
 
@@ -3715,7 +3732,7 @@ export function BookingWizard() {
                 {submitStatus ===
                   "error" &&
                   submitError && (
-                    <div
+                    <div role="alert" id="booking-form-error"
                       className="
                         mt-5
 
@@ -3779,7 +3796,7 @@ export function BookingWizard() {
                       text-[10px]
                       font-semibold
 
-                      text-white/35
+                      text-white/65
 
                       transition-colors
 
@@ -3799,7 +3816,7 @@ export function BookingWizard() {
                   </button>
 
                   <motion.button
-                    type="submit"
+                    type="submit" data-booking-submit
                     disabled={
                       submitStatus ===
                       "loading"
@@ -3885,7 +3902,7 @@ export function BookingWizard() {
                     text-[8.5px]
                     leading-[1.55]
 
-                    text-white/17
+                    text-white/65
                   "
                 >
                   No payment. No
@@ -4007,6 +4024,8 @@ export function BookingWizard() {
               </p>
 
               <h3
+                ref={focusStepHeading}
+                tabIndex={-1}
                 className="
                   mt-3
 
@@ -4031,7 +4050,7 @@ export function BookingWizard() {
                   text-[11px]
                   leading-[1.7]
 
-                  text-white/31
+                  text-white/65
                 "
               >
                 Your discovery call
@@ -4075,7 +4094,7 @@ export function BookingWizard() {
 
                     text-[13px]
 
-                    text-white/48
+                    text-white/65
                   "
                 >
                   {formatBookingTimeRange(
@@ -4104,7 +4123,7 @@ export function BookingWizard() {
                       1.6
                     }
                     className="
-                      text-white/18
+                      text-white/65
                     "
                   />
 
@@ -4114,7 +4133,7 @@ export function BookingWizard() {
                       uppercase
                       tracking-[0.15em]
 
-                      text-white/19
+                      text-white/65
                     "
                   >
                     {
@@ -4132,7 +4151,7 @@ export function BookingWizard() {
                   text-[11px]
                   leading-[1.7]
 
-                  text-white/37
+                  text-white/65
                 "
               >
                 {confirmationEmailSent
@@ -4141,7 +4160,7 @@ export function BookingWizard() {
                       Confirmation sent to{" "}
                       <span
                         className="
-                          text-white/60
+                          text-white/65
                         "
                       >
                         {
@@ -4163,7 +4182,7 @@ export function BookingWizard() {
                   text-[10px]
                   leading-[1.7]
 
-                  text-white/23
+                  text-white/65
                 "
               >
                 Your Google Meet link
@@ -4191,7 +4210,7 @@ export function BookingWizard() {
                   text-[8.5px]
                   leading-[1.7]
 
-                  text-white/16
+                  text-white/65
                 "
               >
                 Need to make a

@@ -9,12 +9,12 @@ import styles from "./SystemDiagram.module.css";
 
 const WorkspaceViews = lazy(() => import("./WorkspaceViews"));
 const dock = [
-  { id: "workflow", label: "Workflow", tip: "Watch the enquiry workflow", Icon: Workflow },
-  { id: "crm", label: "CRM", tip: "Inspect company and contact records", Icon: UsersRound },
-  { id: "inbox", label: "Inbox", tip: "Review enquiries and drafts", Icon: Inbox },
-  { id: "projects", label: "Projects", tip: "View projects and tasks", Icon: FolderKanban },
-  { id: "analytics", label: "Analytics", tip: "Explore demo reporting", Icon: BarChart3 },
-  { id: "activity", label: "Activity", tip: "Inspect workflow events", Icon: Activity },
+  { id: "workflow", label: "Workflow", Icon: Workflow },
+  { id: "crm", label: "CRM", Icon: UsersRound },
+  { id: "inbox", label: "Inbox", Icon: Inbox },
+  { id: "projects", label: "Projects", Icon: FolderKanban },
+  { id: "analytics", label: "Analytics", Icon: BarChart3 },
+  { id: "activity", label: "Activity", Icon: Activity },
 ] as const;
 
 const nodes = [
@@ -242,11 +242,9 @@ export function SystemDiagram() {
         <div className={styles.brand}>
           <BrandSymbol size={24} />
           <strong>VLKO Systems</strong>
-          <span className={styles.workspaceName}>Workspace</span>
         </div>
         <div className={styles.systemActions}>
-          <span className={styles.operational}><i /> Systems operational</span>
-          <span className={styles.demoBadge}>Interactive demo</span>
+          <span className={styles.demoLabel}>Demo</span>
           <div className={styles.playback}>
             <button type="button" className={styles.iconButton} aria-label={wantsPlay && !complete ? "Pause workflow" : "Play workflow"} title={wantsPlay && !complete ? "Pause workflow" : "Play workflow"} onClick={() => complete ? replay() : setPlayPreference(!wantsPlay)}>
               {wantsPlay && !complete ? <CirclePause size={17} /> : <Play size={16} />}
@@ -269,13 +267,12 @@ export function SystemDiagram() {
 
       <div className={styles.dockArea}>
         <nav className={styles.dock} aria-label="VLKO Systems modules">
-          {dock.map(({ id: module, label, tip, Icon }, index) => {
+          {dock.map(({ id: module, label, Icon }, index) => {
             const active = activeModule === module;
             const source = `${id}-dock-${module}`;
-            return <button key={module} type="button" id={source} ref={(element) => { dockButtons.current[index] = element; }} aria-current={active ? "true" : undefined} aria-controls={`${id}-workspace`} aria-labelledby={`${source}-label`} aria-describedby={`${source}-tip`} className={styles.dockButton} onClick={() => open(module, source)} onKeyDown={(event) => handleDockKey(event, index)}>
-              <span className={styles.dockIcon}><Icon size={20} aria-hidden="true" /></span>
-              <span id={`${source}-label`} className={styles.dockLabel}>{label}</span>
-              <span id={`${source}-tip`} className={styles.tooltip} role="tooltip">{tip}</span>
+            return <button key={module} type="button" id={source} ref={(element) => { dockButtons.current[index] = element; }} aria-label={label} aria-current={active ? "true" : undefined} aria-controls={`${id}-workspace`} className={styles.dockButton} onClick={() => open(module, source)} onKeyDown={(event) => handleDockKey(event, index)}>
+              <Icon size={21} strokeWidth={1.7} className={styles.dockIcon} aria-hidden="true" />
+              <span id={`${source}-tip`} className={styles.tooltip} aria-hidden="true">{label}</span>
             </button>;
           })}
         </nav>

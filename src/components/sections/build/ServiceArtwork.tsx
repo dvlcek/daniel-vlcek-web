@@ -26,7 +26,7 @@ export function ServiceArtwork({ service }: { service: ServiceSlug }) {
         src={src}
         alt={alt}
         fill
-        sizes="(min-width: 1280px) 370px, (min-width: 1024px) 29vw, (min-width: 768px) 40vw, calc(100vw - 42px)"
+        sizes="(min-width: 1280px) 384px, (min-width: 768px) 33vw, (min-width: 640px) calc(100vw - 66px), calc(100vw - 42px)"
         className={styles.image}
       />
     </figure>

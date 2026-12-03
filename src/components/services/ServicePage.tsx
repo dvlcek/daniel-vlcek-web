@@ -3,7 +3,7 @@ import { ArrowRight } from "lucide-react";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { Container } from "@/components/ui/Container";
-import { services, type Service } from "@/content/services";
+import { enquiryWorkflowExample, services, type Service } from "@/content/services";
 import { legalContactEmail } from "@/lib/legal-details";
 import styles from "./ServicePage.module.css";
 
@@ -93,6 +93,24 @@ export function ServicePage({ service }: { service: Service }) {
             </div>
           </Container>
         </section>
+
+        {service.slug === "automation-ai" && (
+          <section id={enquiryWorkflowExample.id} aria-labelledby="workflow-example-heading" className={`section-space ${styles.example}`}>
+            <Container>
+              <p className={`eyebrow ${styles.accent}`}>Illustrative workflow</p>
+              <h2 id="workflow-example-heading" className="section-heading intro-gap">{enquiryWorkflowExample.title}</h2>
+              <p className={`section-copy intro-gap ${styles.muted}`}>{enquiryWorkflowExample.summary}</p>
+              <ol className={`${styles.steps} ${styles.exampleSteps}`} role="list">
+                {enquiryWorkflowExample.steps.map(step => (
+                  <li key={step.title} className={styles.step}>
+                    <h3 className="card-title card-title--small">{step.title}</h3>
+                    <p className={`body-copy ${styles.muted}`}>{step.description}</p>
+                  </li>
+                ))}
+              </ol>
+            </Container>
+          </section>
+        )}
 
         <section aria-labelledby="process-heading" className="section-space">
           <Container>

@@ -1,0 +1,71 @@
+.figure {
+  display: grid;
+  align-content: center;
+  min-height: 100%;
+  color: var(--marketing-fg-dark);
+}
+
+.caption { color: var(--marketing-accent-on-dark); }
+
+.stages {
+  display: grid;
+  gap: 1.15rem;
+  margin: clamp(1.25rem, 3vw, 2.5rem) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.stage {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: baseline;
+  gap: .75rem;
+  padding-top: .75rem;
+  border-top: 1px solid var(--marketing-line-dark);
+}
+
+.stage strong {
+  font-size: clamp(1rem, 1.42vw, 1.375rem);
+  font-weight: 500;
+  letter-spacing: -.025em;
+  line-height: 1.25;
+}
+
+.stage p {
+  margin-top: .45rem;
+  color: var(--marketing-muted-dark);
+  font-size: var(--marketing-type-caption);
+  line-height: 1.4;
+}
+
+.marker {
+  width: .38rem;
+  height: .38rem;
+  border-radius: 50%;
+  background: var(--marketing-accent-on-dark);
+}
+
+.arrow { display: none; }
+
+.compact {
+  min-height: 0;
+  height: 100%;
+  padding: 1rem;
+  background: var(--surface-dark);
+}
+
+.compact .stages { margin: 0; gap: .55rem; }
+.compact .stage { padding-top: .45rem; }
+.compact .stage strong { font-size: .875rem; }
+
+@media (min-width: 640px) {
+  .stages { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .85rem; }
+  .stage { grid-template-columns: minmax(0, 1fr); gap: .7rem; }
+  .arrow {
+    position: absolute;
+    inset: -.5rem 0 auto auto;
+    display: block;
+    color: var(--marketing-accent-on-dark);
+  }
+}

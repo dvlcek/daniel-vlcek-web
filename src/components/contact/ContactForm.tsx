@@ -1,5 +1,7 @@
 "use client";
 
+import Link from "next/link";
+
 import type {
   FormEvent,
 } from "react";
@@ -58,9 +60,6 @@ export function ContactForm() {
         formData.get("email") ?? "",
       ).trim(),
 
-      company: String(
-        formData.get("company") ?? "",
-      ).trim(),
 
       website: String(
         formData.get("website") ?? "",
@@ -160,7 +159,7 @@ export function ContactForm() {
           />
         </div>
 
-        <h3
+        <h3 role="status"
           className="
             mt-4
 
@@ -208,6 +207,7 @@ export function ContactForm() {
 
   return (
     <form
+      method="post"
       onSubmit={handleSubmit}
       className="space-y-4"
     >
@@ -274,13 +274,6 @@ export function ContactForm() {
           sm:grid-cols-2
         "
       >
-        <Field
-          label="Company"
-          name="company"
-          placeholder="Your company"
-          autoComplete="organization"
-          required
-        />
 
         <Field
           label="Website"
@@ -352,6 +345,7 @@ export function ContactForm() {
       {state === "error" &&
         errorMessage && (
           <p
+            role="alert"
             className="
               text-[11px]
               text-red-400
@@ -432,7 +426,7 @@ export function ContactForm() {
         "
       >
         Your details are used to handle your enquiry. Read the{" "}
-        <a href="/privacy" className="rounded-sm underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#FF8054]">privacy notice</a>.
+        <Link href="/privacy" className="rounded-sm underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#FF8054]">privacy notice</Link>.
       </p>
     </form>
   );

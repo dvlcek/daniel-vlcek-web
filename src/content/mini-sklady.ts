@@ -14,10 +14,10 @@ export const miniSklady: EditorialProject = {
   projectType: "Digital Business Infrastructure",
   scope: "Website, Custom Software & Automation",
   liveUrl: "https://miniskladyslovensko.sk/",
-  headline: "From a business idea to an automated rental business.",
-  introduction: "A complete digital platform for a self-storage business, connecting online reservations, recurring payments, automated invoicing and business management.",
-  summary: "A complete self-storage platform connecting online reservations, recurring payments and automated business operations.",
-  description: "A custom-built digital infrastructure for a self-storage business, designed to automate the rental lifecycle and reduce manual administration.",
+  headline: "Online reservations connected to billing and digital access.",
+  introduction: "Customers choose a unit and a start date online. On the first rental day, billing begins and a confirmed payment triggers the invoice and access instructions.",
+  summary: "Customers reserve storage online. The platform handles monthly billing, invoices and access instructions.",
+  description: "Customers reserve a unit and choose a start date online. The platform links their reservation to recurring billing, invoicing and digital access. The team manages availability, agreements and payment exceptions in one place.",
   seo: {
     title: "Mini Sklady — Self-Storage Platform Case Study",
     description: "See how Mini Sklady connects online storage reservations, recurring payments, automated invoicing and rental operations in one live platform.",
@@ -38,7 +38,8 @@ export const miniSklady: EditorialProject = {
       {
         id: "starting-point",
         label: "The starting point",
-        heading: "A business idea. A blank canvas.",
+        navDescription: "The brief and the business context.",
+        heading: "The brief started with online reservations.",
         paragraphs: [
           "Mini Sklady started with a business idea and a straightforward request: a website where customers could rent storage space.",
           "The business had no existing digital infrastructure, customer management system or established operational workflow. The opportunity was to build the digital foundation for the whole business.",
@@ -47,7 +48,8 @@ export const miniSklady: EditorialProject = {
       {
         id: "solution",
         label: "The solution",
-        heading: "A complete digital foundation.",
+        navDescription: "Reservations, billing and access in one system.",
+        heading: "One platform for reservations, billing and access.",
         paragraphs: [
           "The platform was designed to minimize manual administration from day one. Customers can compare storage options, select a rental start date and complete their reservation online.",
           "The solution connects the customer-facing website with payment processing, invoicing, customer communication and internal business management.",
@@ -64,7 +66,8 @@ export const miniSklady: EditorialProject = {
       {
         id: "customer-experience",
         label: "The customer experience",
-        heading: "One connected rental lifecycle.",
+        navDescription: "From choosing a unit to getting access.",
+        heading: "What happens after a customer reserves a unit?",
         paragraphs: [
           "Customers can reserve storage space in advance without creating an account. Billing begins on the selected rental start date. Once payment is confirmed, the customer automatically receives access information.",
           "The rental continues through recurring monthly payments until cancellation.",
@@ -81,7 +84,8 @@ export const miniSklady: EditorialProject = {
       {
         id: "business-management",
         label: "Business management",
-        heading: "Everything under control.",
+        navDescription: "How the team runs rentals day to day.",
+        heading: "How the team manages rentals day to day.",
         paragraphs: [
           "A custom administration platform connects customer activity with daily rental operations. Business owners manage availability, reservations, agreements, invoices and payment status in one place.",
           "Integrated lead tracking and analytics help owners see how customers interact with the business and how it develops over time.",
@@ -98,7 +102,8 @@ export const miniSklady: EditorialProject = {
       {
         id: "automation",
         label: "Automation by design",
-        heading: "Less administration. More capacity to grow.",
+        navDescription: "Routine payments and how exceptions are handled.",
+        heading: "Routine steps run automatically.",
         paragraphs: [
           "Automated workflows connect reservations, payment processing, invoicing and customer communication. Routine transactions run without individual manual processing. The platform was designed to reduce the need for dedicated staff to handle day-to-day rental administration.",
           "Defined processes handle failed payments and cancellations, so business owners can focus on oversight and exceptions.",
@@ -107,7 +112,8 @@ export const miniSklady: EditorialProject = {
       {
         id: "outcome",
         label: "The outcome",
-        heading: "Built to operate. Designed to grow.",
+        navDescription: "What the live platform handles today.",
+        heading: "What the live platform handles today.",
         paragraphs: [
           "The platform is live and supports an active rental business. Its automated workflows let the company serve more customers without a proportional increase in administrative workload.",
         ],
@@ -121,19 +127,18 @@ export const miniSklady: EditorialProject = {
       {
         id: "partnership",
         label: "Ongoing partnership",
+        navDescription: "Hosting, support and continuous improvements.",
         heading: "A long-term technology partnership.",
         paragraphs: [
           "The collaboration continues beyond launch. Hosting, infrastructure maintenance, technical support and ongoing improvements help the business stay reliable and prepared for growth.",
         ],
       },
     ],
-    closing: "A website was the initial request. A connected digital business infrastructure was the solution.",
-    relatedSlugs: [],
+    relatedSlugs: ["ai-automation-systems", "pokracuj-studio"],
     cta: {
-      heading: "Have a business idea?",
-      subheading: "Let’s build the infrastructure behind it.",
-      description: "From customer-facing experiences to connected business systems and intelligent automation, let’s build a solution around the way your business works.",
-      primary: "Book a strategy call",
+      heading: "Need to connect bookings, billing and operations?",
+      description: "Tell me how customers book today and what your team needs to manage after a reservation.",
+      primary: "Book a discovery call",
       secondary: "Explore more projects",
     },
   },

@@ -4,6 +4,14 @@
   overflow-wrap: anywhere;
 }
 
+.example {
+  border-bottom: 1px solid var(--marketing-line-light);
+  scroll-margin-block-start: 104px;
+}
+
+.steps.exampleSteps { grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); }
+.exampleSteps .step h3 { margin-top: 0; }
+
 .hero {
   padding-top: calc(82px + var(--content-space));
   padding-bottom: var(--section-space);
