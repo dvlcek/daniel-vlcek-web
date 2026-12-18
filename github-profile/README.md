@@ -1,68 +1,74 @@
 <div align="center">
 
-<img src="assets/banner.svg" width="100%" alt="Daniel Vlcek — Building the next version of your business. Custom software, business platforms, and AI automation." />
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/banner-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="assets/banner-light.svg">
+  <img src="assets/banner-light.svg" width="100%" alt="Daniel Vlcek — Building the next version of your business. Custom software, connected business systems, and practical AI automation.">
+</picture>
 
-<br />
+<br>
 
-**Software Engineer · Founder, VLKO Ventures · Business & Digital Transformation Partner**
+**Software Engineer · Founder, VLKO Ventures**
 
-I build custom software and connected systems that help businesses work better.
+Business & Digital Transformation Partner — Vienna, Austria
 
-[Website](https://danielvlko.com) &nbsp;·&nbsp; [Selected work](https://danielvlko.com/#work) &nbsp;·&nbsp; [LinkedIn](https://www.linkedin.com/in/danielvlko/) &nbsp;·&nbsp; [Open-source project](https://github.com/dvlcek/codex-control-center)
+[Website](https://danielvlko.com) &nbsp;·&nbsp; [LinkedIn](https://www.linkedin.com/in/danielvlko/) &nbsp;·&nbsp; [Email](mailto:daniel@danielvlko.com)
 
 </div>
 
 ---
 
-### What I do
+## Building the next version of your business
 
-Businesses rarely need more disconnected tools. They need software that fits how their teams actually work.
+I build custom software and connected systems that help businesses work better: web and mobile applications, internal platforms, client portals, APIs, integrations, and AI-powered workflows.
 
-I design and build **web and mobile applications, internal business platforms, client portals, APIs, and AI-powered workflows**. The goal is to remove repetitive work, connect existing operations, and give people more time for the work that matters.
+Businesses rarely need more disconnected tools. They need software that fits how their teams actually work — removing repetitive work, connecting existing operations, and giving people more time for customers, judgement, and meaningful work.
 
-My work sits between **business strategy and hands-on engineering** — from understanding a process to shipping and improving the system behind it.
+My work sits between **business strategy and hands-on engineering**: from understanding a process, to designing the system behind it, to shipping and improving it.
 
-### Selected work
+## What I build
 
-| Project | What it solves | Type |
+| Custom software & digital products | Automation & intelligent systems |
+| :--- | :--- |
+| Business platforms and internal tools | Process automation and CRM workflows |
+| Web applications, portals, and e-commerce | API integrations and connected infrastructure |
+| Mobile applications where they earn their place | AI assistants, document and data workflows |
+| Dashboards, booking, invoicing, and subscriptions | Human-supervised agents and MCP tooling |
+
+## Selected work
+
+| Project | Focus | Status |
 | :--- | :--- | :--- |
-| **[VLKO Business OS](https://github.com/dvlcek/daniel-vlcek-web/blob/main/case-studies/vlko-business-os.md)** | Connects leads, discovery, delivery and client collaboration in one operational workflow. | Private product · case study |
-| **[VLKO Finance](https://github.com/dvlcek/daniel-vlcek-web/blob/main/case-studies/vlko-finance.md)** | Brings quoting, invoicing, recurring processes and payment visibility together. | Private product · case study |
-| **[VLKO Motion](https://github.com/dvlcek/daniel-vlcek-web/blob/main/case-studies/vlko-motion.md)** | Makes training history, exercise data and progress analysis more useful to lifters. | Product in development · case study |
-| **[Mini Sklady](https://github.com/dvlcek/daniel-vlcek-web/blob/main/case-studies/mini-sklady.md)** | Digital customer experience and workflow thinking for self-storage. | Selected work · case study |
-| **[Codex Control Center](https://github.com/dvlcek/codex-control-center)** | Local-first desktop companion for staying on top of active Codex work. | Open source · developer tool |
+| **VLKO Business OS** | Connecting leads, clients, discovery, projects, and client collaboration in one operational workflow | Private product |
+| **VLKO Finance** | Quoting, invoicing, recurring workflows, and payment visibility | Private product |
+| **VLKO Motion** | Fitness application: exercise database, training history, and progress analytics | In development |
+| **Mini Sklady** | Digital experience and operational workflows for self-storage | Selected work |
+| **[Codex Control Center](https://github.com/dvlcek/codex-control-center)** | Local-first desktop companion for monitoring OpenAI Codex sessions, usage, and activity | Open source |
 
-> Selected private work is presented at a high level. Source code, customer data, sensitive architecture and unannounced details remain private. Product capabilities and public availability vary.
+<sub>Private work is described at a high level only. Source code, customer information, and unannounced details remain private. Planned features are not presented as shipped.</sub>
 
-### How I build
+## How I approach a problem
 
 ```text
-Understand the workflow
-        ↓
-Design the right system
-        ↓
-Build, connect and automate
-        ↓
-Measure, improve and scale
+Understand the workflow  →  Design the right system  →  Build, connect, automate  →  Measure and improve
 ```
 
-**What I care about:** simple interfaces, reliable integrations, maintainable architecture, security and measurable business value. AI is useful where it improves the workflow — not just because it is fashionable.
+The first question is not "what website do you need?" It is **what is slowing the business down, and what should the system achieve?**
 
-### Engineering focus
+What I care about: simple interfaces, reliable integrations, maintainable architecture, security, and measurable business value. AI belongs where it improves the workflow — not because it is fashionable.
 
-| Product engineering | Systems & automation | AI & developer tooling |
-| :--- | :--- | :--- |
-| TypeScript, React, Next.js | APIs, PostgreSQL, integrations | AI agents, MCP, LLM workflows |
-| Web apps, client portals, mobile experiences | n8n, event-driven processes | Tool orchestration, human-in-the-loop |
-| UX, performance, accessible UI | Authentication, permissions, deployment | Local-first desktop tooling |
+## Engineering
 
-The technologies here describe areas I actively work with; individual products use the stack that best suits their requirements.
+**Product:** TypeScript, JavaScript, Python, React, Next.js, Node.js
+**Systems:** PostgreSQL, REST APIs, webhooks, authentication and permissions, background jobs
+**Automation & AI:** n8n, OpenAI / Claude / Gemini APIs, MCP, structured outputs, tool calling
+**Delivery:** GitHub, Vercel, Stripe, logging, testing, deployment
 
-### Beyond client work
+Technology follows the project. These are the tools I actively build with, not a checklist for its own sake.
 
-I enjoy building practical tools, testing emerging AI workflows and working on products where engineering can make a visible difference. My current interests include **agentic systems, developer experience, interoperable business software and applied AI**.
+## Beyond client work
 
-For builders and hackathon teams: I enjoy turning an early concept into a usable prototype with a clear path to a real product.
+I build practical developer tools and test emerging AI workflows. Current interests: agentic systems, developer experience, interoperable business software, and applied AI. For builders and hackathon teams, I enjoy turning an early concept into a usable prototype with a clear path to a real product.
 
 ---
 
@@ -70,7 +76,7 @@ For builders and hackathon teams: I enjoy turning an early concept into a usable
 
 **Have a complex workflow, a software idea, or a product to build?**
 
-[Let's talk](https://danielvlko.com) &nbsp;·&nbsp; [Connect on LinkedIn](https://www.linkedin.com/in/danielvlko/)
+[danielvlko.com](https://danielvlko.com) &nbsp;·&nbsp; [daniel@danielvlko.com](mailto:daniel@danielvlko.com) &nbsp;·&nbsp; [LinkedIn](https://www.linkedin.com/in/danielvlko/)
 
 <sub>Vienna, Austria · Working with businesses across Europe</sub>
 

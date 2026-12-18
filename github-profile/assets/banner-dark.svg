@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="360" viewBox="0 0 1200 360" role="img" aria-labelledby="title desc">
+<title id="title">Daniel Vlcek — Building the next version of your business</title>
+<desc id="desc">Custom software, connected business systems, and practical AI automation. Vienna, Europe.</desc>
+<rect width="1200" height="360" fill="#0D1117"/>
+<g stroke="#F0F0EE" stroke-width="1" opacity=".06"><path d="M0 72H1200M0 144H1200M0 216H1200M0 288H1200"/><path d="M80 0V360M200 0V360M320 0V360M440 0V360M560 0V360M680 0V360M800 0V360M920 0V360M1040 0V360M1160 0V360"/></g>
+<rect x="36" y="33" width="1128" height="294" rx="8" fill="none" stroke="#F0F0EE" stroke-opacity=".16"/>
+<g transform="translate(890 56)" fill="none" stroke="#F0F0EE" stroke-width="2">
+<path d="M30 90H120L160 50H234"/><path d="M42 150H96L144 198H244"/><path d="M70 248H145L190 200H248"/>
+<circle cx="30" cy="90" r="8" fill="#0D1117"/><circle cx="234" cy="50" r="8" fill="#F0F0EE"/>
+<circle cx="42" cy="150" r="8" fill="#F0F0EE"/><circle cx="244" cy="198" r="8" fill="#0D1117"/>
+<circle cx="70" cy="248" r="8" fill="#0D1117"/><circle cx="248" cy="200" r="8" fill="#F0F0EE"/>
+<circle cx="145" cy="198" r="22" fill="#0D1117"/></g>
+<text x="78" y="86" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="700" letter-spacing="3.5" fill="#D8D8D4">VLKO  /  SOFTWARE &amp; SYSTEMS</text>
+<text x="76" y="160" font-family="Arial, Helvetica, sans-serif" font-size="59" font-weight="700" letter-spacing="-2.8" fill="#F0F0EE">Daniel Vlcek</text>
+<text x="78" y="205" font-family="Arial, Helvetica, sans-serif" font-size="25" letter-spacing="-.5" fill="#D8D8D4">Building the next version of your business.</text>
+<path d="M78 231H480" stroke="#F0F0EE" stroke-width="2"/>
+<text x="78" y="270" font-family="Arial, Helvetica, sans-serif" font-size="16" fill="#9A9A96">Custom software  ·  Connected systems  ·  AI automation</text>
+<text x="78" y="302" font-family="Arial, Helvetica, sans-serif" font-size="13" letter-spacing="1.5" fill="#9A9A96">VIENNA  /  EUROPE</text>
+</svg>
