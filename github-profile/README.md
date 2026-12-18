@@ -26,10 +26,10 @@ My work sits between **business strategy and hands-on engineering** — from und
 
 | Project | What it solves | Type |
 | :--- | :--- | :--- |
-| **[VLKO Business OS](https://github.com/dvlcek/daniel-vlcek-web/blob/docs/portfolio-showcase-2026/case-studies/vlko-business-os.md)** | Connects leads, discovery, delivery and client collaboration in one operational workflow. | Private product · case study |
-| **[VLKO Finance](https://github.com/dvlcek/daniel-vlcek-web/blob/docs/portfolio-showcase-2026/case-studies/vlko-finance.md)** | Brings quoting, invoicing, recurring processes and payment visibility together. | Private product · case study |
-| **[VLKO Motion](https://github.com/dvlcek/daniel-vlcek-web/blob/docs/portfolio-showcase-2026/case-studies/vlko-motion.md)** | Makes training history, exercise data and progress analysis more useful to lifters. | Product in development · case study |
-| **[Mini Sklady](https://github.com/dvlcek/daniel-vlcek-web/blob/docs/portfolio-showcase-2026/case-studies/mini-sklady.md)** | Digital customer experience and workflow thinking for self-storage. | Selected work · case study |
+| **[VLKO Business OS](https://github.com/dvlcek/daniel-vlcek-web/blob/main/case-studies/vlko-business-os.md)** | Connects leads, discovery, delivery and client collaboration in one operational workflow. | Private product · case study |
+| **[VLKO Finance](https://github.com/dvlcek/daniel-vlcek-web/blob/main/case-studies/vlko-finance.md)** | Brings quoting, invoicing, recurring processes and payment visibility together. | Private product · case study |
+| **[VLKO Motion](https://github.com/dvlcek/daniel-vlcek-web/blob/main/case-studies/vlko-motion.md)** | Makes training history, exercise data and progress analysis more useful to lifters. | Product in development · case study |
+| **[Mini Sklady](https://github.com/dvlcek/daniel-vlcek-web/blob/main/case-studies/mini-sklady.md)** | Digital customer experience and workflow thinking for self-storage. | Selected work · case study |
 | **[Codex Control Center](https://github.com/dvlcek/codex-control-center)** | Local-first desktop companion for staying on top of active Codex work. | Open source · developer tool |
 
 > Selected private work is presented at a high level. Source code, customer data, sensitive architecture and unannounced details remain private. Product capabilities and public availability vary.
