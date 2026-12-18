@@ -20,6 +20,21 @@ The goal is not to replace people with automation. It's to build useful systems 
 - Motion
 - Next.js App Router
 
+
+## Selected work
+
+A mix of public developer tools and private products. Case studies describe the problem and scope without publishing private source code, customer data or internal infrastructure.
+
+| Project | Focus | Case study |
+| --- | --- | --- |
+| VLKO Motion | Training intelligence and fitness software | [Explore](case-studies/vlko-motion.md) |
+| VLKO Finance | Invoicing, recurring workflows and integrations | [Explore](case-studies/vlko-finance.md) |
+| Mini Sklady | Self-storage digital experience | [Explore](case-studies/mini-sklady.md) |
+| VLKO Business OS | Client operations and project delivery | [Explore](case-studies/vlko-business-os.md) |
+| Codex Control Center | Local-first developer tooling | [Explore](case-studies/codex-control-center.md) |
+
+*These are project summaries, not claims that every feature is publicly available or deployed. Private projects remain private.*
+
 ## Local development
 
 ```bash
