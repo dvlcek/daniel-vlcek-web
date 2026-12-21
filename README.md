@@ -1,97 +1,70 @@
-# Daniel Vlcek Website — Phase 1 Foundation
+# Daniel Vlcek — Portfolio Website
 
-This repository is intentionally only the **foundation** of the final website.
+**Custom software, connected business systems and practical AI automation.**
 
-The goal is not to vibe-code the whole website in one pass. We will build it
-section by section so every important architectural and frontend decision is
-understood.
+The source for [danielvlko.com](https://danielvlko.com), my personal website and a place to explore how I approach product engineering and business transformation.
 
-## Stack
+> This repository documents the website implementation. Features and deployment status should be verified against the source and live site.
 
-- Next.js 16
-- React 19
+## What this project is about
+
+A clear, fast and accessible website that explains the problems I help businesses solve: fragmented workflows, repetitive manual work and software that doesn't fit the team.
+
+The goal is not to replace people with automation. It's to build useful systems that give people more time for important work.
+
+## Technology
+
+- Next.js 16 and React 19
 - TypeScript
 - Tailwind CSS 4
 - Motion
-- App Router
+- Next.js App Router
 
-## What is already prepared
 
-- production-style folder structure
-- strict TypeScript configuration
-- ESLint
-- Tailwind CSS
-- global design tokens
-- reusable Container component
-- initial Header
-- temporary Hero shell
-- folders for future sections/assets
-- original visual reference in `reference/`
+## Selected work
 
-## Run locally
+A mix of public developer tools and private products. Case studies describe the problem and scope without publishing private source code, customer data or internal infrastructure.
 
-Open a terminal in this folder and run:
+| Project | Focus | Case study |
+| --- | --- | --- |
+| VLKO Motion | Training intelligence and fitness software | [Explore](case-studies/vlko-motion.md) |
+| VLKO Finance | Invoicing, recurring workflows and integrations | [Explore](case-studies/vlko-finance.md) |
+| Mini Sklady | Self-storage digital experience | [Explore](case-studies/mini-sklady.md) |
+| VLKO Business OS | Client operations and project delivery | [Explore](case-studies/vlko-business-os.md) |
+| Codex Control Center | Local-first developer tooling | [Explore](case-studies/codex-control-center.md) |
 
-```powershell
+*These are project summaries, not claims that every feature is publicly available or deployed. Private projects remain private.*
+
+## Local development
+
+```bash
 npm install
 npm run dev
 ```
 
-Then open:
+Open [localhost:3000](http://localhost:3000).
 
-```text
-http://localhost:3000
-```
+## Project structure
 
-## Current architecture
+- `src/app/` — routes, layout and global styling
+- `src/components/` — reusable UI and page sections
+- `src/content/` — structured content
+- `src/lib/` — shared utilities
+- `src/types/` — TypeScript definitions
+- `reference/` — design references
 
-```text
-src/
-├── app/
-│   ├── globals.css
-│   ├── layout.tsx
-│   └── page.tsx
-├── components/
-│   ├── layout/
-│   │   └── Header.tsx
-│   ├── sections/
-│   │   └── HeroShell.tsx
-│   └── ui/
-│       └── Container.tsx
-├── content/
-├── lib/
-└── types/
-```
+## Engineering principles
 
-## Planned build order
+**Clarity first.** Visitors should understand the offer without decoding technical jargon.
 
-1. Foundation — DONE
-2. Hero structure
-3. Hero visual layers / Earth
-4. Hero typography and CTA
-5. Responsive Hero
-6. Problem section
-7. Connected System section
-8. Services
-9. Selected Work / case studies
-10. Process
-11. Why Daniel
-12. Final CTA
-13. Footer
-14. Motion pass
-15. Performance / accessibility / SEO
-16. Production deployment
+**Reusable by default.** Consistent components and tokens make the interface easier to evolve.
 
-## Learning rule
+**Performance and accessibility matter.** Animation should support the experience, not distract from it.
 
-For each next phase we will cover:
+**Business outcomes over buzzwords.** Technology is a means to solve an actual problem.
 
-1. what we are building,
-2. why it belongs where it does,
-3. component architecture,
-4. layout / CSS reasoning,
-5. implementation,
-6. testing in browser,
-7. what would break if implemented differently.
+## About
 
-Do not jump ahead unless there is a clear reason.
+I'm Daniel Vlcek, building custom applications, internal platforms and AI-powered workflows for businesses.
+
+[Website](https://danielvlko.com) · [LinkedIn](https://www.linkedin.com/in/danielvlko/) · [GitHub](https://github.com/dvlcek)
