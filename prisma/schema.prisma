@@ -65,6 +65,7 @@ model Lead {
   status LeadStatus @default(NEW)
 
   bookings Booking[]
+  bookingAttempt BookingAttempt?
 
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
@@ -86,6 +87,7 @@ model Booking {
 
   leadId String
   lead   Lead   @relation(fields: [leadId], references: [id], onDelete: Cascade)
+  attempts BookingAttempt[]
 
   startsAt DateTime @db.Timestamptz(3)
   endsAt   DateTime @db.Timestamptz(3)
@@ -101,6 +103,18 @@ model Booking {
   meetingUrl              String?
 
   cancelTokenHash String? @unique
+
+  // Durable forward-only provider work; PENDING keeps the intended slot reserved.
+  calendarOperation String?
+  calendarOperationKey String?
+  calendarOperationEtag String?
+  calendarLeaseUntil DateTime? @db.Timestamptz(3)
+  calendarError String?
+  // One current lifecycle notification, superseded by the next completed operation.
+  notification Json?
+  notificationSentAt DateTime? @db.Timestamptz(3)
+  notificationFirstAttemptAt DateTime? @db.Timestamptz(3)
+  notificationLeaseUntil DateTime? @db.Timestamptz(3)
 
   reminder24hEmailId String?
   reminder30mEmailId String?
@@ -193,4 +207,35 @@ model AvailabilityOverride {
 
   @@index([dateKey])
   @@index([dateKey, type])
+}
+
+// Ownership of one pending booking attempt; only a capability hash is persisted.
+model BookingAttempt {
+  id String @id @db.Uuid
+  tokenHash String @unique
+  leadId String @unique
+  lead Lead @relation(fields: [leadId], references: [id], onDelete: Cascade)
+  bookingId String?
+  booking Booking? @relation(fields: [bookingId], references: [id], onDelete: SetNull)
+  confirmationEmailSent Boolean @default(false)
+  expiresAt DateTime @db.Timestamptz(3)
+  createdAt DateTime @default(now()) @db.Timestamptz(3)
+  @@index([expiresAt])
+}
+
+model SecurityRateLimit {
+  key String @id
+  hits Int
+  expiresAt DateTime @db.Timestamptz(3)
+  @@index([expiresAt])
+}
+
+// Shared durable privileged sessions. Raw cookie tokens are never persisted.
+model AdminSession {
+  tokenHash String @id
+  credentialVersion String
+  expiresAt DateTime @db.Timestamptz(3)
+  revokedAt DateTime? @db.Timestamptz(3)
+  createdAt DateTime @default(now()) @db.Timestamptz(3)
+  @@index([expiresAt])
 }

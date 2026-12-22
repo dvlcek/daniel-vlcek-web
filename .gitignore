@@ -30,3 +30,6 @@ yarn-error.log*
 
 .vercel
 .env*
+
+# generated Prisma client
+/src/generated/prisma/

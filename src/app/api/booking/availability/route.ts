@@ -1,155 +1,63 @@
-import {
-  NextRequest,
-  NextResponse,
-} from "next/server";
+import { DateTime } from "luxon";
+import { NextRequest, NextResponse } from "next/server";
+import { getBookingAvailability } from "@/lib/booking/availability";
+import { SecurityError, securityResponse } from "@/lib/security/http";
+import { logSecurityFailure } from "@/lib/security/log";
+import { limitRequest } from "@/lib/security/rate-limit";
 
-import {
-  getBookingAvailability,
-} from "@/lib/booking/availability";
+export const runtime = "nodejs";
+export const dynamic = "force-dynamic";
 
-/* =========================================================
-   ROUTE
-========================================================= */
+const maxPendingKeys = 32;
+const pending = new Map<string, ReturnType<typeof getBookingAvailability>>();
 
-export const runtime =
-  "nodejs";
-
-export const dynamic =
-  "force-dynamic";
-
-/* =========================================================
-   HELPERS
-========================================================= */
-
-function noStoreJson(
-  body: unknown,
-  status = 200,
-) {
-  return NextResponse.json(
-    body,
-    {
-      status,
-
-      headers: {
-        "Cache-Control":
-          "no-store, max-age=0",
-      },
-    },
-  );
+function noStoreJson(body: unknown, status = 200) {
+  return NextResponse.json(body, { status, headers: { "Cache-Control": "no-store, max-age=0" } });
 }
 
-function isDateKey(
-  value: string,
-): boolean {
-  return /^\d{4}-\d{2}-\d{2}$/.test(
-    value,
-  );
-}
-
-/* =========================================================
-   GET /api/booking/availability
-========================================================= */
-
-// VLKO_BOOKING_PERF_V1: coalesce concurrent public reads only; no stored results.
-const pendingAvailability = new Map<string, ReturnType<typeof getBookingAvailability>>();
-const MAX_PENDING_KEYS = 32;
-
-function loadAvailability(
-  fromDate: string | undefined,
-  days: number | undefined,
-  fresh: boolean,
-): ReturnType<typeof getBookingAvailability> {
+function loadAvailability(fromDate: string | undefined, days: number, fresh: boolean) {
   const input = { fromDate, days };
   if (fresh) return getBookingAvailability(input);
-  const key = JSON.stringify([fromDate ?? null, days ?? 14]);
-  const existing = pendingAvailability.get(key);
+  const key = JSON.stringify([fromDate ?? null, days]);
+  const existing = pending.get(key);
   if (existing) return existing;
-  if (pendingAvailability.size >= MAX_PENDING_KEYS) return getBookingAvailability(input);
-  const pending = getBookingAvailability(input).finally(() => {
-    pendingAvailability.delete(key);
-  });
-  pendingAvailability.set(key, pending);
-  return pending;
+  if (pending.size >= maxPendingKeys) return getBookingAvailability(input);
+  const request = getBookingAvailability(input).finally(() => { pending.delete(key); });
+  pending.set(key, request);
+  return request;
 }
 
-export async function GET(
-  request: NextRequest,
-) {
+export async function GET(request: NextRequest) {
   try {
-    const params =
-      request.nextUrl.searchParams;
-
-    const from =
-      params.get("from");
-
-    const daysRaw =
-      params.get("days");
-
-    let days:
-      | number
-      | undefined;
-
-    if (daysRaw) {
-      const parsed =
-        Number(daysRaw);
-
-      if (
-        !Number.isFinite(
-          parsed,
-        ) ||
-        parsed < 1
-      ) {
-        return noStoreJson(
-          {
-            ok: false,
-            message:
-              "Invalid days parameter.",
-          },
-          400,
-        );
+    // Shared quotas apply even when a matching provider read is already in flight.
+    await limitRequest(request, "availability");
+    const params = request.nextUrl.searchParams;
+    for (const name of ["from", "days", "fresh"]) {
+      if (params.getAll(name).length > 1) {
+        throw new SecurityError(400, "Duplicate availability parameter.");
       }
-
-      days =
-        Math.floor(parsed);
     }
-
-    if (
-      from &&
-      !isDateKey(from)
-    ) {
-      return noStoreJson(
-        {
-          ok: false,
-          message:
-            "Invalid from date.",
-        },
-        400,
-      );
+    const from = params.get("from");
+    if (from !== null && (!/^\d{4}-\d{2}-\d{2}$/.test(from) || !DateTime.fromISO(from).isValid)) {
+      throw new SecurityError(400, "Invalid from date.");
     }
-
+    const daysRaw = params.get("days");
+    const days = daysRaw === null ? 14 : Number(daysRaw);
+    if ((daysRaw !== null && !/^[1-9]\d?$/.test(daysRaw)) || days > 31) {
+      throw new SecurityError(400, "Invalid days parameter.");
+    }
+    const fresh = params.get("fresh");
+    if (fresh !== null && fresh !== "0" && fresh !== "1") {
+      throw new SecurityError(400, "Invalid fresh parameter.");
+    }
     const startedAt = performance.now();
-    const availability = await loadAvailability(
-      from ?? undefined,
-      days,
-      params.get("fresh") === "1",
-    );
-
+    const availability = await loadAvailability(from ?? undefined, days, fresh === "1");
     const response = noStoreJson({ ok: true, ...availability });
     response.headers.set("Server-Timing", `availability;dur=${(performance.now() - startedAt).toFixed(1)}`);
     return response;
   } catch (error) {
-    console.error(
-      "Booking availability API error:",
-      error instanceof Error ? error.message : "Unknown error",
-    );
-
-    return noStoreJson(
-      {
-        ok: false,
-        message:
-          "Availability is temporarily unavailable.",
-      },
-      500,
-    );
+    if (error instanceof SecurityError) return securityResponse(error, "booking_availability");
+    logSecurityFailure("booking_availability", error);
+    return noStoreJson({ ok: false, message: "Availability is temporarily unavailable." }, 500);
   }
 }

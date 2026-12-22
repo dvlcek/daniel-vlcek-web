@@ -267,9 +267,9 @@ function periodsOverlap(
     DateTime,
 ): boolean {
   return (
-    candidateStart <
+    candidateStart.minus({ minutes: bookingConfig.bufferBeforeMinutes }) <
       busyEnd &&
-    candidateEnd >
+    candidateEnd.plus({ minutes: bookingConfig.bufferAfterMinutes }) >
       busyStart
   );
 }
@@ -591,6 +591,7 @@ export async function validateRescheduleSlot(
      Buffers are included in the database conflict test.
   ======================================================= */
 
+  const bufferMinutes = bookingConfig.bufferBeforeMinutes + bookingConfig.bufferAfterMinutes;
   const internalConflict =
     await db.booking.findFirst({
       where: {
@@ -610,9 +611,7 @@ export async function validateRescheduleSlot(
           lt:
             candidateEndUtc
               .plus({
-                minutes:
-                  bookingConfig
-                    .bufferBeforeMinutes,
+                minutes: bufferMinutes,
               })
               .toJSDate(),
         },
@@ -621,9 +620,7 @@ export async function validateRescheduleSlot(
           gt:
             requestedStartUtc
               .minus({
-                minutes:
-                  bookingConfig
-                    .bufferAfterMinutes,
+                minutes: bufferMinutes,
               })
               .toJSDate(),
         },
@@ -661,19 +658,8 @@ export async function validateRescheduleSlot(
     return null;
   }
 
-  const dayStartUtc =
-    requestedDay
-      .toUTC()
-      .toJSDate();
-
-  const dayEndUtc =
-    requestedDay
-      .plus({
-        days:
-          1,
-      })
-      .toUTC()
-      .toJSDate();
+  const dayStartUtc = requestedDay.minus({ minutes: bufferMinutes }).toJSDate();
+  const dayEndUtc = requestedDay.plus({ days: 1 }).plus({ minutes: bufferMinutes }).toJSDate();
 
   const externalBusy =
     await calendarProvider

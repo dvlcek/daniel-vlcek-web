@@ -1,20 +1,15 @@
+import { siteConfig } from "@/lib/site";
+import { logSecurityFailure } from "@/lib/security/log";
+import { SecurityError, readJson, requireSameOrigin, securityResponse } from "@/lib/security/http";
+import { limitIdentity, limitRequest } from "@/lib/security/rate-limit";
 import {
   NextRequest,
   NextResponse,
 } from "next/server";
 
-import { Resend } from "resend";
+import { BoundedResend as Resend } from "@/lib/email/client";
 
 export const runtime = "nodejs";
-
-type ContactPayload = {
-  name?: unknown;
-  email?: unknown;
-  website?: unknown;
-  message?: unknown;
-  companyWebsite?: unknown;
-  source?: unknown;
-};
 
 function stringValue(
   value: unknown,
@@ -74,6 +69,9 @@ export async function POST(
   request: NextRequest,
 ) {
   try {
+    requireSameOrigin(request);
+    await limitRequest(request, "contact");
+    const body = await readJson(request);
     /* ========================================================
        ENVIRONMENT
     ======================================================== */
@@ -87,17 +85,14 @@ export async function POST(
     const contactFromEmail =
       process.env.CONTACT_FROM_EMAIL;
 
-    const calLink =
-      process.env.NEXT_PUBLIC_CAL_LINK ?? "";
+    const bookingUrl = new URL("/contact", siteConfig.url).toString();
 
     if (
       !resendApiKey ||
       !contactToEmail ||
       !contactFromEmail
     ) {
-      console.error(
-        "Contact API: missing email environment variables.",
-      );
+      logSecurityFailure("Contact API: missing email environment variables.");
 
       return NextResponse.json(
         {
@@ -114,24 +109,6 @@ export async function POST(
     /* ========================================================
        REQUEST BODY
     ======================================================== */
-
-    let body: ContactPayload;
-
-    try {
-      body =
-        (await request.json()) as ContactPayload;
-    } catch {
-      return NextResponse.json(
-        {
-          ok: false,
-          message:
-            "Invalid request.",
-        },
-        {
-          status: 400,
-        },
-      );
-    }
 
     const name =
       stringValue(body.name);
@@ -258,6 +235,8 @@ export async function POST(
       );
     }
 
+    if (source.length > 200 || honeypot.length > 500) throw new SecurityError(400, "Invalid request.");
+    await limitIdentity("contact", email);
     /* ========================================================
        NORMALIZATION
     ======================================================== */
@@ -265,8 +244,8 @@ export async function POST(
     const normalizedWebsite =
       normalizeWebsite(website);
 
-    const normalizedCalLink =
-      normalizeWebsite(calLink);
+    const normalizedBookingUrl =
+      bookingUrl;
 
     const firstName =
       name.split(/\s+/)[0] || name;
@@ -305,10 +284,10 @@ export async function POST(
     const safeSource =
       escapeHtml(source);
 
-    const safeCalLink =
-      normalizedCalLink
+    const safeBookingUrl =
+      normalizedBookingUrl
         ? escapeHtml(
-            normalizedCalLink,
+            normalizedBookingUrl,
           )
         : "";
 
@@ -578,7 +557,6 @@ danielvlko.com
     `.trim();
 
     const {
-      data: internalData,
       error: internalError,
     } = await resend.emails.send({
       from: contactFromEmail,
@@ -616,10 +594,7 @@ danielvlko.com
     ======================================================== */
 
     if (internalError) {
-      console.error(
-        "Resend internal email error:",
-        internalError,
-      );
+      logSecurityFailure("Resend internal email error:", internalError);
 
       return NextResponse.json(
         {
@@ -851,7 +826,7 @@ danielvlko.com
             </div>
 
             ${
-              normalizedCalLink
+              normalizedBookingUrl
                 ? `
                   <!-- CTA SECTION -->
 
@@ -892,7 +867,7 @@ danielvlko.com
                     </p>
 
                     <a
-                      href="${safeCalLink}"
+                      href="${safeBookingUrl}"
                       style="
                         display:inline-block;
                         padding:13px 21px;
@@ -995,14 +970,14 @@ YOUR INQUIRY
 ${message}
 
 ${
-  normalizedCalLink
+  normalizedBookingUrl
     ? `
 WANT TO MOVE THIS FORWARD FASTER?
 
 If this is already a priority, book a free discovery call. We'll look at your current situation, identify the biggest bottlenecks and see where software, automation or AI can create the most leverage.
 
 Book a free discovery call:
-${normalizedCalLink}
+${normalizedBookingUrl}
 `
     : ""
 }
@@ -1014,7 +989,6 @@ danielvlko.com
     `.trim();
 
     const {
-      data: confirmationData,
       error: confirmationError,
     } = await resend.emails.send({
       from: contactFromEmail,
@@ -1053,32 +1027,12 @@ danielvlko.com
     ======================================================== */
 
     if (confirmationError) {
-      console.error(
-        "Resend confirmation email error:",
-        confirmationError,
-      );
+      logSecurityFailure("Resend confirmation email error:", confirmationError);
     }
 
     /* ========================================================
        SUCCESS
     ======================================================== */
-
-    console.log(
-      "Contact inquiry processed:",
-      {
-        internalEmailId:
-          internalData?.id,
-
-        confirmationEmailId:
-          confirmationData?.id,
-
-        confirmationSent:
-          !confirmationError,
-
-        name,
-        email,
-      },
-    );
 
     return NextResponse.json({
       ok: true,
@@ -1086,10 +1040,8 @@ danielvlko.com
         "Message sent successfully.",
     });
   } catch (error) {
-    console.error(
-      "Contact API error:",
-      error,
-    );
+    if (error instanceof SecurityError) return securityResponse(error, "contact");
+    logSecurityFailure("Contact API error:", error);
 
     return NextResponse.json(
       {

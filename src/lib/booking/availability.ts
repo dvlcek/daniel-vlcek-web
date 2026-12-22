@@ -343,9 +343,9 @@ function periodsOverlap(
   busy: BusyPeriod,
 ): boolean {
   return (
-    candidateStart <
+    candidateStart.minus({ minutes: bookingConfig.bufferBeforeMinutes }) <
       busy.endsAt &&
-    candidateEnd >
+    candidateEnd.plus({ minutes: bookingConfig.bufferAfterMinutes }) >
       busy.startsAt
   );
 }
@@ -465,158 +465,41 @@ export async function getBookingAvailability(
      DATABASE
   ======================================================= */
 
-  const db =
-    getDb();
-
-  const [rules, overrides, bookings, externalBusyPeriods] = await Promise.all([
-      db.availabilityRule.findMany({
-        where: {
-          enabled: true,
-        },
-
-        orderBy: [
-          {
-            weekday: "asc",
-          },
-          {
-            startMinute:
-              "asc",
-          },
-        ],
-      }),
-
-      db.availabilityOverride.findMany({
-        where: {
-          dateKey: {
-            gte:
-              getDateKey(
-                rangeStart,
-              ),
-
-            lte:
-              getDateKey(
-                actualEnd,
-              ),
-          },
-        },
-
-        orderBy: [
-          {
-            dateKey: "asc",
-          },
-          {
-            startMinute:
-              "asc",
-          },
-        ],
-      }),
-
-      db.booking.findMany({
-        where: {
-          status: {
-            in: [
-              BookingStatus.PENDING,
-              BookingStatus.CONFIRMED,
-            ],
-          },
-
-          startsAt: {
-            lt:
-              rangeEndExclusive
-                .toUTC()
-                .toJSDate(),
-          },
-
-          endsAt: {
-            gt:
-              rangeStart
-                .toUTC()
-                .toJSDate(),
-          },
-        },
-
-        select: {
-          startsAt: true,
-          endsAt: true,
-        },
-      }),
-
-      // VLKO_BOOKING_PERF_V1: run Google and DB independently.
-      (async (): Promise<BusyPeriod[]> => {
-        const calendarProvider =
-            getCalendarProvider();
-
-          let externalBusyPeriods: BusyPeriod[] =
-            [];
-
-          if (calendarProvider) {
-            /*
-             * Important:
-             *
-             * If Google Calendar is configured but
-             * unreachable, we intentionally allow
-             * this error to propagate.
-             *
-             * Showing zero busy periods on an API
-             * failure could cause a double booking.
-             * Failing closed is safer.
-             */
-            const externalBusy =
-              await calendarProvider.getBusyPeriods(
-                {
-                  startsAt:
-                    rangeStart
-                      .toUTC()
-                      .toJSDate(),
-
-                  endsAt:
-                    rangeEndExclusive
-                      .toUTC()
-                      .toJSDate(),
-                },
-              );
-
-            externalBusyPeriods =
-              externalBusy.flatMap(
-                (
-                  period,
-                ): BusyPeriod[] => {
-                  const busy =
-                    normalizeBusyPeriod(
-                      period.startsAt,
-                      period.endsAt,
-                    );
-
-                  return busy
-                    ? [busy]
-                    : [];
-                },
-              );
-          }
-        return externalBusyPeriods;
-      })(),
-    ]);
-
-  /* =======================================================
-     INTERNAL BOOKING BUSY PERIODS
-  ======================================================= */
-
-  const internalBusyPeriods =
-    bookings.flatMap(
-      (
-        booking,
-      ): BusyPeriod[] => {
-        const busy =
-          normalizeBusyPeriod(
-            booking.startsAt,
-            booking.endsAt,
-          );
-
-        return busy
-          ? [busy]
-          : [];
+  const db = getDb();
+  const calendar = getCalendarProvider();
+  const bufferMinutes = bookingConfig.bufferBeforeMinutes + bookingConfig.bufferAfterMinutes;
+  // Read adjacent periods whose buffers can overlap the first or last slot.
+  const lookupStart = rangeStart.minus({ minutes: bufferMinutes }).toJSDate();
+  const lookupEnd = rangeEndExclusive.plus({ minutes: bufferMinutes }).toJSDate();
+  const [rules, overrides, bookings, externalBusy] = await Promise.all([
+    db.availabilityRule.findMany({
+      where: { enabled: true }, orderBy: [{ weekday: "asc" }, { startMinute: "asc" }],
+    }),
+    db.availabilityOverride.findMany({
+      where: { dateKey: { gte: getDateKey(rangeStart), lte: getDateKey(actualEnd) } },
+      orderBy: [{ dateKey: "asc" }, { startMinute: "asc" }],
+    }),
+    db.booking.findMany({
+      where: {
+        status: { in: [BookingStatus.PENDING, BookingStatus.CONFIRMED] },
+        startsAt: { lt: lookupEnd },
+        endsAt: { gt: lookupStart },
       },
-    );
+      select: { startsAt: true, endsAt: true },
+    }),
+    // A configured calendar failure still aborts the availability read.
+    calendar ? calendar.getBusyPeriods({ startsAt: lookupStart, endsAt: lookupEnd }) : [],
+  ]);
+
+  const internalBusyPeriods = bookings.flatMap(booking => {
+    const busy = normalizeBusyPeriod(booking.startsAt, booking.endsAt);
+    return busy ? [busy] : [];
+  });
+  const externalBusyPeriods = externalBusy.map(period => {
+    const busy = normalizeBusyPeriod(period.startsAt, period.endsAt);
+    if (!busy) throw new Error("Invalid calendar availability period.");
+    return busy;
+  });
 
   const busyPeriods = [
     ...internalBusyPeriods,
