@@ -1,11 +1,13 @@
 import assert from "node:assert/strict";
 import { afterEach, beforeEach, mock, test } from "node:test";
-import { google, calendar_v3 } from "googleapis";
+import { createRequire } from "node:module";
+import type { calendar_v3 } from "googleapis/build/src/apis/calendar";
 import { GoogleCalendarProvider } from "@/lib/booking/calendar/google";
 import { createBookingIcs } from "@/lib/booking/ics";
 import { buildBookingManageUrl } from "@/lib/booking/manage-url";
 
-const calendarApi = google as unknown as { calendar: () => calendar_v3.Calendar };
+// The same module object the provider reads from, so the fixture replaces its client factory.
+const calendarApi = createRequire(__filename)("googleapis/build/src/apis/calendar") as unknown as { calendar: () => calendar_v3.Calendar };
 const startsAt = new Date("2026-10-25T08:00:00Z"); // Vienna switches back to CET on this date.
 const endsAt = new Date("2026-10-25T08:30:00Z");
 beforeEach(() => Object.assign(process.env, {

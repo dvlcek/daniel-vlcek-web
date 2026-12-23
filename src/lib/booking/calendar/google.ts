@@ -2,10 +2,8 @@ import {
   randomUUID,
 } from "node:crypto";
 
-import type { calendar_v3 } from "googleapis";
-import {
-  google,
-} from "googleapis";
+// Only the Calendar client: the package root loads every Google API and adds over half a second to a cold start.
+import { auth as googleAuth, calendar as googleCalendar, type calendar_v3 } from "googleapis/build/src/apis/calendar";
 
 import {
   DateTime,
@@ -92,7 +90,7 @@ function createGoogleAuth() {
     getGoogleCalendarConfig();
 
   const auth =
-    new google.auth.OAuth2(
+    new googleAuth.OAuth2(
       clientId,
       clientSecret,
     );
@@ -182,7 +180,7 @@ export class GoogleCalendarProvider
       calendarId;
 
     this.calendar =
-      google.calendar({
+      googleCalendar({
         timeout: 10_000,
         retry: false,
         version:
