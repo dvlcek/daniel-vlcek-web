@@ -3,7 +3,7 @@ import { pageMetadata } from "@/lib/metadata";
 import { LegalPage } from "@/components/legal/LegalPage";
 import { legalContactEmail, legalDetails } from "@/lib/legal-details";
 
-export const metadata = pageMetadata("Legal notice / Impressum", "Company identification, business registration and legal contact information for Daniel VLKO. Draft pending legal review.", "/legal", { index: legalDetails.reviewed });
+export const metadata = pageMetadata("Legal notice / Impressum", "Company identification, business registration and legal contact information for Daniel VLKO.", "/legal", { index: legalDetails.reviewed });
 
 export default function LegalNotice() {
   const fields = [

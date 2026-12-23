@@ -21,8 +21,9 @@ test("sitemap follows the runtime launch mode and never advertises drafts or pri
             "/", "/services", "/services/web-development", "/services/custom-software",
             "/services/automation-ai", "/about", "/contact", "/work",
             ...getPublishedProjects().map(project => `/work/${project.slug}`),
+            "/legal", "/privacy", "/cookies",
           ]
-        : ["/contact"]);
+        : ["/contact", "/legal", "/privacy", "/cookies"]);
       assert.equal(new Set(paths).size, paths.length);
     }
   } finally {

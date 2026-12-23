@@ -3,7 +3,7 @@ import { pageMetadata } from "@/lib/metadata";
 import { LegalPage } from "@/components/legal/LegalPage";
 import { legalContactEmail, legalDetails } from "@/lib/legal-details";
 
-export const metadata = pageMetadata("Privacy notice", "How Daniel VLKO processes browsing, enquiry and appointment information, including optional analytics and your privacy rights. Draft pending review.", "/privacy", { index: legalDetails.reviewed });
+export const metadata = pageMetadata("Privacy notice", "How Daniel VLKO processes browsing, enquiry and appointment information, including optional analytics and your privacy rights.", "/privacy", { index: legalDetails.reviewed });
 
 export default function PrivacyNotice() {
   return (
@@ -16,16 +16,16 @@ export default function PrivacyNotice() {
       <section>
         <h2>Enquiries and correspondence</h2>
         <p>When you send an enquiry, the website processes the contact details and project information you provide. Depending on the form, this includes your name, email, company, website and message. Resend delivers enquiry and confirmation emails. Your email provider also handles correspondence.</p>
-        <p>The purpose is to respond, discuss your requirements and take steps towards a potential engagement. For an individual requesting a service, the proposed basis is Article 6(1)(b) GDPR. For contacts acting for a company, it is Article 6(1)(f), the legitimate interest in handling business enquiries. Required fields are needed to respond; optional fields can be left blank.</p>
+        <p>The purpose is to respond, discuss your requirements and take steps towards a potential engagement. For an individual requesting a service, the legal basis is Article 6(1)(b) GDPR. For contacts acting for a company, it is Article 6(1)(f), the legitimate interest in handling business enquiries. Required fields are needed to respond; optional fields can be left blank.</p>
       </section>
       <section>
         <h2>Appointments</h2>
-        <p>The booking portal on the homepage, contact page and holding page uses a first-party database. It stores contact and project details, the selected appointment, timezone, status and booking management information. Depending on the configured integration, calendar events, meeting links, confirmations and reminders also pass through Google Calendar and Resend.</p>
+        <p>The booking form on this website uses a first-party database. It stores contact and project details, the selected appointment, timezone, status and booking management information. Depending on the configured integration, calendar events, meeting links, confirmations and reminders also pass through Google Calendar and Resend.</p>
         <p>These details are used to arrange and manage the requested call. You can contact me by email instead. Closing the booking portal does not cancel an appointment already submitted; use the booking management link to manage it.</p>
       </section>
       <section>
         <h2>Website operation and optional measurement</h2>
-        <p>Hosting and infrastructure services handle connection and security information needed to deliver the website. The proposed basis is Article 6(1)(f) GDPR: reliable operation, security and preventing misuse.</p>
+        <p>Hosting and infrastructure services handle connection and security information needed to deliver the website. The legal basis is Article 6(1)(f) GDPR: reliable operation, security and preventing misuse.</p>
         <p>Optional Vercel Web Analytics and Speed Insights load only after you allow analytics. They measure visits and performance. The site strips URL query strings and fragments before sending measurement events, and excludes booking management and admin pages. This optional measurement uses your consent under Article 6(1)(a).</p>
         <p>You can withdraw that choice through Privacy settings in the footer. Withdrawal stops future optional measurement without affecting processing that took place before withdrawal. See <Link href="/cookies">cookies and privacy choices</Link> for storage details.</p>
       </section>

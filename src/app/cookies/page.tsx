@@ -4,7 +4,7 @@ import { LegalPage } from "@/components/legal/LegalPage";
 import { PrivacySettingsButton } from "@/components/site/PrivacyProvider";
 import { legalDetails } from "@/lib/legal-details";
 
-export const metadata = pageMetadata("Cookies & privacy choices", "Essential booking storage and optional analytics on danielvlko.com. Manage your privacy choices. Draft pending review.", "/cookies", { index: legalDetails.reviewed });
+export const metadata = pageMetadata("Cookies & privacy choices", "Essential booking storage and optional analytics on danielvlko.com. Manage your privacy choices.", "/cookies", { index: legalDetails.reviewed });
 
 export default function CookiesNotice() {
   return (
@@ -43,7 +43,7 @@ export default function CookiesNotice() {
       </section>
       <section>
         <h2>Hosting and infrastructure</h2>
-        <p>Additional infrastructure or security cookies depend on the deployed hosting configuration. That deployment must be checked before publication; this source-code review is not a complete inventory of cookies introduced by hosting services.</p>
+        <p>The website is hosted by Vercel. Its hosting can set a strictly necessary security cookie when a visit has to be checked for abuse. It is not used for analytics.</p>
         <p>For controller information, purposes, recipients, retention and your rights, read the <Link href="/privacy">privacy notice</Link>.</p>
       </section>
     </LegalPage>
