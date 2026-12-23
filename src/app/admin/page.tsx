@@ -749,7 +749,7 @@ export default async function AdminDashboardPage({
         "New lead",
 
       detail:
-        `${lead.name} · ${lead.email}`,
+        [lead.name, lead.email].filter(Boolean).join(" · "),
 
       timestamp:
         lead.createdAt,
@@ -1036,7 +1036,7 @@ export default async function AdminDashboardPage({
                         <tr key={lead.id}>
                           <td data-label="Lead">
                             <Link href={detailHref(params, "lead", lead.id)} scroll={false} className={styles.textLink}>{lead.name}</Link>
-                            <p>{lead.email}</p>
+                            <p>{lead.email ?? "—"}</p>
                           </td>
                           <td data-label="Company">{lead.company ?? "—"}</td>
                           <td data-label="Source">{statusLabel(lead.source)}</td>
@@ -1077,7 +1077,7 @@ export default async function AdminDashboardPage({
         <DetailOverlay title={`Lead: ${selectedLead.name}`}>
           <DetailHeader eyebrow="CRM lead" title={selectedLead.name} />
           <dl>
-            <DetailRow label="Email" value={selectedLead.email} />
+            <DetailRow label="Email" value={selectedLead.email ?? "—"} />
             <DetailRow label="Company" value={selectedLead.company ?? "—"} />
             <DetailRow label="Website" value={selectedLead.website ?? "—"} />
             <DetailRow label="Phone" value={selectedLead.phone ?? "—"} />
@@ -1109,7 +1109,7 @@ export default async function AdminDashboardPage({
             <DetailRow label="Date" value={formatDateTime(selectedBooking.startsAt)} />
             <DetailRow label="Ends" value={formatDateTime(selectedBooking.endsAt)} />
             <DetailRow label="Timezone" value={selectedBooking.timezone} />
-            <DetailRow label="Email" value={selectedBooking.lead.email} />
+            <DetailRow label="Email" value={selectedBooking.lead.email ?? "—"} />
             <DetailRow label="Company" value={selectedBooking.lead.company ?? "—"} />
             <DetailRow label="Website" value={selectedBooking.lead.website ?? "—"} />
             <DetailRow label="Phone" value={selectedBooking.lead.phone ?? "—"} />

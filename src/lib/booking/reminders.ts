@@ -144,6 +144,8 @@ export async function processBookingReminders(
         status:
           BookingStatus.CONFIRMED,
 
+        NOT: { id: { startsWith: "cal-" } },
+
         startsAt: {
           gt:
             now.toJSDate(),
@@ -312,6 +314,9 @@ export async function processBookingReminders(
       continue;
     }
 
+    const clientEmail = booking.lead.email;
+    if (!clientEmail) continue;
+
     /* =====================================================
        24 HOUR REMINDER
     ===================================================== */
@@ -385,7 +390,7 @@ export async function processBookingReminders(
                     booking.lead.name,
 
                   clientEmail:
-                    booking.lead.email,
+                    clientEmail,
 
                   startsAt:
                     booking.startsAt,
@@ -512,7 +517,7 @@ export async function processBookingReminders(
                     booking.lead.name,
 
                   clientEmail:
-                    booking.lead.email,
+                    clientEmail,
 
                   startsAt:
                     booking.startsAt,

@@ -53,8 +53,8 @@ model Lead {
   id String @id @default(cuid())
 
   name            String
-  email           String
-  emailNormalized String
+  email           String?
+  emailNormalized String?
 
   company String?
   website String?

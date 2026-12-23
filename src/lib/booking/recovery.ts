@@ -54,8 +54,8 @@ export async function beginCalendarOperation(booking: Booking, kind: "CANCEL" | 
   });
 }
 
-function description(lead: { name: string; email: string; company: string | null; website: string | null; message: string | null }): string {
-  return ["Discovery call booked via danielvlko.com", `Name: ${lead.name}`, `Email: ${lead.email}`,
+function description(lead: { name: string; email: string | null; company: string | null; website: string | null; message: string | null }): string {
+  return ["Discovery call booked via danielvlko.com", `Name: ${lead.name}`, lead.email && `Email: ${lead.email}`,
     lead.company && `Company: ${lead.company}`, lead.website && `Website: ${lead.website}`, lead.message && `Context: ${lead.message}`].filter(Boolean).join("\n");
 }
 
