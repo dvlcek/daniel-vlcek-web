@@ -1,0 +1,52 @@
+@media (prefers-reduced-motion: no-preference) {
+  .logoEntrance,
+  .heroEntrance,
+  .detailsEntrance {
+    animation: entrance var(--entrance-duration) cubic-bezier(0.22, 1, 0.36, 1)
+      var(--entrance-delay, 0s) backwards;
+  }
+
+  .logoEntrance {
+    --entrance-offset: -5px;
+    --entrance-duration: 0.7s;
+  }
+
+  .heroEntrance {
+    --entrance-offset: 16px;
+    --entrance-duration: 0.9s;
+  }
+
+  .detailsEntrance {
+    --entrance-offset: 14px;
+    --entrance-duration: 0.85s;
+    --entrance-delay: 0.12s;
+  }
+
+  .statusPulse {
+    animation: pulse 2.8s ease-in-out infinite;
+  }
+}
+
+@keyframes entrance {
+  from {
+    opacity: 0;
+    transform: translateY(var(--entrance-offset));
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes pulse {
+  0%, 100% {
+    opacity: 0.5;
+    transform: scale(0.92);
+  }
+
+  50% {
+    opacity: 1;
+    transform: scale(1.08);
+  }
+}

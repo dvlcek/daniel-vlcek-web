@@ -1,4 +1,3 @@
-import { Fragment, type ReactNode } from "react";
 import Image from "next/image";
 import Link from "@/components/site/MarketingLink";
 import { Header } from "@/components/layout/Header";
@@ -6,146 +5,39 @@ import { Footer } from "@/components/layout/Footer";
 import { Container } from "@/components/ui/Container";
 import type { Project, ProjectMedia, PublicCaseStudy } from "@/content/projects";
 import { CaseStudyWorkflow } from "./CaseStudyWorkflow";
-import { EditorialCaseStudy } from "./EditorialCaseStudy";
+import { CaseStudyPage } from "./CaseStudyPage";
 import { EfficiencyCalculator } from "./EfficiencyCalculator";
-import { IndustryExplorer } from "./IndustryExplorer";
 import styles from "./Portfolio.module.css";
 
-function LaptopStage({ children, compact = false }: { children: ReactNode; compact?: boolean }) {
+function ProductFigure({ media, priority = false }: { media: ProjectMedia; priority?: boolean }) {
   return (
-    <div className={`${styles.laptopStage} ${compact ? styles.laptopCompact : ""}`}>
-      <div className={styles.laptopLid}>{children}</div>
-      <div className={styles.laptopBase} aria-hidden="true" />
-    </div>
-  );
-}
-
-function ProductFigure({ media, priority = false, expandable = true, captionFirst = false, laptop = false }: {
-  media: ProjectMedia;
-  priority?: boolean;
-  expandable?: boolean;
-  captionFirst?: boolean;
-  laptop?: boolean;
-}) {
-  const compact = media.width / media.height < 1.7;
-  const sizes = laptop
-    ? `(min-width: ${compact ? 1024 : 1280}px) ${compact ? 810 : 920}px, (min-width: 640px) calc(88vw - 84px), calc(90vw - 45px)`
-    : "(min-width: 1480px) 1352px, (min-width: 1280px) calc(100vw - 128px), (min-width: 1024px) calc(100vw - 96px), (min-width: 640px) calc(100vw - 64px), calc(100vw - 40px)";
-  const image = (
-    <Image src={media.src} alt={media.alt} width={media.width} height={media.height}
-      sizes={sizes} preload={priority} className={styles.image} />
-  );
-  const caption = (
-    <figcaption className={`small-copy ${styles.caption} ${captionFirst ? styles.captionBefore : ""}`}>
-      <span>{media.caption}</span>
-      {expandable && <a href={media.src} target="_blank" rel="noopener noreferrer" className={styles.textLink}>
-        View full-size image<span className="sr-only"> (opens in a new tab)</span>
-      </a>}
-    </figcaption>
-  );
-  return (
-    <figure className={`${styles.media} ${laptop ? styles.laptopMedia : ""}`}>
-      {captionFirst && caption}
-      {laptop ? <LaptopStage compact={compact}>{image}</LaptopStage> : image}
-      {!captionFirst && caption}
-    </figure>
-  );
-}
-
-/** Conceptual architecture only; not a product screenshot. */
-function PlatformDraftFigure() {
-  return (
-    <figure className={`${styles.media} ${styles.laptopMedia}`}>
-      <LaptopStage compact>
-        <svg
-          viewBox="0 0 640 368"
-          role="img"
-          aria-labelledby="platform-diagram-title platform-diagram-description"
-          style={{ display: "block", width: "100%", height: "auto", borderRadius: "8px" }}
-        >
-          <title id="platform-diagram-title">Connected business infrastructure</title>
-          <desc id="platform-diagram-description">Conceptual architecture connecting CRM and operations with planned intelligence and tailored integrations.</desc>
-          <rect width="640" height="368" rx="8" fill="#0b131a" />
-          <g fill="none" stroke="#56616b" strokeWidth="1.5">
-            <path d="M166 112 V145 H320 M474 112 V145 H320 M320 223 V252 H166 V272 M320 223 V252 H474 V272" />
-          </g>
-          <g fill="#111e28" stroke="#36434d">
-            <rect x="48" y="48" width="236" height="64" rx="6" />
-            <rect x="356" y="48" width="236" height="64" rx="6" />
-            <rect x="48" y="272" width="236" height="56" rx="6" />
-            <rect x="356" y="272" width="236" height="56" rx="6" />
-          </g>
-          <rect x="154" y="145" width="332" height="78" rx="6" fill="#17222a" stroke="#ff8054" />
-          <g fill="#f5f5f5" textAnchor="middle" fontFamily="inherit" fontSize="20">
-            <text x="166" y="77">CRM &amp; leads</text>
-            <text x="474" y="77">Operations</text>
-            <text x="320" y="190">Intelligent Business Platform</text>
-            <text x="166" y="297">Custom integrations</text>
-            <text x="474" y="297">AI &amp; analytics</text>
-          </g>
-          <g fill="#a0a7ae" textAnchor="middle" fontFamily="inherit" fontSize="14">
-            <text x="166" y="96">Current foundation</text>
-            <text x="474" y="96">Current foundation</text>
-            <text x="166" y="315">Tailored solutions</text>
-            <text x="474" y="315">Product direction</text>
-          </g>
-        </svg>
-      </LaptopStage>
+    <figure className={styles.media}>
+      <Image src={media.src} alt={media.alt} width={media.width} height={media.height}
+        sizes="(min-width: 1480px) 1352px, (min-width: 1280px) calc(100vw - 128px), (min-width: 1024px) calc(100vw - 96px), (min-width: 640px) calc(100vw - 64px), calc(100vw - 40px)"
+        preload={priority} className={styles.image} />
       <figcaption className={`small-copy ${styles.caption}`}>
-        Conceptual platform architecture. Not a product screenshot.
+        <span>{media.caption}</span>
+        <a href={media.src} target="_blank" rel="noopener noreferrer" className={styles.textLink}>
+          View full-size image<span className="sr-only"> (opens in a new tab)</span>
+        </a>
       </figcaption>
     </figure>
   );
 }
 
 export function ProjectCaseStudy({ project }: { project: PublicCaseStudy }) {
+  if ("editorial" in project) {
+    return (
+      <CaseStudyPage project={project}
+        afterChange={project.slug === "intelligent-business-platform" ? <EfficiencyCalculator /> : undefined} />
+    );
+  }
   const [hero, ...showcase] = project.media;
-  const editorial = "editorial" in project;
-  const isMiniSklady = project.slug === "mini-sklady";
-  const isPlatform = project.slug === "intelligent-business-platform";
-  const isAutomation = project.slug === "ai-automation-systems";
-  const workflow = editorial ? project.editorial.sections.find(section => section.workflow) : undefined;
-  const facts = editorial ? [
-    ["Industry", project.industry],
-    ["Project type", project.projectType],
-    ["Scope", project.scope],
-    ["Engagement", project.role],
-    ["Status", developmentLabels[project.developmentStatus]],
-  ] : [
-    ["Project type", project.classification],
-    ["Development role", project.role ?? "Wording awaiting owner approval"],
-    ["Focus", project.focus],
-  ];
-  const navigation = editorial && (
-    <nav aria-label="Case study sections" className={styles.articleNav}>
-      <p className={`eyebrow ${styles.onDark}`}>In this case study</p>
-      <ol role="list">
-        {project.editorial.sections.map(({ id, label, navDescription }) => (
-          <Fragment key={id}>
-            <li>
-              <a href={`#${id}`}>
-                <span className={styles.contentsLabel}>{label}</span>
-                {navDescription && <span className={styles.contentsDescription}>{navDescription}</span>}
-              </a>
-            </li>
-            {isPlatform && id === "business-value" && (
-              <li><a href="#efficiency-calculator"><span className={styles.contentsLabel}>Efficiency calculator</span>
-                <span className={styles.contentsDescription}>Estimate the time a workflow could save.</span></a></li>
-            )}
-            {isAutomation && id === "business-impact" && (
-              <li><a href="#industry-explorer"><span className={styles.contentsLabel}>Industry explorer</span>
-                <span className={styles.contentsDescription}>Explore potential workflows by industry.</span></a></li>
-            )}
-          </Fragment>
-        ))}
-      </ol>
-    </nav>
-  );
   return (
     <>
       <Header showBookingArrow={false} />
-      <main id="main-content" tabIndex={-1} className={`${styles.page} ${editorial ? styles.editorial : ""}`}>
-        <article aria-labelledby="project-title" className={isMiniSklady ? styles.miniSklady : undefined}>
+      <main id="main-content" tabIndex={-1} className={styles.page}>
+        <article aria-labelledby="project-title">
         <section aria-labelledby="project-title" className={`${styles.hero} ${styles.section}`}>
           <Container>
             <nav aria-label="Breadcrumb">
@@ -155,54 +47,27 @@ export function ProjectCaseStudy({ project }: { project: PublicCaseStudy }) {
                 <li aria-current="page"><span aria-hidden="true">/</span>{project.name}</li>
               </ol>
             </nav>
-            <div className={styles.heroLead}>
-              <p className={`eyebrow ${styles.accent}`}>{editorial ? project.services.join(" / ") : project.classification}{project.status === "draft" ? " / Draft for review" : ""}</p>
-              <h1 id="project-title" className={`display-heading ${styles.heroTitle}`}>{project.name}</h1>
-              <div className={`intro-gap ${styles.intro}`}>
-                <p className={editorial ? styles.editorialHeadline : "card-title"}>{project.headline}</p>
-                <div>
-                  <p className={`section-copy ${styles.heroCopy}`}>{editorial ? project.introduction : project.summary}</p>
-                  {editorial && (
-                    <div className={styles.heroLinks}>
-                      {workflow && <a href={`#${workflow.id}`} className={`button-text ${styles.heroAction}`}>
-                        Explore the workflow
-                      </a>}
-                      {project.liveUrl && <a href={project.liveUrl} target="_blank" rel="noopener noreferrer" className={`button-text ${styles.textLink}`}>
-                        Visit live website
-                        <span className="sr-only">(opens in a new tab)</span>
-                      </a>}
-                    </div>
-                  )}
-                </div>
-              </div>
+            <p className={`eyebrow ${styles.accent}`}>{project.classification}{project.status === "draft" ? " / Draft for review" : ""}</p>
+            <h1 id="project-title" className={`display-heading ${styles.heroTitle}`}>{project.name}</h1>
+            <div className={`intro-gap ${styles.intro}`}>
+              <p className="card-title">{project.headline}</p>
+              <p className={`section-copy ${styles.heroCopy}`}>{project.summary}</p>
             </div>
-            {hero && <ProductFigure media={hero} priority expandable={!editorial} laptop captionFirst={(isPlatform && !hero.approved) || isAutomation} />}
-            {!hero && isPlatform && project.status === "draft" && <PlatformDraftFigure />}
-            <ProjectFacts facts={facts} />
+            {hero && <ProductFigure media={hero} priority />}
+            <ProjectFacts facts={[
+              ["Project type", project.classification],
+              ["Development role", project.role ?? "Wording awaiting owner approval"],
+              ["Focus", project.focus],
+            ]} />
           </Container>
         </section>
-        {editorial && <div className={styles.articleContents}><Container>{navigation}</Container></div>}
-        {editorial
-          ? <EditorialCaseStudy
-              project={project}
-              gallery={showcase.map(media => <ProductFigure key={media.src} media={media} expandable={false} />)}
-              afterSection={isPlatform ? { id: "business-value", content: <EfficiencyCalculator /> }
-                : isAutomation ? { id: "business-impact", content: <IndustryExplorer /> } : undefined}
-            />
-          : <LegacyCaseStudy project={project} showcase={showcase} />}
+        <LegacyCaseStudy project={project} showcase={showcase} />
         </article>
       </main>
       <Footer showBookingArrow={false} />
     </>
   );
 }
-
-const developmentLabels = {
-  live: "Live project",
-  "in-development": "In development",
-  internal: "Internal product",
-  unconfirmed: null,
-};
 
 function ProjectFacts({ facts }: { facts: (string | null)[][] }) {
   return (
@@ -277,7 +142,7 @@ function LegacyCaseStudy({ project, showcase }: { project: Project; showcase: Pr
             <h2 id="project-cta-heading" className="section-heading intro-gap">{project.headings.cta}</h2>
             <p className={`section-copy intro-gap ${styles.muted}`}>Tell me which processes need to work together. We will discuss the problem, the constraints and a useful starting point.</p>
             <div className="action-gap"><Link href="/contact#booking" className={`button-primary button-size button-text ${styles.primary}`}>Discuss a similar project</Link></div>
-            <p className={`small-copy intro-gap ${styles.muted}`}>Free 30-minute discovery call. No obligation.</p>
+            <p className={`small-copy intro-gap ${styles.muted}`}>Free 30-minute call. No obligation.</p>
           </Container>
         </section>
     </>

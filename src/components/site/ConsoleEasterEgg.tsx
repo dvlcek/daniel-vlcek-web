@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
+import { siteConfig } from "@/lib/site";
 
 export function ConsoleEasterEgg() {
   useEffect(() => {
@@ -15,14 +16,9 @@ export function ConsoleEasterEgg() {
 ╭──────────────────────────────────────────────╮
 │                                              │
 │  DANIEL VLKO                                 │
-│  Software Developer & Automation Architect   │
+│  ${siteConfig.role.padEnd(44)}│
 │                                              │
-│  SOFTWARE    ─┐                              │
-│  AUTOMATION  ─┼── SYSTEMS ──→ SCALE          │
-│  AI          ─┘                              │
-│                                              │
-│  Built to reduce friction.                   │
-│  Designed to scale.                          │
+│  Digital strategy, software and automation.  │
 │                                              │
 ╰──────────────────────────────────────────────╯`;
 

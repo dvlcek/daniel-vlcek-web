@@ -13,24 +13,19 @@ export function Process() {
         <header className={styles.header} data-marketing-reveal="intro">
           <div>
             <h2 id="process-heading" className={`section-heading ${styles.heading}`}>
-              Built with purpose.<br />
-              <span>Designed for the long run.</span>
+              From the first call<br />
+              <span>to a system your team runs.</span>
             </h2>
           </div>
-          <p className={`section-copy ${styles.intro}`}>
-            A clear process from the first conversation to long-term technical support.
-          </p>
         </header>
 
         <ol className={styles.steps} role="list">
           {processSteps.map((step) => (
-            <li key={step.number} className={styles.step} data-marketing-reveal="step">
+            <li key={step.title} className={styles.step} data-marketing-reveal="step">
               <div className={styles.diagram} aria-hidden="true">
-                <step.from size={32} strokeWidth={1.4} />
-                <ArrowRight size={18} strokeWidth={1.4} className={styles.diagramArrow} />
-                <step.to size={32} strokeWidth={1.4} className={styles.diagramResult} />
+                <step.icon size={34} strokeWidth={1.4} />
               </div>
-              <span className={styles.number} aria-hidden="true">{step.number}</span>
+              <span className={styles.marker} aria-hidden="true" />
               <div className={styles.stepBody}>
                 <h3 className={styles.stepTitle}>{step.title}</h3>
                 <p className={styles.stepDescription}>{step.description}</p>

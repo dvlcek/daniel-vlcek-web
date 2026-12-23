@@ -1,11 +1,10 @@
 .section {
-  background: var(--marketing-bg-light);
   color: var(--marketing-fg-light);
-  padding-block: var(--marketing-section-space);
+  padding-block: var(--marketing-section-space) clamp(2.25rem, 3.75vw, 3.5rem);
   scroll-margin-block-start: 104px;
 }
 
-.container { width: 100%; max-width: var(--marketing-wide); margin-inline: auto; min-width: 0; }
+.container { width: 100%; max-width: var(--marketing-container); margin-inline: auto; min-width: 0; }
 
 .display { width: min(100%, 1256px); margin-inline: auto; }
 
@@ -25,6 +24,10 @@
     pointer-events: none;
   }
 }
+
+/* Short laptop viewports: scale the whole display (monitor and stand) so it fits under the header. */
+@media (min-width: 1024px) and (max-height: 800px) { .display { zoom: .92; } }
+@media (min-width: 1024px) and (max-height: 720px) { .display { zoom: .85; } }
 
 .intro {
   max-width: 46ch;

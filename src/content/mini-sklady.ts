@@ -11,11 +11,10 @@ export const miniSklady: EditorialProject = {
   approvals: { classification: true, role: true, claims: true, media: true },
   role: "Development & Ongoing Management",
   industry: "Self-storage",
-  projectType: "Digital Business Infrastructure",
   scope: "Website, Custom Software & Automation",
   liveUrl: "https://miniskladyslovensko.sk/",
-  headline: "Online reservations connected to billing and digital access.",
-  introduction: "Customers choose a unit and a start date online. On the first rental day, billing begins and a confirmed payment triggers the invoice and access instructions.",
+  hook: ["Rent a storage unit", "without calling anyone."],
+  introduction: "Mini Sklady rents out storage units through one system that I built and still look after. Customers reserve online, payments repeat every month and the access code arrives on its own.",
   summary: "Customers reserve storage online. The platform handles monthly billing, invoices and access instructions.",
   description: "Customers reserve a unit and choose a start date online. The platform links their reservation to recurring billing, invoicing and digital access. The team manages availability, agreements and payment exceptions in one place.",
   seo: {
@@ -28,118 +27,83 @@ export const miniSklady: EditorialProject = {
     caption: "The public Mini Sklady website, where customers explore storage options and start a reservation.",
     width: 1800, height: 923, approved: true,
   }],
-  relatedServices: [
-    { title: "Web development", href: "/services/web-development" },
-    { title: "Custom software development", href: "/services/custom-software" },
-    { title: "Automation & API integrations", href: "/services/automation-ai" },
-  ],
   editorial: {
-    sections: [
-      {
-        id: "starting-point",
-        label: "The starting point",
-        navDescription: "The brief and the business context.",
-        heading: "The brief started with online reservations.",
-        paragraphs: [
-          "Mini Sklady started with a business idea and a straightforward request: a website where customers could rent storage space.",
-          "The business had no existing digital infrastructure, customer management system or established operational workflow. The opportunity was to build the digital foundation for the whole business.",
+    angle: "custom-software",
+    glance: {
+      before: "An idea for a storage business, and no systems behind it.",
+      built: "A website, online payments, invoicing, access codes and an admin platform that work as one.",
+      now: "The platform is live. The routine runs by itself and the owners step in for the exceptions.",
+    },
+    before: {
+      heading: ["They asked for a website.", "The business needed more."],
+      paragraphs: [
+        "The owners wanted a site where people could rent storage space. Behind it, there was no customer management system and no established way of working.",
+        "A website alone would have collected reservations and left the rest to a person: send the invoice, check the payment, pass on the access code. Then do it again next month.",
+      ],
+    },
+    decision: {
+      heading: ["Build the whole rental,", "not just the form."],
+      items: [
+        { title: "Each step starts the next", description: "Reservation, payment, invoice and access were designed as one process. Nobody has to carry information between them." },
+        { title: "Reserve first, pay when it starts", description: "Customers need no account and pay no rent on the day they reserve. Billing begins on the start date they choose." },
+        { title: "Owners handle exceptions", description: "Failed payments and cancellations follow a defined process, so the daily routine takes less of the team’s time." },
+      ],
+    },
+    path: {
+      heading: ["One rental,", "from first click to open door."],
+      intro: "The customer sees the first three steps. The owners see the fourth.",
+      steps: [
+        { title: "Reserve", description: "Compare the units, choose a start date and reserve online." },
+        { title: "Pay", description: "Billing starts on the first rental day and repeats every month. Invoices go out automatically." },
+        { title: "Get in", description: "Once the payment is confirmed, the access code and instructions arrive." },
+        { title: "Stay in control", description: "Units, contracts, invoices and payments are in one place." },
+      ],
+    },
+    parts: {
+      heading: ["What’s working", "behind the door."],
+      // The homepage lists these titles.
+      items: [
+        { title: "Online reservations", description: "Customers check availability and reserve their start date." },
+        { title: "Recurring payments", description: "Monthly billing follows the rental until it’s cancelled." },
+        { title: "Automated invoicing", description: "Invoices are created and sent when payments are processed." },
+        { title: "Digital access", description: "Codes are generated once the rental begins and payment is confirmed." },
+        { title: "Business management", description: "Owners see occupancy, customers, contracts and payment status." },
+        { title: "Lifecycle automation", description: "Customer messages, payment issues and cancellations are handled as part of the rental." },
+      ],
+    },
+    control: {
+      heading: ["What if", "a payment fails?"],
+      paragraphs: [
+        "A system has to cope with the days that don’t go to plan, too. Here, access depends on the payment, and both outcomes have a next step.",
+      ],
+      branch: {
+        from: "First rental payment",
+        options: [
+          { title: "Payment confirmed", description: "The invoice and the access instructions are sent." },
+          { title: "Payment failed", description: "The defined process for payment issues starts." },
         ],
       },
-      {
-        id: "solution",
-        label: "The solution",
-        navDescription: "Reservations, billing and access in one system.",
-        heading: "One platform for reservations, billing and access.",
-        paragraphs: [
-          "The platform was designed to minimize manual administration from day one. Customers can compare storage options, select a rental start date and complete their reservation online.",
-          "The solution connects the customer-facing website with payment processing, invoicing, customer communication and internal business management.",
-        ],
-        capabilities: [
-          { title: "Online reservations", description: "Customers can explore storage options, check availability and reserve their preferred rental start date online." },
-          { title: "Recurring payments", description: "Automated monthly billing connects the rental agreement with the customer’s payment lifecycle." },
-          { title: "Automated invoicing", description: "The platform generates and sends invoices automatically when it processes payments." },
-          { title: "Digital access", description: "Customers receive a generated access code and entry instructions once their rental begins and payment is confirmed." },
-          { title: "Business management", description: "A dedicated administration platform centralizes storage availability, reservations, contracts, customer information and payment status." },
-          { title: "Lifecycle automation", description: "Connected workflows manage customer communication, recurring billing, payment issues and rental cancellations." },
-        ],
-      },
-      {
-        id: "customer-experience",
-        label: "The customer experience",
-        navDescription: "From choosing a unit to getting access.",
-        heading: "What happens after a customer reserves a unit?",
-        paragraphs: [
-          "Customers can reserve storage space in advance without creating an account. Billing begins on the selected rental start date. Once payment is confirmed, the customer automatically receives access information.",
-          "The rental continues through recurring monthly payments until cancellation.",
-        ],
-        workflow: [
-          { title: "Discover", description: "Explore storage options and select a suitable unit." },
-          { title: "Reserve", description: "Choose a rental start date and reserve online without an immediate rental charge." },
-          { title: "Pay", description: "Billing begins on the selected rental start date." },
-          { title: "Access", description: "Receive automatically generated access information after successful payment." },
-          { title: "Manage", description: "Recurring payments, invoices and customer communication run automatically." },
-          { title: "Complete", description: "Cancellation workflows manage the end of the rental." },
-        ],
-      },
-      {
-        id: "business-management",
-        label: "Business management",
-        navDescription: "How the team runs rentals day to day.",
-        heading: "How the team manages rentals day to day.",
-        paragraphs: [
-          "A custom administration platform connects customer activity with daily rental operations. Business owners manage availability, reservations, agreements, invoices and payment status in one place.",
-          "Integrated lead tracking and analytics help owners see how customers interact with the business and how it develops over time.",
-        ],
-        checklist: [
-          "Storage availability and occupancy",
-          "Customer and reservation management",
-          "Rental agreements and invoicing",
-          "Payment status and recurring billing",
-          "Lead tracking and business analytics",
-          "Automated customer communication",
-        ],
-      },
-      {
-        id: "automation",
-        label: "Automation by design",
-        navDescription: "Routine payments and how exceptions are handled.",
-        heading: "Routine steps run automatically.",
-        paragraphs: [
-          "Automated workflows connect reservations, payment processing, invoicing and customer communication. Routine transactions run without individual manual processing. The platform was designed to reduce the need for dedicated staff to handle day-to-day rental administration.",
-          "Defined processes handle failed payments and cancellations, so business owners can focus on oversight and exceptions.",
-        ],
-      },
-      {
-        id: "outcome",
-        label: "The outcome",
-        navDescription: "What the live platform handles today.",
-        heading: "What the live platform handles today.",
-        paragraphs: [
-          "The platform is live and supports an active rental business. Its automated workflows let the company serve more customers without a proportional increase in administrative workload.",
-        ],
-        outcomes: [
-          { title: "Built from the ground up", description: "A complete digital foundation for a new self-storage business." },
-          { title: "Connected operations", description: "Reservations, payments, invoicing and administration work within one system." },
-          { title: "Less manual work", description: "Routine administrative processes run automatically while the owners remain in control." },
-          { title: "Ready to grow", description: "The infrastructure is designed to support a growing customer base and ongoing business development." },
-        ],
-      },
-      {
-        id: "partnership",
-        label: "Ongoing partnership",
-        navDescription: "Hosting, support and continuous improvements.",
-        heading: "A long-term technology partnership.",
-        paragraphs: [
-          "The collaboration continues beyond launch. Hosting, infrastructure maintenance, technical support and ongoing improvements help the business stay reliable and prepared for growth.",
-        ],
-      },
+    },
+    change: {
+      heading: ["What nobody has to do", "by hand."],
+      columns: ["Without the platform", "With it"],
+      rows: [
+        { before: "Answer each enquiry and check which unit is free.", after: "Customers see what’s available and reserve it themselves." },
+        { before: "Write an invoice for every customer, every month.", after: "Invoices are sent automatically when payments are processed." },
+        { before: "Arrange how each new customer gets in.", after: "The access code arrives once the payment is confirmed." },
+        { before: "Look for contracts and payments in different places.", after: "The owners open one admin platform." },
+      ],
+      basis: "The business started with this platform, so the left column is what the same work would take by hand. The right column is how the live platform works. No time or revenue figures are claimed here.",
+    },
+    after: {
+      heading: ["It’s live.", "The work goes on."],
+      paragraphs: ["I look after the hosting, maintenance and technical support, and keep improving the platform as the business grows."],
+    },
+    fit: [
+      "Customers book, rent or subscribe, and someone finishes the job by hand.",
+      "You’re starting something new and want the operation built in from day one.",
+      "Bookings, invoices and customer records live in different places.",
     ],
     relatedSlugs: ["ai-automation-systems", "pokracuj-studio"],
-    cta: {
-      heading: "Need to connect bookings, billing and operations?",
-      description: "Tell me how customers book today and what your team needs to manage after a reservation.",
-      primary: "Book a discovery call",
-      secondary: "Explore more projects",
-    },
   },
 };

@@ -1,13 +1,15 @@
-import { ServicePage } from "@/components/services/ServicePage";
-import { services } from "@/content/services";
+import { WebsitesPage } from "@/components/services/WebsitesPage";
+import { getService } from "@/content/services";
 import { pageMetadata } from "@/lib/metadata";
 
+const service = getService("web-development");
+
 export const metadata = pageMetadata(
-  "Web Development & E-commerce",
-  "Custom business websites, e-commerce and customer-facing web applications. Explore scope, process and cooperation options with Daniel VLKO.",
+  service.name,
+  "Custom websites and e-commerce for B2B and service businesses: clear structure, fast pages and a direct path to enquiry, booking or purchase.",
   "/services/web-development",
 );
 
 export default function WebDevelopment() {
-  return <ServicePage service={services[0]} />;
+  return <WebsitesPage />;
 }

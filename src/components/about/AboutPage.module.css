@@ -23,7 +23,7 @@
 
 .hero {
   padding-top: clamp(5.5rem, 8vw, 7rem);
-  background: radial-gradient(ellipse at 82% 0%, #14202a 0%, transparent 58%), var(--marketing-bg-dark);
+  padding-bottom: clamp(2.5rem, 6vw, 5rem);
 }
 
 .breadcrumbs {
@@ -129,8 +129,7 @@
 }
 
 @media (min-width: 900px) {
-  .heroGrid { grid-template-columns: minmax(0, .74fr) minmax(0, 1fr); align-items: center; }
-  .heroCopy { grid-area: 1 / 2; }
-  .heroPortrait { grid-area: 1 / 1; justify-self: start; }
+  .heroGrid { grid-template-columns: minmax(0, 1fr) minmax(0, .74fr); align-items: center; }
+  .heroPortrait { justify-self: end; }
   .split { grid-template-columns: minmax(0, .95fr) minmax(0, 1fr); }
 }

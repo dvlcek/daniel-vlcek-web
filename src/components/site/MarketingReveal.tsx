@@ -3,22 +3,30 @@
 import { useEffect, type RefObject } from "react";
 import { isMarketingPath } from "./page-transition";
 
-const ease = "cubic-bezier(.22, 1, .36, 1)";
+/* One motion language with the hero: content settles into place and comes into
+   focus. Expo ease-out, starting from an already-legible state. */
+const ease = "cubic-bezier(.16, 1, .3, 1)";
 const presets = {
-  heading: { y: 14, opacity: .74, duration: 620 },
-  subheading: { y: 7, opacity: .88, duration: 440 },
-  intro: { y: 8, opacity: .88, duration: 480 },
-  value: { y: 8, opacity: .88, duration: 420 },
-  service: { y: 11, opacity: .89, duration: 540 },
-  project: { y: 10, opacity: .86, duration: 560 },
-  portrait: { y: 10, opacity: .87, duration: 640 },
-  step: { y: 7, opacity: .9, duration: 460 },
-  detail: { y: 5, opacity: .92, duration: 360 },
-  closing: { y: 12, opacity: .82, duration: 600 },
-  footer: { y: 0, opacity: .94, duration: 400 },
+  heading: { y: 22, opacity: .22, blur: 6, duration: 950 },
+  subheading: { y: 12, opacity: .35, blur: 3, duration: 760 },
+  intro: { y: 14, opacity: .25, blur: 3, duration: 820 },
+  value: { y: 16, opacity: .25, blur: 0, duration: 780 },
+  service: { y: 26, opacity: .2, blur: 0, duration: 980 },
+  project: { y: 26, opacity: .2, blur: 0, duration: 980 },
+  portrait: { y: 18, opacity: .3, blur: 4, duration: 1100 },
+  step: { y: 14, opacity: .25, blur: 0, duration: 760 },
+  detail: { y: 8, opacity: .35, blur: 0, duration: 600 },
+  closing: { y: 22, opacity: .22, blur: 6, duration: 950 },
+  footer: { y: 0, opacity: .5, blur: 0, duration: 700 },
 } as const;
+/** Elements that enter together cascade in reading order. */
+const STAGGER_MS = 80;
+const STAGGER_MAX = 5;
 type Preset = keyof typeof presets;
 const marked = "[data-marketing-reveal]";
+/** A hover colour transition under the pointer must not cancel an entrance. */
+const paintOnly = (animation: Animation) => typeof CSSTransition !== "undefined" &&
+  animation instanceof CSSTransition && /color$/.test(animation.transitionProperty);
 const excluded = 'form, dialog, [role="dialog"], [role="alertdialog"], [role="listbox"], [role="tablist"], [role="tabpanel"], details, nav, #booking, [data-motion="off"], [inert], [hidden], [aria-hidden="true"]';
 
 /** Legacy section markers are retained for compatibility, but no longer create observers. */
@@ -50,7 +58,7 @@ export function MarketingSiteMotion({ pathname, coverRef }: {
         (home && (!!el.closest('#hero, section[aria-labelledby="hero-heading"]') || (el.matches('h1')) ||
           (!!el.closest('#system') && !el.matches('h2'))));
     }
-    function play(el: HTMLElement, key: Preset) {
+    function play(el: HTMLElement, key: Preset, stagger = 0) {
       if (completed.has(el)) return;
       pending.delete(el); waiting.delete(el); observer?.unobserve(el);
       completed.add(el);
@@ -59,7 +67,7 @@ export function MarketingSiteMotion({ pathname, coverRef }: {
       if (!rect.width || !rect.height || rect.bottom <= 0 || rect.top >= innerHeight) return;
       // Do not stack on another animation or change the geometry of interactive containers.
       for (let node: HTMLElement | null = el; node && node !== document.body; node = node.parentElement) {
-        if (node.getAnimations().some(a => a.playState === 'running' || a.pending)) return;
+        if (node.getAnimations().some(a => (a.playState === 'running' || a.pending) && !paintOnly(a))) return;
       }
       const style = getComputedStyle(el), opacity = Number(style.opacity);
       if (!Number.isFinite(opacity) || opacity <= 0 || style.visibility !== 'visible') return;
@@ -67,15 +75,21 @@ export function MarketingSiteMotion({ pathname, coverRef }: {
       const y = mobile.matches ? Math.min(preset.y, 7) : preset.y;
       const canMove = y > 0 && style.transform === 'none' && (!style.translate || style.translate === 'none') &&
         style.position !== 'fixed' && style.position !== 'sticky';
+      const canBlur = preset.blur > 0 && style.filter === 'none';
       const frames: Keyframe[] = [
-        { opacity: opacity * preset.opacity, ...(canMove ? { translate: `0 ${y}px` } : {}) },
-        { opacity, ...(canMove ? { translate: '0 0' } : {}) },
+        {
+          opacity: opacity * preset.opacity,
+          ...(canMove ? { translate: `0 ${y}px` } : {}),
+          ...(canBlur ? { filter: `blur(${preset.blur}px)` } : {}),
+        },
+        { opacity, ...(canMove ? { translate: '0 0' } : {}), ...(canBlur ? { filter: 'blur(0px)' } : {}) },
       ];
       const isService = key === "service";
-      const delay = (key === "value" || (isService && !mobile.matches))
-        ? Number(el.dataset.marketingRevealDelay) || 0 : 0;
+      // Explicit group delays win; otherwise use the batch cascade position.
+      const explicit = el.dataset.marketingRevealDelay;
+      const delay = isService && mobile.matches ? 0 : explicit !== undefined ? Number(explicit) || 0 : stagger * (mobile.matches ? STAGGER_MS / 2 : STAGGER_MS);
       const animation = el.animate(frames, {
-        duration: mobile.matches && !isService ? Math.min(preset.duration, 480) : preset.duration,
+        duration: mobile.matches ? Math.min(preset.duration, 720) : preset.duration,
         easing: ease,
         ...(delay ? { delay, fill: "backwards" } : {}),
       });
@@ -95,9 +109,9 @@ export function MarketingSiteMotion({ pathname, coverRef }: {
       };
       animation.onfinish = forget; animation.oncancel = forget;
     }
-    function enter(el: HTMLElement, key: Preset) {
+    function enter(el: HTMLElement, key: Preset, stagger = 0) {
       if (covered()) { observer?.unobserve(el); pending.delete(el); waiting.set(el, key); }
-      else play(el, key);
+      else play(el, key, stagger);
     }
     function flush() {
       if (covered()) return;
@@ -130,6 +144,7 @@ export function MarketingSiteMotion({ pathname, coverRef }: {
           if (!Object.prototype.hasOwnProperty.call(presets, key) || el.parentElement?.closest(marked)) continue;
           const title = (key === 'intro' || key === 'closing') ? el.querySelector<HTMLElement>('h1,h2') : null;
           register(title ?? el, title ? 'heading' : key);
+          if (title) for (const copy of el.querySelectorAll<HTMLElement>(':scope > p')) register(copy, 'intro');
         }
         for (const el of root.querySelectorAll<HTMLElement>(legal ? 'h1,h2' : 'h1,h2,h3,figure')) {
           const group = el.closest<HTMLElement>(marked);
@@ -154,12 +169,17 @@ export function MarketingSiteMotion({ pathname, coverRef }: {
       cancelAll();
       if (reduced.matches || document.hidden) return;
       observer = new IntersectionObserver(entries => {
+        const entering: { el: HTMLElement; key: Preset; top: number; left: number }[] = [];
         for (const entry of entries) {
           const el = entry.target as HTMLElement, key = pending.get(el);
-          if (entry.isIntersecting && key) enter(el, key);
+          if (entry.isIntersecting && key) {
+            entering.push({ el, key, top: Math.round(entry.boundingClientRect.top / 24), left: entry.boundingClientRect.left });
+          }
           if (!entry.isIntersecting && el.hasAttribute("data-service-revealing")) active.get(el)?.cancel();
         }
-      }, { threshold: 0, rootMargin: '0px 0px -5% 0px' });
+        entering.sort((a, b) => a.top - b.top || a.left - b.left);
+        entering.forEach(({ el, key }, index) => enter(el, key, Math.min(index, STAGGER_MAX)));
+      }, { threshold: 0, rootMargin: '0px 0px -8% 0px' });
       schedule();
     }
     const changes = new MutationObserver(records => {
@@ -185,5 +205,34 @@ export function MarketingSiteMotion({ pathname, coverRef }: {
       document.removeEventListener('pointerdown', onInteraction);
     };
   }, [pathname, coverRef]);
+
+  // Pointer light: [data-pointer-light] surfaces receive --pointer-x/--pointer-y.
+  useEffect(() => {
+    const fine = window.matchMedia("(hover: hover) and (pointer: fine)");
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
+    if (!fine.matches || reduced.matches) return;
+    let frame = 0;
+    let last: PointerEvent | null = null;
+    const update = () => {
+      frame = 0;
+      const target = last?.target;
+      if (!last || !(target instanceof Element)) return;
+      const surface = target.closest<HTMLElement>("[data-pointer-light]");
+      if (!surface) return;
+      const rect = surface.getBoundingClientRect();
+      surface.style.setProperty("--pointer-x", `${last.clientX - rect.left}px`);
+      surface.style.setProperty("--pointer-y", `${last.clientY - rect.top}px`);
+    };
+    const onMove = (event: PointerEvent) => {
+      last = event;
+      if (!frame) frame = requestAnimationFrame(update);
+    };
+    document.addEventListener("pointermove", onMove, { passive: true });
+    return () => {
+      cancelAnimationFrame(frame);
+      document.removeEventListener("pointermove", onMove);
+    };
+  }, []);
+
   return null;
 }

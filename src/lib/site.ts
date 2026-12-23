@@ -1,14 +1,22 @@
+/** Strategic identity: About, partnership messaging and email signatures. */
+const role = "Business & Digital Transformation Partner";
+
+/** What Daniel does, for search engines and structured data. */
+const profession = "Software Developer & Automation Architect";
+
+/** Public offer in the approved service order, shown above the homepage headline. */
+const focus = "Software · Automation · Websites";
+
 export const siteConfig = {
   name: "Daniel VLKO",
 
-  title:
-    "Daniel VLKO | Software Developer & Automation Architect",
+  title: "Daniel VLKO — Custom Software, Automation & AI",
 
   description:
-    "Work directly with Daniel VLKO on business websites, custom software and AI automation. Book a discovery call to discuss what your company needs.",
+    "I design, build and maintain custom software, automation and websites that help growing businesses reduce manual work and connect their tools.",
 
   shortDescription:
-    "Websites, custom business software and AI automation by Daniel VLKO.",
+    "Custom software, automation and websites by Daniel VLKO.",
 
   url: "https://danielvlko.com",
 
@@ -16,15 +24,19 @@ export const siteConfig = {
 
   language: "en",
 
-  role:
-    "Software Developer & Automation Architect",
+  role,
+
+  profession,
+
+  focus,
 
   services: [
     "Custom software development",
+    "Web and mobile applications",
     "Business process automation",
+    "API and system integrations",
     "AI-assisted workflows",
-    "Digital platforms",
-    "Operational efficiency systems",
+    "Websites and e-commerce",
   ],
 } as const;
 

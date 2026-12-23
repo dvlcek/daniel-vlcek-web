@@ -1,14 +1,156 @@
 .planet {
-  display: contents;
+  position: absolute;
+  inset: 0;
+  translate: -4% 0;
+}
+
+/* Narrow screens crop into the planet: widen the frame so its shifted edge stays off screen. */
+@media (width >= 768px) and (max-aspect-ratio: 3/2) {
+  .planet {
+    inset-inline: -6%;
+  }
+}
+
+/* =========================================================
+   SCENE LAYERS
+   Stars add light, so they screen over the photo.
+========================================================= */
+
+.stars {
+  mix-blend-mode: screen;
+}
+
+/* =========================================================
+   ARRIVAL
+   One authored moment: the camera settles while sunrise
+   brings the planet out of darkness, then the sky resolves.
+========================================================= */
+
+@media (prefers-reduced-motion: no-preference) {
+  .scene {
+    animation: scene-settle 3.4s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+
+  .earth {
+    animation: sunrise 3.2s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  .stars {
+    animation: stars-resolve 2.6s cubic-bezier(0.33, 1, 0.68, 1) 0.9s both;
+  }
+
+  .glint {
+    animation: glint 5.2s ease-in-out 3.5s infinite;
+  }
+
+  .eyebrow,
+  .heading,
+  .copy,
+  .actions,
+  .note,
+  .technologyInner {
+    animation: focus-in 1.15s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+
+  .eyebrow { animation-delay: 0.2s; }
+  .heading { animation-delay: 0.32s; }
+  .copy { animation-delay: 0.52s; }
+  .actions { animation-delay: 0.66s; }
+  .note { animation-delay: 0.78s; }
+  .technologyInner { animation-delay: 1.05s; }
+
+  /* Copy lifts away faster than the planet sinks. */
+  @supports (animation-timeline: scroll()) {
+    .content {
+      animation: copy-lift linear both;
+      animation-timeline: scroll(root);
+      animation-range: 0 85vh;
+    }
+  }
+}
+
+@keyframes scene-settle {
+  from { transform: scale(1.07); }
+  to { transform: scale(1); }
+}
+
+@keyframes sunrise {
+  from { filter: brightness(0.16) saturate(0.5); }
+  to { filter: brightness(1) saturate(1); }
+}
+
+@keyframes stars-resolve {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes glint {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.35; }
+}
+
+@keyframes focus-in {
+  from {
+    opacity: 0.3;
+    filter: blur(12px);
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    filter: blur(0);
+    transform: none;
+  }
+}
+
+@keyframes copy-lift {
+  to {
+    opacity: 0;
+    transform: translateY(-64px);
+  }
+}
+
+.heading {
+  font-size: var(--marketing-type-display);
+  font-weight: 500;
+  line-height: 1.04;
+  text-shadow: 0 3px 20px rgb(0 0 0 / 80%);
+}
+
+.copy {
+  max-width: 56ch;
+  font-size: var(--marketing-type-intro);
+  line-height: 1.6;
+}
+
+.actions {
+  margin-top: var(--marketing-action-gap);
+}
+
+.actions > a:last-child {
+  min-width: 10.5rem;
+}
+
+.note {
+  margin: 0.875rem 0 0;
+  color: rgb(255 255 255 / 62%);
+  font-size: 0.8125rem;
+  line-height: 1.4;
+  text-shadow: 0 2px 12px rgb(0 0 0 / 80%);
+}
+
+.technologyInner {
+  max-width: 51rem;
+  margin-inline: auto;
+  padding-top: 1.125rem;
 }
 
 @media (width < 768px) {
   .content {
-    padding-block: calc(clamp(6.75rem, 15svh, 8.5rem) + env(safe-area-inset-top)) 2.25rem;
+    padding-block: calc(clamp(6.25rem, 13svh, 7.5rem) + env(safe-area-inset-top)) 1.75rem;
   }
 
   .eyebrow {
-    max-width: 30ch;
+    max-width: 36ch;
     margin-inline: auto;
     margin-bottom: 1rem;
     font-size: 0.6875rem;
@@ -17,8 +159,7 @@
   }
 
   .heading {
-    font-size: clamp(2.375rem, 1rem + 6.6vw, 2.875rem);
-    line-height: 1.04;
+    font-size: clamp(2.25rem, 0.875rem + 7.4vw, 3.125rem);
   }
 
   .copy {
@@ -52,6 +193,11 @@
     padding-block: 0 1.75rem;
   }
 
+  .technologyInner {
+    max-width: 26rem;
+    padding-top: 0.875rem;
+  }
+
   .technologyLabel {
     margin-bottom: 0.75rem;
     font-size: 0.6875rem;
@@ -71,20 +217,14 @@
     height: 2.5rem;
   }
 
-  .logos > li:nth-child(4) {
-    grid-column: 2 / span 2;
-  }
-
   .logos img {
     max-width: 100%;
     max-height: 100%;
   }
 
   .planet {
-    display: block;
-    position: absolute;
-    inset: clamp(4.75rem, 11svh, 6.5rem) auto auto 59%;
-    width: 166vw;
+    inset: clamp(4.75rem, 11svh, 6.5rem) auto auto 43%;
+    width: 182vw;
     height: auto;
     aspect-ratio: 16 / 9;
     translate: -50% 0;

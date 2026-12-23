@@ -8,18 +8,22 @@ import { BrandLogo } from "@/components/ui/BrandLogo";
 import {
   ArrowRight,
   Braces,
-  Sparkles,
+  Globe,
   Workflow,
 } from "lucide-react";
 
-import {
-  motion,
-  useReducedMotion,
-} from "motion/react";
-
-
+import { motion } from "motion/react";
+import { useSyncExternalStore } from "react";
+import styles from "./ComingSoon.module.css";
 
 const MotionLink = motion.create(Link);
+const reducedMotionQuery = "(prefers-reduced-motion: reduce)";
+
+function subscribeToReducedMotion(onChange: () => void) {
+  const preference = window.matchMedia(reducedMotionQuery);
+  preference.addEventListener("change", onChange);
+  return () => preference.removeEventListener("change", onChange);
+}
 
 /* =========================================================
    SERVICES
@@ -27,22 +31,22 @@ const MotionLink = motion.create(Link);
 
 const services = [
   {
-    label: "Custom Software",
+    label: "Custom Software & Business Systems",
     description:
-      "Digital systems built around real business requirements.",
+      "Web and mobile applications built around how your team works.",
     icon: Braces,
   },
   {
-    label: "Automation Systems",
+    label: "Automation & AI",
     description:
-      "Processes designed to reduce repetitive manual work.",
+      "Connect your tools and reduce routine work, with AI where it helps.",
     icon: Workflow,
   },
   {
-    label: "AI Workflows",
+    label: "Websites & E-commerce",
     description:
-      "AI applied where it creates measurable operational leverage.",
-    icon: Sparkles,
+      "Custom websites and online stores that turn visits into enquiries.",
+    icon: Globe,
   },
 ] as const;
 
@@ -50,11 +54,7 @@ const services = [
    STATUS MARK
 ========================================================= */
 
-function StatusMark({
-  reducedMotion,
-}: {
-  reducedMotion: boolean;
-}) {
+function StatusMark() {
   return (
     <div
       className="
@@ -87,27 +87,15 @@ function StatusMark({
         "
       />
 
-      <motion.div
-        animate={
-          reducedMotion
-            ? undefined
-            : {
-                opacity: [0.5, 1, 0.5],
-                scale: [0.92, 1.08, 0.92],
-              }
-        }
-        transition={{
-          duration: 2.8,
-          repeat: Infinity,
-          ease: "easeInOut",
-        }}
-        className="
+      <div
+        className={`
+          ${styles.statusPulse}
           h-[7px]
           w-[7px]
           rounded-full
           bg-[#FF5A1F]
           shadow-[0_0_18px_rgba(255,90,31,0.45)]
-        "
+        `}
       />
     </div>
   );
@@ -118,11 +106,12 @@ function StatusMark({
 ========================================================= */
 
 export function ComingSoon() {
-  const shouldReduceMotion =
-    useReducedMotion();
-
-  const reducedMotion =
-    !!shouldReduceMotion;
+  const reducedMotion = useSyncExternalStore(
+    subscribeToReducedMotion,
+    () => window.matchMedia(reducedMotionQuery).matches,
+    // Keep Motion's gesture attributes identical on the server and during hydration.
+    () => true,
+  );
 
   return (
     <main id="main-content" tabIndex={-1}
@@ -261,24 +250,9 @@ export function ComingSoon() {
             sm:h-[78px]
           "
         >
-          <motion.span
-            initial={
-              reducedMotion
-                ? false
-                : {
-                    opacity: 0,
-                    y: -5,
-                  }
-            }
-            animate={{
-              opacity: 1,
-              y: 0,
-            }}
-            transition={{
-              duration: 0.7,
-              ease: [0.22, 1, 0.36, 1],
-            }}
-            className="
+          <span
+            className={`
+              ${styles.logoEntrance}
               text-[10px]
               font-semibold
               uppercase
@@ -286,10 +260,10 @@ export function ComingSoon() {
               text-white/90
 
               sm:text-[11px]
-            "
+            `}
           >
             <BrandLogo className="w-36 sm:w-44" />
-          </motion.span>
+          </span>
 
           <MotionLink
             href="/contact"
@@ -333,7 +307,7 @@ export function ComingSoon() {
               sm:inline-flex
             "
           >
-            Book a discovery call
+            Book a strategy call
 
             <ArrowRight
               size={13}
@@ -342,7 +316,7 @@ export function ComingSoon() {
                 transition-transform
                 duration-300
 
-                group-hover:translate-x-1
+                motion-safe:group-hover:translate-x-1
               "
             />
           </MotionLink>
@@ -369,24 +343,9 @@ export function ComingSoon() {
               HERO
           ================================================= */}
 
-          <motion.div
-            initial={
-              reducedMotion
-                ? false
-                : {
-                    opacity: 0,
-                    y: 16,
-                  }
-            }
-            animate={{
-              opacity: 1,
-              y: 0,
-            }}
-            transition={{
-              duration: 0.9,
-              ease: [0.22, 1, 0.36, 1],
-            }}
-            className="
+          <div
+            className={`
+              ${styles.heroEntrance}
               mx-auto
               my-12
               flex
@@ -399,7 +358,7 @@ export function ComingSoon() {
               sm:my-14
 
               lg:my-auto
-            "
+            `}
           >
             {/* eyebrow */}
 
@@ -431,7 +390,7 @@ export function ComingSoon() {
                 /
               </span>
 
-              <span>AI Systems</span>
+              <span>AI</span>
             </div>
 
             {/* heading */}
@@ -449,13 +408,11 @@ export function ComingSoon() {
                 lg:text-[clamp(4.25rem,6.35vh,5.9rem)]
               "
             >
-              Scalable digital systems
-              <br />
-              for companies that want
-              <br />
-              to{" "}
-              <span className="text-[#FF5A1F]">
-                move faster.
+              Software that helps
+              <br className="hidden sm:block" />
+              {" "}your business{" "}
+              <span className="whitespace-nowrap text-[#FF5A1F]">
+                work better.
               </span>
             </h1>
 
@@ -474,12 +431,8 @@ export function ComingSoon() {
                 lg:mt-[clamp(20px,2.4vh,28px)]
               "
             >
-              I build custom software,
-              automation systems and
-              AI-assisted workflows for
-              businesses that want to operate
-              smarter and scale with less
-              friction.
+              I build custom applications, connect your tools and automate everyday tasks,
+              so your team can get more done with less manual work.
             </p>
 
             {/* website status copy */}
@@ -561,7 +514,7 @@ export function ComingSoon() {
                   lg:text-[12px]
                 "
               >
-                Book a discovery call
+                Book a strategy call
 
                 <ArrowRight
                   size={15}
@@ -570,7 +523,7 @@ export function ComingSoon() {
                     transition-transform
                     duration-300
 
-                    group-hover:translate-x-1
+                    motion-safe:group-hover:translate-x-1
                   "
                 />
               </MotionLink>
@@ -631,36 +584,20 @@ export function ComingSoon() {
                     transition-transform
                     duration-300
 
-                    group-hover:translate-x-1
+                    motion-safe:group-hover:translate-x-1
                   "
                 />
               </MotionLink>
             </div>
-          </motion.div>
+          </div>
 
           {/* =================================================
               INFORMATION
           ================================================= */}
 
-          <motion.div
-            initial={
-              reducedMotion
-                ? false
-                : {
-                    opacity: 0,
-                    y: 14,
-                  }
-            }
-            animate={{
-              opacity: 1,
-              y: 0,
-            }}
-            transition={{
-              duration: 0.85,
-              delay: 0.12,
-              ease: [0.22, 1, 0.36, 1],
-            }}
-            className="
+          <div
+            className={`
+              ${styles.detailsEntrance}
               mx-auto
               grid
               w-full
@@ -669,7 +606,7 @@ export function ComingSoon() {
 
               lg:grid-cols-[1.12fr_0.88fr]
               lg:gap-4
-            "
+            `}
           >
             {/* ===============================================
                 WHAT I DO
@@ -890,11 +827,7 @@ export function ComingSoon() {
                   sm:gap-6
                 "
               >
-                <StatusMark
-                  reducedMotion={
-                    reducedMotion
-                  }
-                />
+                <StatusMark />
 
                 <div className="min-w-0">
                   <h2
@@ -921,11 +854,8 @@ export function ComingSoon() {
                       sm:text-[11.5px]
                     "
                   >
-                    I&apos;m rebuilding the
-                    website to better reflect
-                    the systems I build, how I
-                    work and the results I
-                    focus on.
+                    I&apos;m updating the website to show how I work with business owners,
+                    from deciding what to improve to building the systems that support it.
                   </p>
 
                   <div
@@ -961,7 +891,7 @@ export function ComingSoon() {
                 </div>
               </div>
             </section>
-          </motion.div>
+          </div>
         </section>
       </div>
 

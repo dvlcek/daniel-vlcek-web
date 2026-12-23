@@ -1,4 +1,4 @@
-import type { ReactNode } from "react";
+import { useState, type ReactNode } from "react";
 import { ArrowRight, Check, ChevronRight, Circle, Clock3, FileText, Mail, SquareCheck } from "lucide-react";
 import { analyticsPeriods, enquiry, existingLead, projects, stages, workflowEvents, type DemoState, type View, type WorkspaceSelection } from "./system.data";
 import styles from "./SystemDiagram.module.css";
@@ -39,23 +39,36 @@ function Crm({ demo, selection, select }: ViewProps) {
   const hasLead = demo.reached >= stages.crm;
   const showingNorthline = hasLead && selection.lead === "northline";
   const record = showingNorthline ? enquiry : existingLead;
+  const leads = hasLead ? [enquiry, existingLead] : [existingLead];
 
-  return <div className={styles.split}>
-    <div className={styles.list}>
-      <div className={styles.summary}>
-        <span><strong>{hasLead ? 2 : 1}</strong> Open leads</span>
-        <span><strong>{hasLead ? 1 : 0}</strong> New</span>
-        <span><strong>1</strong> Qualified</span>
+  return <div className={styles.crmView}>
+    <dl className={`${styles.metrics} ${styles.crmMetrics}`}>
+      <div><dt>Open leads</dt><dd>{leads.length}</dd></div>
+      <div><dt>New</dt><dd>{Number(hasLead)}</dd></div>
+      <div><dt>Qualified</dt><dd>1</dd></div>
+    </dl>
+    <div className={styles.split}>
+      <div className={styles.list}>
+        <table className={styles.leadTable} aria-label="Demo lead pipeline">
+          <thead><tr><th scope="col">Company</th><th scope="col">Stage</th></tr></thead>
+          <tbody>{leads.map(lead => {
+            const isNew = lead === enquiry;
+            return <tr key={lead.company} data-selected={lead === record}>
+              <td><button type="button" className={styles.leadButton} aria-pressed={lead === record} onClick={() => select({ lead: isNew ? "northline" : "cedarworks" })}>
+                <strong>{lead.company}</strong><small>{lead.name}</small>
+              </button></td>
+              <td><span className={styles.leadStage} data-new={isNew}>{isNew ? "New" : "Qualified"}</span></td>
+            </tr>;
+          })}</tbody>
+        </table>
       </div>
-      {hasLead && <Row title={enquiry.company} meta={`${enquiry.name} · New`} active={showingNorthline} onClick={() => select({ lead: "northline" })} />}
-      <Row title={existingLead.company} meta={`${existingLead.name} · Qualified`} active={!showingNorthline} onClick={() => select({ lead: "cedarworks" })} />
+      <Detail label={showingNorthline ? "New lead" : "Qualified lead"} title={record.company}>
+        <Fields entries={[
+          ["Contact", record.name], ["Email", record.email], ["Project", record.project],
+          ["Potential value", record.budget], ["Assigned category", record.team], ["Source", record.source],
+        ]} />
+      </Detail>
     </div>
-    <Detail label={showingNorthline ? "New lead" : "Qualified lead"} title={record.company}>
-      <Fields entries={[
-        ["Contact", record.name], ["Email", record.email], ["Project", record.project],
-        ["Potential value", record.budget], ["Assigned category", record.team], ["Source", record.source],
-      ]} />
-    </Detail>
   </div>;
 }
 
@@ -107,10 +120,14 @@ function Projects({ demo, selection, select, onTask }: ViewProps) {
 }
 
 function Analytics({ demo, selection, select }: ViewProps) {
+  const [metric, setMetric] = useState<"enquiries" | "runs">("enquiries");
   const data = analyticsPeriods[selection.period];
   const extra = Number(demo.reached >= stages.analytics);
-  const values = data.enquiries.map((count, i) => count + (i === data.enquiries.length - 1 ? extra : 0));
-  const count = values.reduce((total, value) => total + value, 0);
+  const series = data[metric];
+  const values = series.map((value, index) => value + (index === series.length - 1 ? extra : 0));
+  const count = data.enquiries.reduce((total, value) => total + value, extra);
+  const runs = data.runs.reduce((total, value) => total + value, extra);
+  const metricLabel = metric === "enquiries" ? "enquiries" : "runs";
   const active = selection.point ?? values.length - 1;
   const scale = Math.ceil(Math.max(...values) / 5) * 5;
   const minutes = data.savedMins + extra * 6;
@@ -127,15 +144,21 @@ function Analytics({ demo, selection, select }: ViewProps) {
       {[
         ["Website enquiries", count],
         ["Converted leads", `${data.converted} · ${Math.round(data.converted / count * 100)}%`],
-        ["Workflow executions", data.runs + extra],
+        ["Workflow executions", runs],
         ["Example time saved", saved],
       ].map(([label, value]) => <div key={label}><span>{label}</span><strong key={value} className={styles.metricValue}>{value}</strong></div>)}
     </div>
-    <div className={styles.chart} role="group" aria-label="Website enquiries by interval">
-      <div className={styles.chartCaption}><strong>Website enquiries</strong><span>{data.unit} {active + 1} · {values[active]} enquiries</span></div>
+    <div className={styles.chart} role="group" aria-label="Activity by interval">
+      <div className={styles.chartCaption}>
+        <div className={styles.chartToggle} role="group" aria-label="Chart metric">
+          <button type="button" aria-pressed={metric === "enquiries"} onClick={() => { setMetric("enquiries"); select({ point: null }); }}>Enquiries</button>
+          <button type="button" aria-pressed={metric === "runs"} onClick={() => { setMetric("runs"); select({ point: null }); }}>Workflow runs</button>
+        </div>
+        <span>{data.unit} {active + 1} · {values[active]} {metricLabel}</span>
+      </div>
       <div className={styles.bars}>
-        {values.map((count, index) => <button key={index} type="button" aria-label={`${data.unit} ${index + 1}, ${count} enquiries`} aria-pressed={active === index} onClick={() => select({ point: index })}>
-          <span className={styles.barTrack}><span style={{ height: `${count / scale * 100}%` }} /></span>
+        {values.map((value, index) => <button key={index} type="button" aria-label={`${data.unit} ${index + 1}, ${value} ${metricLabel}`} aria-pressed={active === index} onClick={() => select({ point: index })}>
+          <span className={styles.barTrack}><span style={{ height: `${value / scale * 100}%` }} /></span>
           <span>{data.unit} {index + 1}</span>
         </button>)}
       </div>

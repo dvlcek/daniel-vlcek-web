@@ -6,6 +6,8 @@ import { Footer } from "@/components/layout/Footer";
 import { Container } from "@/components/ui/Container";
 import { about } from "@/content/about";
 import { getPublishedProject } from "@/content/projects";
+import { getService } from "@/content/services";
+import { siteConfig } from "@/lib/site";
 import { DanielPortrait } from "./DanielPortrait";
 import styles from "./AboutPage.module.css";
 
@@ -14,7 +16,7 @@ const collaborationIcons = [MessageCircle, ClipboardCheck, Wrench] as const;
 function ContactLink() {
   return (
     <Link href="/contact#booking" data-contact-source="about" className={`button-primary button-size button-text ${styles.primary}`}>
-      Book a discovery call
+      Book a strategy call
     </Link>
   );
 }
@@ -37,15 +39,15 @@ export function AboutPage() {
             </nav>
             <div className={styles.heroGrid}>
               <div className={styles.heroCopy}>
-                <p className={`eyebrow ${styles.accent}`}>About me</p>
-                <h1 id="about-title" className={`display-heading ${styles.title}`}>I build around the people doing the work.</h1>
+                <p className={`eyebrow ${styles.accent}`}>{siteConfig.role}</p>
+                <h1 id="about-title" className={`display-heading ${styles.title}`}>I’m Daniel VLKO.</h1>
                 <p className={`section-copy ${styles.muted}`}>{about.introduction}</p>
                 <div className={styles.actions}>
                   <ContactLink />
                   <Link href="/work" className={styles.textLink}>See my work</Link>
                 </div>
               </div>
-              <div className={styles.heroPortrait}><DanielPortrait priority /></div>
+              <div className={styles.heroPortrait}><DanielPortrait priority showName={false} /></div>
             </div>
           </Container>
         </section>
@@ -62,7 +64,7 @@ export function AboutPage() {
         <section aria-labelledby="approach-heading" className={styles.section}>
           <Container className={styles.shell}>
             <div className={styles.split}>
-              <h2 id="approach-heading" className={`section-heading ${styles.heading}`}>How I design and deliver business systems</h2>
+              <h2 id="approach-heading" className={`section-heading ${styles.heading}`}>How I turn business priorities into working systems</h2>
               <div className={`section-copy ${styles.muted} ${styles.paragraphs}`}>
                 {about.perspective.map(paragraph => <p key={paragraph}>{paragraph}</p>)}
               </div>
@@ -89,7 +91,7 @@ export function AboutPage() {
                 <p className={`eyebrow ${styles.accent}`}>Mini Sklady</p>
                 <h2 id="about-work-heading" className={`section-heading ${styles.heading}`}>The work continued after launch.</h2>
                 <p className={`section-copy ${styles.muted}`}>
-                  The project grew from a website brief into a system for online reservations, recurring billing and digital access.
+                  The project grew from a website brief into a custom platform for online reservations, recurring billing, invoicing and digital access.
                   I continue to look after its hosting, maintenance and improvements.
                 </p>
                 <Link href={`/work/${project.slug}`} className={styles.textLink}>Read the Mini Sklady case study</Link>
@@ -111,10 +113,10 @@ export function AboutPage() {
           <Container className={`${styles.shell} ${styles.split}`}>
             <h2 id="services-heading" className={`section-heading ${styles.heading}`}>What I can help you with.</h2>
             <ul className={styles.services} role="list">
-              {about.services.map(service => (
-                <li key={service.href}>
-                  <Link href={service.href} className={styles.service}>
-                    <h3 className="card-title card-title--small">{service.title}</h3>
+              {about.services.map(({ slug, text }) => ({ ...getService(slug), text })).map(service => (
+                <li key={service.slug}>
+                  <Link href={`/services/${service.slug}`} className={styles.service}>
+                    <h3 className="card-title card-title--small">{service.name}</h3>
                     <p className={`body-copy ${styles.muted}`}>{service.text}</p>
                   </Link>
                 </li>
@@ -127,7 +129,7 @@ export function AboutPage() {
           <Container className={styles.contact}>
             <h2 id="about-contact-heading" className={`section-heading ${styles.heading}`}>Tell me where work gets stuck.</h2>
             <p className={`section-copy ${styles.muted}`}>
-              Bring one thing your team wishes worked better. We’ll talk it through in a free 30-minute discovery call.
+              Bring one thing your team wishes worked better. We’ll talk it through in a free 30-minute strategy call.
             </p>
             <ContactLink />
           </Container>

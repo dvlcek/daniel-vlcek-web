@@ -3,7 +3,7 @@ import { WorkIndex } from "@/components/work/WorkIndex";
 import { getPortfolioEntries, getPublishedProjects } from "@/content/projects";
 import { pageMetadata } from "@/lib/metadata";
 
-export const metadata = pageMetadata("Selected Work", "Explore software projects, their business context and implementation with Daniel VLKO.", "/work", { index: getPublishedProjects().length > 0 });
+export const metadata = pageMetadata("Selected Work", "See the business problems behind selected web development, custom software and automation projects, and how I approached them.", "/work", { index: getPublishedProjects().length > 0 });
 
 export default function WorkPage() {
   const projects = getPublishedProjects();

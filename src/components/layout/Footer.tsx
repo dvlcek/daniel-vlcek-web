@@ -6,6 +6,7 @@ import { BrandLogo } from "@/components/ui/BrandLogo";
 import { legalContactEmail, legalDetails } from "@/lib/legal-details";
 import { getPortfolioNavigation } from "@/lib/portfolio-navigation";
 import { isComingSoonEnabled } from "@/lib/site";
+import styles from "./Footer.module.css";
 
 const launchLinks = [
   { label: "Services", href: "/#services" },
@@ -19,11 +20,11 @@ const legalLinks = [
 ] as const;
 
 const footerLinkClass =
-  "inline-flex min-h-11 w-fit items-center rounded-sm text-[11px] leading-5 text-white/70 transition-colors duration-200 hover:text-white motion-reduce:transition-none focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#FF8054]";
-const footerLabelClass = "text-[10px] font-medium uppercase tracking-[0.25em] text-white/60";
+  `${styles.link} inline-flex min-h-11 w-fit items-center rounded-sm text-[11px] leading-5 text-white/70 transition-colors duration-200 hover:text-white motion-reduce:transition-none focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#FF8054]`;
+const footerLabelClass = `${styles.label} text-[10px] font-medium uppercase tracking-[0.25em] text-white/60`;
 
 export async function Footer({ variant = "site", bookingHref = "/contact", launchAware = false, showBookingArrow = true }: {
-  variant?: "site" | "launch";
+  variant?: "site" | "launch" | "home";
   bookingHref?: string;
   launchAware?: boolean;
   showBookingArrow?: boolean;
@@ -39,7 +40,7 @@ export async function Footer({ variant = "site", bookingHref = "/contact", launc
   ];
 
   return (
-  <footer className={variant === "launch" ? "relative z-10 w-full pt-6 text-white sm:pt-8" : "relative z-10 w-full bg-[#080d12] pt-6 text-white sm:pt-8"}>
+  <footer className={variant === "launch" ? "relative z-10 w-full pt-6 text-white sm:pt-8" : `relative z-10 w-full bg-[#080d12] pt-6 text-white sm:pt-8 ${variant === "home" ? styles.home : ""}`}>
 
     {variant === "launch" ? (
       <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 -top-20 bottom-0 bg-[linear-gradient(180deg,transparent_0%,rgba(2,4,5,0.28)_35%,rgba(2,4,5,0.65)_100%)]" />
@@ -49,7 +50,7 @@ export async function Footer({ variant = "site", bookingHref = "/contact", launc
 
       <div className={`mx-auto w-full border-t border-white/[0.09] pt-8 sm:pt-9 ${variant === "launch" ? "max-w-[1100px]" : "max-w-[var(--marketing-editorial)]"}`}>
 
-        <div className="grid gap-x-10 gap-y-8 sm:grid-cols-2 lg:grid-cols-[1.05fr_0.64fr_1.18fr_1.03fr] lg:gap-x-9 xl:gap-x-12">
+        <div className={`${styles.grid} grid gap-x-10 gap-y-8 sm:grid-cols-2 lg:grid-cols-[1.05fr_0.64fr_1.18fr_1.03fr] lg:gap-x-9 xl:gap-x-12`}>
 
           <div>
             <Link
@@ -60,9 +61,8 @@ export async function Footer({ variant = "site", bookingHref = "/contact", launc
               <BrandLogo className="w-44" decorative />
             </Link>
 
-            <p className="mt-2 max-w-[230px] text-[11px] leading-[1.8] text-white/65">
-              Software development, automation and digital
-              platforms.
+            <p className={`${styles.body} mt-2 max-w-[230px] text-[11px] leading-[1.8] text-white/65`}>
+              Custom software, automation and websites for growing businesses.
             </p>
           </div>
 
@@ -72,7 +72,7 @@ export async function Footer({ variant = "site", bookingHref = "/contact", launc
               Explore
             </p>
 
-            <ul className="mt-3 grid list-none grid-cols-2 gap-x-5 p-0 sm:grid-cols-1">
+            <ul className={`${styles.explore} mt-3 grid list-none grid-cols-2 gap-x-5 p-0 sm:grid-cols-1`}>
               {footerLinks.map(({ label, href }) => (
                 <li key={href}>
                   <Link
@@ -96,11 +96,11 @@ export async function Footer({ variant = "site", bookingHref = "/contact", launc
               {legalDetails.legalName}
             </p>
 
-            <address className="mt-1.5 whitespace-pre-line text-[11px] not-italic leading-[1.8] text-white/65">
+            <address className={`${styles.body} mt-1.5 whitespace-pre-line text-[11px] not-italic leading-[1.8] text-white/65`}>
               {legalDetails.address}
             </address>
 
-            <dl className="mt-3 space-y-1 text-[10px] leading-[1.7] text-white/65">
+            <dl className={`${styles.body} mt-3 space-y-1 text-[10px] leading-[1.7] text-white/65`}>
 
               {legalDetails.businessId && (
                 <div className="flex gap-3">
@@ -178,9 +178,9 @@ export async function Footer({ variant = "site", bookingHref = "/contact", launc
 
         <div className="mt-9 flex flex-col gap-3 border-t border-white/[0.07] pt-5 lg:flex-row lg:items-center lg:justify-between lg:gap-8">
 
-          <p className="text-[10px] leading-6 text-white/55">
+          <p className={`${styles.body} text-[10px] leading-6 text-white/55`}>
             © {new Date().getFullYear()}{" "}
-            {legalDetails.legalName}. All rights reserved.
+            {legalDetails.legalName} All rights reserved.
           </p>
 
           <nav
@@ -199,7 +199,7 @@ export async function Footer({ variant = "site", bookingHref = "/contact", launc
             ))}
 
             <PrivacySettingsButton
-              className={`${footerLinkClass} cursor-pointer text-[11px]!`}
+              className={`${footerLinkClass} cursor-pointer ${variant === "home" ? "" : "text-[11px]!"}`}
             />
 
           </nav>

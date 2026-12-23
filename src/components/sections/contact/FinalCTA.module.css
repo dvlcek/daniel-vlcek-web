@@ -59,7 +59,7 @@
   font-size: var(--marketing-type-closing);
   font-weight: 500;
   line-height: 1.05;
-  letter-spacing: -.055em;
+  letter-spacing: var(--marketing-heading-tracking);
 }
 
 .heading > span {
@@ -146,6 +146,13 @@
   overflow-wrap: anywhere;
 }
 
+.note {
+  margin: 0.75rem 0 0;
+  color: var(--cta-muted);
+  font-size: .8125rem;
+  line-height: 1.4;
+}
+
 .email:focus-visible {
   outline: 2px solid var(--cta-accent);
   outline-offset: 5px;
@@ -172,6 +179,32 @@
 .image {
   object-fit: cover;
   object-position: 61% 50%;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* The planet rises into place as the closing section arrives. */
+  @supports (animation-timeline: view()) {
+    .visual {
+      view-timeline-name: --cta-earth;
+    }
+
+    .image {
+      animation: cta-earth-rise linear both;
+      animation-timeline: --cta-earth;
+      animation-range: entry 0% cover 55%;
+    }
+  }
+}
+
+@keyframes cta-earth-rise {
+  from {
+    translate: 0 9%;
+    scale: 1.08;
+  }
+  to {
+    translate: 0 0;
+    scale: 1;
+  }
 }
 
 /*
@@ -290,7 +323,7 @@
     display: block;
 
     min-height: auto;
-    padding-block: 64px 24px;
+    padding-block: var(--marketing-section-space) 1rem;
   }
 
   .layout {
@@ -334,7 +367,7 @@
     bottom: auto;
 
     width: 100%;
-    height: clamp(180px, 48vw, 300px);
+    height: clamp(10rem, 46vw, 18rem);
   }
 
   .image {
@@ -355,12 +388,22 @@
 @media (max-width: 479px) {
   .actions {
     flex-direction: column;
-    align-items: flex-start;
-    gap: 6px;
+    align-items: stretch;
+    gap: 0.25rem;
+    max-width: 22rem;
   }
 
   .primary {
     padding-inline: 22px;
+  }
+
+  .email {
+    justify-content: center;
+  }
+
+  .note {
+    max-width: 22rem;
+    text-align: center;
   }
 }
 

@@ -5,6 +5,7 @@ import {
 import {
   Resend,
 } from "resend";
+import { siteConfig } from "@/lib/site";
 
 /* =========================================================
    TYPES
@@ -324,9 +325,9 @@ function buildEmailShell({
                   color:#aaa9a4;
                 "
               >
-                Daniel VLKO
+                ${escapeHtml(siteConfig.name)}
                 <br />
-                Software Developer &amp; Automation Architect
+                ${escapeHtml(siteConfig.role)}
                 <br />
                 danielvlko.com
               </td>
@@ -545,7 +546,8 @@ function build24hText(
     );
 
   return [
-    "Daniel VLKO",
+    siteConfig.name,
+    siteConfig.role,
     "",
     "Your discovery call is tomorrow.",
     "",
@@ -758,7 +760,8 @@ function build30mText(
     );
 
   return [
-    "Daniel VLKO",
+    siteConfig.name,
+    siteConfig.role,
     "",
     "Your discovery call starts soon.",
     "",

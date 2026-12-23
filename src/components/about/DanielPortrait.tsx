@@ -1,9 +1,13 @@
 import Image from "next/image";
 import styles from "./DanielPortrait.module.css";
 
-export function DanielPortrait({ priority = false }: { priority?: boolean }) {
+export function DanielPortrait({
+  priority = false,
+  showName = true,
+  overlayCaption = false,
+}: { priority?: boolean; showName?: boolean; overlayCaption?: boolean }) {
   return (
-    <figure className={styles.profile} data-marketing-reveal="portrait">
+    <figure className={overlayCaption ? `${styles.profile} ${styles.overlay}` : styles.profile} data-marketing-reveal="portrait">
       <div className={styles.portrait}>
         <Image
           src="/images/about/daniel-portrait-dark.png"
@@ -15,7 +19,7 @@ export function DanielPortrait({ priority = false }: { priority?: boolean }) {
         />
       </div>
       <figcaption className={styles.identity}>
-        <p>Daniel VLKO</p>
+        {showName ? <p className={styles.name}>Daniel VLKO</p> : null}
         <p>Founder, VLKO Ventures <span aria-hidden="true">·</span> Vienna, Austria</p>
       </figcaption>
     </figure>

@@ -6,21 +6,21 @@
 }
 
 .bar {
-  --header-transition: 700ms var(--marketing-ease);
+  --header-transition: 420ms cubic-bezier(.25, .65, .35, 1);
   --compact-width: 75rem;
   position: relative;
   isolation: isolate;
   width: 100%;
   height: 82px;
   margin-inline: auto;
-  border-bottom: 1px solid rgb(255 255 255 / 5%);
+  /* box-shadow: inset 0 -1px 0 rgb(255 255 255 / 5%); */
   pointer-events: auto;
   transition:
     width var(--header-transition),
     height var(--header-transition),
     padding-inline var(--header-transition),
     transform var(--header-transition),
-    border-color var(--header-transition);
+    box-shadow var(--header-transition);
 }
 
 .bar::before {
@@ -42,15 +42,34 @@
   height: 50px;
   padding-inline: clamp(10px, 2vw, 20px);
   transform: translateY(12px);
-  border-color: transparent;
+  box-shadow: inset 0 -1px 0 transparent;
 }
 
-.header[data-compact="true"] .barLink {
-  font-size: 0.8125rem;
+.bookingLink {
+  transition:
+    min-height var(--header-transition),
+    gap var(--header-transition),
+    padding-inline var(--header-transition),
+    translate 200ms ease,
+    scale 200ms ease,
+    background-color 200ms ease,
+    border-color 200ms ease,
+    color 200ms ease,
+    box-shadow 200ms ease;
+}
+
+.header[data-compact="true"] .bookingLink {
+  min-height: 38px;
+  gap: 0.625rem;
+  padding-inline: 1rem;
 }
 
 .header[data-compact="true"] .bar::before {
   opacity: 1;
+}
+
+.header[data-home="true"] .barLink:focus-visible {
+  outline-color: var(--marketing-accent-on-dark);
 }
 
 @supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
@@ -66,6 +85,8 @@
 @media (min-width: 1024px) {
   .bar {
     --compact-width: 65rem;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
   }
 }
 
@@ -173,6 +194,18 @@
     border-top: 1px solid var(--marketing-acrylic-border);
   }
 
+  .header[data-home="true"] .menuButton:active,
+  .header[data-home="true"] .menuLinks > a:active {
+    background: rgb(255 255 255 / 10%);
+  }
+
+  @media (hover: hover) {
+    .header[data-home="true"] .menuButton:hover,
+    .header[data-home="true"] .menuLinks > a:hover {
+      background: rgb(255 255 255 / 7%);
+    }
+  }
+
   .menuButton:focus-visible,
   .menuLinks > a:focus-visible {
     outline-color: var(--marketing-accent-on-dark);
@@ -182,7 +215,12 @@
 
 @media (prefers-reduced-motion: reduce) {
   .bar,
-  .bar::before {
+  .bar::before,
+  .bookingLink {
     transition: none;
+  }
+
+  .header[data-home="true"] .menu::backdrop {
+    backdrop-filter: none;
   }
 }

@@ -1,0 +1,48 @@
+/* Same hand as the homepage drawings: thin outlines, flat fills, one orange idea per drawing. */
+.stage { width: 100%; }
+.stage svg { display: block; width: 100%; height: auto; }
+
+/* Drawings shrink to thumbnails on phones; a heavier line keeps them legible. */
+@media (width < 40rem) {
+  .stage svg { stroke-width: 2.4; }
+}
+
+.dark {
+  --draw-fill: #0b1217;
+  --draw-line: rgb(245 243 239 / 72%);
+  --draw-faint: rgb(245 243 239 / 26%);
+  --draw-accent: var(--marketing-accent-on-dark);
+}
+
+.light {
+  --draw-fill: #fcfaf6;
+  --draw-line: rgb(7 16 23 / 72%);
+  --draw-faint: rgb(7 16 23 / 26%);
+  --draw-accent: var(--marketing-accent-on-light);
+}
+
+.shape { fill: var(--draw-fill); stroke: var(--draw-line); }
+.line { stroke: var(--draw-line); }
+.faint { stroke: var(--draw-faint); }
+.accent { stroke: var(--draw-accent); }
+.seam { stroke: var(--draw-accent); stroke-dasharray: 1 6; }
+.slot { stroke: var(--draw-faint); stroke-dasharray: 3 5; }
+.dot { fill: var(--draw-accent); }
+
+@media (prefers-reduced-motion: no-preference) {
+  .stage[data-entered] :is(.joinLeft, .joinMiddle, .joinRight) { animation: join 1000ms var(--marketing-ease) 250ms backwards; }
+  .joinLeft { --from: -20px, 8px; }
+  .joinMiddle { --from: 0, -10px; }
+  .joinRight { --from: 20px, 12px; }
+
+  .stage[data-entered] .trace {
+    stroke-dasharray: 1;
+    animation: trace 900ms var(--marketing-ease) var(--trace-delay, 250ms) backwards;
+  }
+
+  .stage[data-entered] .land { animation: land 900ms var(--marketing-ease) 450ms backwards; }
+
+  @keyframes join { from { transform: translate(var(--from)); } }
+  @keyframes trace { from { stroke-dashoffset: 1; } }
+  @keyframes land { from { opacity: 0; transform: translateY(-26px); } }
+}

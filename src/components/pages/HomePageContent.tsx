@@ -9,6 +9,8 @@ import { WhyWorkWithDaniel } from "@/components/sections/about/WhyWorkWithDaniel
 import { HomeFAQ } from "@/components/sections/faq/HomeFAQ";
 import { FinalCTA } from "@/components/sections/contact/FinalCTA";
 import { Footer } from "@/components/layout/Footer";
+import { IntelligentSystemsPattern } from "./IntelligentSystemsPattern";
+import patternStyles from "./IntelligentSystemsPattern.module.css";
 
 export function HomePageContent() {
   return (
@@ -19,13 +21,16 @@ export function HomePageContent() {
         <BusinessValue />
         <WhatIBuild />
         <SelectedWork />
-        <System />
-        <Process />
+        <div className={patternStyles.surface}>
+          <IntelligentSystemsPattern placement="workflow" />
+          <System />
+          <Process />
+        </div>
         <WhyWorkWithDaniel />
         <HomeFAQ />
         <FinalCTA />
       </main>
-      <Footer />
+      <Footer variant="home" />
     </>
   );
 }

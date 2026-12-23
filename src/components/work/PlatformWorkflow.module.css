@@ -46,26 +46,7 @@
   background: var(--marketing-accent-on-dark);
 }
 
-.arrow { display: none; }
-
-.compact {
-  min-height: 0;
-  height: 100%;
-  padding: 1rem;
-  background: var(--surface-dark);
-}
-
-.compact .stages { margin: 0; gap: .55rem; }
-.compact .stage { padding-top: .45rem; }
-.compact .stage strong { font-size: .875rem; }
-
 @media (min-width: 640px) {
   .stages { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .85rem; }
   .stage { grid-template-columns: minmax(0, 1fr); gap: .7rem; }
-  .arrow {
-    position: absolute;
-    inset: -.5rem 0 auto auto;
-    display: block;
-    color: var(--marketing-accent-on-dark);
-  }
 }

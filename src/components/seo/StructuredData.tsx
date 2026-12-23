@@ -23,18 +23,20 @@ export function StructuredData() {
 
         url: siteConfig.url,
 
-        jobTitle: siteConfig.role,
+        jobTitle: siteConfig.profession,
 
         description:
           siteConfig.description,
 
         knowsAbout: [
           "Custom software development",
+          "Web and mobile applications",
           "Business process automation",
-          "Artificial intelligence",
+          "API and system integrations",
           "AI-assisted workflows",
-          "Digital platforms",
-          "Operational efficiency",
+          "Web development",
+          "E-commerce",
+          "Business process improvement",
         ],
       },
 

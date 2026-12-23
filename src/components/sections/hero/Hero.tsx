@@ -3,36 +3,56 @@ import Image from "next/image";
 
 import { HeroBackground } from "@/components/sections/hero/HeroBackground";
 import { Container } from "@/components/ui/Container";
+import { siteConfig } from "@/lib/site";
 import styles from "./Hero.module.css";
 
 /* =========================================================
    TECHNOLOGY LOGOS
+   Only technologies confirmed in Daniel's delivered or
+   operated work (owner confirmation, 2026-12-20).
 ========================================================= */
 
 const technologies = [
   {
     name: "Google",
     src: "/images/brands/google-wordmark.svg",
+    width: 76,
+    height: 25,
     imageClassName: "h-[20px] sm:h-[22px]",
   },
   {
     name: "OpenAI",
     src: "/images/brands/openai-wordmark.svg",
+    width: 1604,
+    height: 718,
     imageClassName: "h-[45px] sm:h-[50px]",
   },
   {
     name: "Stripe",
     src: "/images/brands/stripe-wordmark.svg",
+    width: 468,
+    height: 223,
     imageClassName: "h-[29px] sm:h-[32px]",
   },
   {
     name: "AWS",
     src: "/images/brands/aws-wordmark.svg",
+    width: 128,
+    height: 128,
     imageClassName: "h-[40px] sm:h-[45px]",
+  },
+  {
+    name: "Hetzner",
+    src: "/images/brands/hetzner-wordmark.svg",
+    width: 181,
+    height: 22,
+    imageClassName: "h-[12px] sm:h-[13px]",
   },
   {
     name: "n8n",
     src: "/images/brands/n8n-logo-white.svg",
+    width: 296,
+    height: 80,
     imageClassName: "h-[23px] sm:h-[26px]",
   },
 ] as const;
@@ -84,8 +104,8 @@ export function Hero({
             mx-auto
             w-full
             max-w-[960px]
-            pb-[clamp(3rem,8svh,6rem)]
-            pt-[clamp(8rem,20svh,13rem)]
+            pb-[clamp(2.5rem,5svh,4rem)]
+            pt-[clamp(7.5rem,15svh,10rem)]
             text-center
           `}
         >
@@ -100,7 +120,7 @@ export function Hero({
               sm:mb-7
             `}
           >
-            Software Developer &amp; Automation Architect
+            {siteConfig.focus}
           </p>
 
           {/* Headline */}
@@ -108,23 +128,12 @@ export function Hero({
           <h1
             id="hero-heading"
             className={`display-heading text-balance ${styles.heading}`}
-            style={{
-              textShadow:
-                "0 4px 20px rgba(0,0,0,0.72), 0 16px 56px rgba(0,0,0,0.52)",
-            }}
           >
-            Build the next
-            <br className="md:hidden" />
-            {" "}version
-
+            I build software that
             <br className="hidden md:block" />
-
-            {" "}of
-            <br className="md:hidden" />
             {" "}
-
             <span className="text-[var(--marketing-accent)]">
-              your business.
+              does the work for you.
             </span>
           </h1>
 
@@ -138,14 +147,14 @@ export function Hero({
               mx-auto
               max-w-[650px]
               text-pretty
-              text-white/70
+              text-white/80
             `}
             style={{
               textShadow:
                 "0 3px 16px rgba(0,0,0,0.82)",
             }}
           >
-             Custom software, high-performance websites and intelligent automation that help your business operate smarter, move faster and scale.
+            Custom apps, websites, automation and AI, built around how your business works. I design it, build it and keep improving it as you grow.
           </p>
 
           {/* Primary actions */}
@@ -176,8 +185,6 @@ export function Hero({
                 justify-center
                 rounded-full
                 bg-[var(--marketing-accent)]
-                shadow-[0_8px_30px_rgba(255,90,31,0.14)]
-                hover:shadow-[0_12px_35px_rgba(255,90,31,0.20)]
               "
             >
               <span>Book a strategy call</span>
@@ -207,6 +214,8 @@ export function Hero({
               View my work
             </Link>
           </div>
+
+          <p className={styles.note}>Free 30-minute call. No obligation.</p>
         </div>
       </Container>
 
@@ -242,27 +251,8 @@ export function Hero({
           "
         />
 
-        {/* Soft shadow */}
-
-        <div
-          aria-hidden="true"
-          className="
-            pointer-events-none
-            absolute
-            bottom-[-35px]
-            left-1/2
-            h-[135px]
-            w-[82%]
-            max-w-[1100px]
-            -translate-x-1/2
-            rounded-full
-            bg-black/70
-            blur-[50px]
-          "
-        />
-
         <Container className="relative">
-          <div className="mx-auto w-full max-w-[1040px]">
+          <div className={styles.technologyInner}>
 
             {/* Label */}
 
@@ -287,13 +277,14 @@ export function Hero({
                 ${styles.logos}
                 mx-auto
                 flex
-                max-w-[900px]
+                max-w-[860px]
                 flex-wrap
                 items-center
                 justify-center
                 gap-x-9
                 gap-y-4
-                sm:gap-x-12
+                sm:gap-x-8
+                lg:gap-x-12
                 lg:flex-nowrap
                 lg:justify-between
               `}
@@ -313,8 +304,8 @@ export function Hero({
                   <Image
                     src={technology.src}
                     alt={technology.name}
-                    width={118}
-                    height={50}
+                    width={technology.width}
+                    height={technology.height}
                     unoptimized
                     draggable={false}
                     loading="eager"

@@ -11,11 +11,10 @@ export const pokracujStudio: EditorialProject = {
   approvals: { classification: true, role: true, claims: true, media: true },
   role: "Creative Direction, Design, Copywriting & Development",
   industry: "Music & Recording",
-  projectType: "Custom Website",
   scope: "Responsive Website, Enquiry Workflow, Analytics & SEO",
   liveUrl: "https://pokracuj.sk/",
-  headline: "A studio website built around recording enquiries.",
-  introduction: "Musicians can explore the studio, check prices and request a session on one page. The studio receives an email when an enquiry comes in and can review requests by category.",
+  hook: ["See the studio", "before you step inside."],
+  introduction: "People knew Pokračuj Studio from Instagram, but it had no website of its own. I designed, wrote and built one page where musicians can look around, check prices and ask for a session.",
   summary: "Musicians can see the recording space, explore production services and discover the studio’s work before getting in touch.",
   description: "Prospective clients can see the Bratislava recording space, explore recording and production services, and find examples of the studio’s work. Studio photography gives visitors a sense of the space before they make an enquiry.",
   seo: {
@@ -28,79 +27,64 @@ export const pokracujStudio: EditorialProject = {
     caption: "The homepage uses photography supplied by Pokračuj Studio to introduce the recording space.",
     width: 1800, height: 923, approved: true,
   }],
-  relatedServices: [{ title: "Web development", href: "/services/web-development" }],
   editorial: {
-    sections: [
-      {
-        id: "starting-point",
-        label: "The starting point",
-        navDescription: "Why the studio needed its own website.",
-        heading: "Instagram introduced the studio.",
-        paragraphs: [
-          "Pokračuj Studio is an established Slovak recording studio. It had built its online presence primarily through Instagram and needed a dedicated place for visitors to find services, pricing and contact information.",
-          "The brief was to extend the studio’s existing identity to the web and give visitors a direct way to ask a question or request a session. The studio also needed a way to organise those requests and see how visitors used the site.",
+    angle: "web-development",
+    glance: {
+      before: "An established recording studio that people knew mainly from Instagram.",
+      built: "A one-page website with its texts, an enquiry form, analytics and technical SEO.",
+      now: "The site is live. Each request reaches the studio by email, sorted by purpose.",
+    },
+    before: {
+      heading: ["Instagram showed the studio.", "It had no page of its own."],
+      paragraphs: [
+        "The studio had built its presence on Instagram. It still needed one place where a musician could find the services, the prices and a way to get in touch.",
+        "The studio needed something too: a way to organise requests, and to see how people use the site.",
+      ],
+    },
+    decision: {
+      heading: ["Let the room", "do the talking."],
+      items: [
+        { title: "Start with the studio’s own identity", description: "The logo, colours and photography came from the studio. I built the design around them instead of inventing a new look." },
+        { title: "One page, in the order people ask", description: "First the space, then the services and prices, then the way to get in touch." },
+        { title: "Words and layout together", description: "I wrote the texts while designing the page, so the tone and the order hold together from top to bottom." },
+      ],
+    },
+    path: {
+      heading: ["From curious", "to getting in touch."],
+      intro: "Three things a musician wants to do before recording anywhere.",
+      steps: [
+        { title: "Look around", description: "See the space and examples of the studio’s work, on a phone or a computer." },
+        { title: "Check the price", description: "Find the right recording or production service and what it costs." },
+        { title: "Ask or request", description: "Send a question or ask for a session, on the same page." },
+      ],
+    },
+    control: {
+      heading: ["A question and a session", "aren’t the same thing."],
+      paragraphs: ["The form asks what the message is about. The studio can go through requests by purpose instead of reading one long list."],
+      branch: {
+        from: "Website enquiry",
+        options: [
+          { title: "General question", description: "Saved for the studio to follow up." },
+          { title: "Session request", description: "Saved with the other booking enquiries." },
         ],
+        note: "The studio gets an email for either one.",
       },
-      {
-        id: "creative-direction",
-        label: "Creative direction",
-        navDescription: "How the studio’s identity shaped the site.",
-        heading: "The studio’s existing brand set the direction.",
-        paragraphs: [
-          "The studio supplied its logo, brand colours, photography and pricing information. I led the creative concept, UI and UX design, copywriting and technical implementation.",
-          "Typography and spacing make the service information easy to scan, while the studio’s photography carries the atmosphere of the recording space. I developed the copy alongside the layout so the tone and order stayed consistent throughout the page.",
-        ],
-      },
-      {
-        id: "digital-experience",
-        label: "The visitor experience",
-        navDescription: "From exploring the space to making an enquiry.",
-        heading: "One page from studio discovery to enquiry.",
-        paragraphs: [
-          "The single-page layout follows the order in which prospective clients need information. They can see the studio, explore its services, check pricing and get in touch from the same page. The layout adapts to desktop and mobile screens.",
-        ],
-        workflow: [
-          { title: "Discover the studio", description: "See the space and get a feel for the studio through its photography and creative work." },
-          { title: "Explore services", description: "Find the relevant recording or production service and check the pricing." },
-          { title: "Get in touch", description: "Submit a general question or request a recording session through the site." },
-        ],
-      },
-      {
-        id: "enquiry-management",
-        label: "Behind the website",
-        navDescription: "Where questions and session requests go.",
-        heading: "Each enquiry has a category and a place to go.",
-        paragraphs: [
-          "The enquiry form distinguishes general questions from session requests. The studio can review submissions grouped by purpose in one place.",
-        ],
-      },
-      {
-        id: "search-and-analytics",
-        label: "Search and analytics",
-        navDescription: "How visitors find the site and what the studio can see.",
-        heading: "A destination beyond social media.",
-        paragraphs: [
-          "The website gives the studio a dedicated destination for visitors arriving from Instagram, search or a direct link. Search optimisation was part of the build to support discoverability.",
-          "Integrated website analytics give the studio visibility into traffic and how visitors use the site.",
-        ],
-      },
-      {
-        id: "outcome",
-        label: "The outcome",
-        navDescription: "A live website and a structured enquiry process.",
-        heading: "A branded website with a clearer enquiry workflow.",
-        paragraphs: [
-          "Pokračuj Studio now has a public website where musicians can learn about the space, see prices and send a request. The studio receives those requests through a structured process alongside its existing channels.",
-        ],
-      },
+    },
+    change: {
+      heading: ["What the studio has now", "that it didn’t before."],
+      columns: ["Before", "Now"],
+      rows: [
+        { before: "Instagram was the main place to find the studio online.", after: "The studio has a website of its own to send people to." },
+        { before: "There was no dedicated place for services and prices.", after: "Both are on one page, next to the contact form." },
+        { before: "Requests needed organising.", after: "Each one arrives with a category and an email notification." },
+      ],
+      basis: "This compares how things work, based on the brief and the live site. No enquiry numbers are claimed here.",
+    },
+    fit: [
+      "People know you from social media, but you have no page of your own to send them to.",
+      "Customers keep asking about the same prices and details.",
+      "Every message lands in one pile, whatever it’s about.",
     ],
     relatedSlugs: ["mini-sklady", "ai-automation-systems"],
-    cta: {
-      heading: "Need a website that helps you handle enquiries?",
-      subheading: "Connect your brand to the way you work.",
-      description: "Tell me what customers need to do on your site and what should happen once they get in touch.",
-      primary: "Book a discovery call",
-      secondary: "Explore more projects",
-    },
   },
 };

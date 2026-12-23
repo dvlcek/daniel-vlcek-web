@@ -1,7 +1,10 @@
+import type { CaseStudyStory, SplitHeading } from "./case-study";
 import { miniSklady } from "./mini-sklady";
 import { pokracujStudio } from "./pokracuj-studio";
 import { intelligentBusinessPlatform } from "./intelligent-business-platform";
 import { aiAutomationSystems } from "./ai-automation-systems";
+import { vlkoBusinessOs } from "./vlko-business-os";
+import { vlkoFinance } from "./vlko-finance";
 
 export type ProjectMedia = {
   src: string;
@@ -12,7 +15,6 @@ export type ProjectMedia = {
   approved: boolean;
 };
 
-type ProjectDetail = { title: string; description: string };
 type ProjectLink = { title: string; href: string };
 
 type PortfolioListing = {
@@ -28,38 +30,24 @@ type PortfolioListing = {
 };
 
 type CaseStudy = PortfolioListing & {
-  headline: string;
   approvals: { classification: boolean; role: boolean; claims: boolean; media: boolean };
   role: string | null;
-  relatedServices: ProjectLink[];
 };
 
 export type EditorialProject = CaseStudy & {
+  hook: SplitHeading;
   introduction: string;
   services: string[];
   industry: string;
-  projectType: string;
   scope: string;
   liveUrl?: string;
   seo: { title: string; description: string };
-  editorial: {
-    sections: {
-      id: string;
-      label: string;
-      navDescription?: string;
-      heading: string;
-      paragraphs: string[];
-      capabilities?: ProjectDetail[];
-      checklist?: string[];
-      workflow?: ProjectDetail[];
-      outcomes?: ProjectDetail[];
-    }[];
-    relatedSlugs: string[];
-    cta: { heading: string; subheading?: string; description: string; primary: string; secondary: string };
-  };
+  editorial: CaseStudyStory;
 };
 
 export type Project = CaseStudy & {
+  headline: string;
+  relatedServices: ProjectLink[];
   portfolioName?: string;
   focus: string;
   headings: Record<"overview" | "challenge" | "solution" | "showcase" | "implementation" | "workflow" | "outcomes" | "related" | "cta", string>;
@@ -76,6 +64,7 @@ export type Project = CaseStudy & {
 
 export type PublicCaseStudy = Project | EditorialProject;
 
+// Earlier internal draft, superseded in public by vlko-finance.ts.
 // Draft wording contains no private records or approval evidence. Do not import
 // this catalog into Client Components. Routes select only publication-ready items.
 export const financeos: Project = {
@@ -160,10 +149,9 @@ export const vlkoMotion: PortfolioListing = {
 };
 
 // Public overview curation is independent of permission to open a full case study.
-export const portfolioProjects = [miniSklady, pokracujStudio, aiAutomationSystems, intelligentBusinessPlatform] as const;
-const [mini, studio, automation, platform] = portfolioProjects;
-export const homepageProjects = [mini, studio, platform, automation] as const;
-export const projects: readonly (PublicCaseStudy | PortfolioListing)[] = [...portfolioProjects, financeos, vlkoMotion];
+export const portfolioProjects = [miniSklady, pokracujStudio, vlkoFinance, vlkoBusinessOs, aiAutomationSystems] as const;
+export const homepageProjects = [miniSklady, pokracujStudio, vlkoFinance, vlkoBusinessOs] as const;
+export const projects: readonly (PublicCaseStudy | PortfolioListing)[] = [...portfolioProjects, intelligentBusinessPlatform, financeos, vlkoMotion];
 
 export function isPublishedProject(project: PublicCaseStudy | PortfolioListing): project is PublicCaseStudy {
   return project.status === "published"

@@ -57,8 +57,8 @@ export const projects = [
 ] as const;
 
 export const analyticsPeriods = {
-  "7 days": { enquiries: [4, 3, 5, 4, 7, 5, 6], converted: 8, runs: 40, savedMins: 240, unit: "Day" },
-  "30 days": { enquiries: [23, 31, 28, 46], converted: 28, runs: 156, savedMins: 936, unit: "Week" },
+  "7 days": { enquiries: [4, 3, 5, 4, 7, 5, 6], converted: 8, runs: [5, 4, 6, 5, 8, 5, 7], savedMins: 240, unit: "Day" },
+  "30 days": { enquiries: [23, 31, 28, 46], converted: 28, runs: [27, 38, 35, 56], savedMins: 936, unit: "Week" },
 } as const;
 
 export type View = "workflow" | "crm" | "inbox" | "projects" | "analytics" | "activity" | "website" | "automation";

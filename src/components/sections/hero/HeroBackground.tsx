@@ -4,15 +4,37 @@ import Image from "next/image";
 
 import {
   motion,
+  useMotionValue,
+  useReducedMotion,
   useScroll,
+  useSpring,
   useTransform,
 } from "motion/react";
 
-import { useRef } from "react";
+import { useEffect, useRef } from "react";
 import styles from "./Hero.module.css";
+
+/*
+  The star layers are SVGs drawn in the photo's own
+  coordinate space (4000×2250), so rendering them with the photo's
+  object-fit keeps them registered to the planet at every viewport.
+  Stars are omitted inside the planet's disc, which lets the night
+  side read as a body that occludes the sky.
+*/
+const fitClassName = `
+  select-none
+  object-contain
+  object-center
+  md:object-cover
+  md:object-[center_8%]
+  md:scale-[0.98]
+`;
+
+const POINTER_SPRING = { stiffness: 38, damping: 18, mass: 0.9 };
 
 export function HeroBackground() {
   const backgroundRef = useRef<HTMLDivElement>(null);
+  const reduceMotion = useReducedMotion();
 
   const { scrollYProgress } = useScroll({
     target: backgroundRef,
@@ -22,44 +44,61 @@ export function HeroBackground() {
   /* =========================================================
      EARTH SCROLL MOTION
 
-     Initial state:
-     - slightly smaller
-     - noticeably lower
-     - headline gets more visual authority
-
-     Scroll:
-     - Earth slowly approaches
-     - moves downward
-     - subtle blur only near the end
+     Ease the Earth forward and down as the hero leaves view.
   ========================================================= */
 
-  const scale = useTransform(
-    scrollYProgress,
-    [0, 0.55, 1],
-    [1, 1.08, 1.2],
-  );
-
-  const y = useTransform(
-    scrollYProgress,
-    [0, 0.55, 1],
-    [-18, 8, 72],
-  );
-
-  const opacity = useTransform(
-    scrollYProgress,
-    [0, 0.7, 1],
-    [1, 0.98, 0.72],
-  );
-
+  const scale = useTransform(scrollYProgress, [0, 0.55, 1], [1, 1.06, 1.14]);
+  const y = useTransform(scrollYProgress, [0, 0.55, 1], [-18, 14, 64]);
+  const opacity = useTransform(scrollYProgress, [0, 0.7, 1], [1, 0.96, 0.66]);
   const blur = useTransform(
     scrollYProgress,
     [0, 0.72, 1],
-    [
-      "blur(0px)",
-      "blur(0px)",
-      "blur(5px)",
-    ],
+    ["blur(0px)", "blur(0px)", "blur(3px)"],
   );
+
+  /* =========================================================
+     POINTER DEPTH
+
+     The near planet drifts further than the distant stars,
+     which gives the scene depth without moving the copy.
+  ========================================================= */
+
+  const pointerX = useMotionValue(0);
+  const pointerY = useMotionValue(0);
+  const smoothX = useSpring(pointerX, POINTER_SPRING);
+  const smoothY = useSpring(pointerY, POINTER_SPRING);
+
+  const planetX = useTransform(smoothX, (v) => v * -16);
+  const planetY = useTransform(smoothY, (v) => v * -10);
+  const starsX = useTransform(smoothX, (v) => v * -5);
+  const starsY = useTransform(smoothY, (v) => v * -3);
+
+  useEffect(() => {
+    if (reduceMotion) return;
+    const finePointer = window.matchMedia("(pointer: fine)");
+    if (!finePointer.matches) return;
+
+    let frame = 0;
+    const onMove = (event: PointerEvent) => {
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(() => {
+        pointerX.set((event.clientX / window.innerWidth) * 2 - 1);
+        pointerY.set((event.clientY / window.innerHeight) * 2 - 1);
+      });
+    };
+    const onLeave = () => {
+      pointerX.set(0);
+      pointerY.set(0);
+    };
+
+    window.addEventListener("pointermove", onMove, { passive: true });
+    document.documentElement.addEventListener("pointerleave", onLeave);
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener("pointermove", onMove);
+      document.documentElement.removeEventListener("pointerleave", onLeave);
+    };
+  }, [reduceMotion, pointerX, pointerY]);
 
   return (
     <div
@@ -74,7 +113,7 @@ export function HeroBackground() {
       "
     >
       {/* =====================================================
-          EARTH
+          EARTH AND SKY
       ===================================================== */}
       <motion.div
         className="
@@ -94,24 +133,49 @@ export function HeroBackground() {
           transformOrigin: "50% 66%",
         }}
       >
-        <div className={styles.planet}>
-          <Image
-            src="/images/hero/pp.jpg"
-            alt=""
-            fill
-            preload
-            draggable={false}
-            sizes="(max-width: 767px) 166vw, 100vw"
-            className="
-              select-none
-              object-contain
-              object-center
-              md:object-cover
-              md:object-[center_8%]
-              md:translate-y-0
-              md:scale-[0.88]
-            "
-          />
+        <div className={`${styles.scene} absolute inset-0`}>
+          {/* Planet */}
+          <motion.div
+            className="absolute inset-0"
+            style={{ x: planetX, y: planetY }}
+          >
+            <div className={`${styles.planet} ${styles.earth}`}>
+              <Image
+                src="/images/hero/pp.jpg"
+                alt=""
+                fill
+                preload
+                draggable={false}
+                sizes="(max-width: 767px) 182vw, 100vw"
+                className={fitClassName}
+              />
+            </div>
+          </motion.div>
+          {/* Sky: farther than the planet in depth, painted above the opaque photo */}
+          <motion.div
+            className="absolute inset-0"
+            style={{ x: starsX, y: starsY }}
+          >
+            <div className={`${styles.planet} ${styles.stars}`}>
+              <Image
+                src="/images/hero/stars-field.svg"
+                alt=""
+                fill
+                unoptimized
+                draggable={false}
+                className={fitClassName}
+              />
+              <Image
+                src="/images/hero/stars-glint.svg"
+                alt=""
+                fill
+                unoptimized
+                draggable={false}
+                className={`${fitClassName} ${styles.glint}`}
+              />
+            </div>
+          </motion.div>
+
         </div>
       </motion.div>
 
@@ -140,8 +204,7 @@ export function HeroBackground() {
       {/* =====================================================
           DARK AURA BEHIND HERO COPY
 
-          This is intentionally invisible as an element.
-          It only lowers the contrast of Earth beneath text.
+          Lowers the contrast of Earth beneath the text.
       ===================================================== */}
       <div
         className={`
@@ -160,9 +223,9 @@ export function HeroBackground() {
           background: `
             radial-gradient(
               ellipse at center,
-              rgba(1, 4, 7, 0.84) 0%,
-              rgba(1, 4, 7, 0.62) 34%,
-              rgba(1, 4, 7, 0.28) 58%,
+              rgba(1, 4, 7, 0.8) 0%,
+              rgba(1, 4, 7, 0.58) 34%,
+              rgba(1, 4, 7, 0.26) 58%,
               rgba(1, 4, 7, 0.08) 72%,
               transparent 82%
             )
@@ -171,10 +234,7 @@ export function HeroBackground() {
       />
 
       {/* =====================================================
-          LIGHT CENTER VIGNETTE
-
-          Keeps the sides cinematic while preserving
-          detail around the planet.
+          EDGE VIGNETTE
       ===================================================== */}
       <div
         className="absolute inset-0"
@@ -182,9 +242,9 @@ export function HeroBackground() {
           background: `
             radial-gradient(
               ellipse at center,
-              transparent 42%,
-              rgba(0,0,0,0.10) 68%,
-              rgba(0,0,0,0.30) 100%
+              transparent 46%,
+              rgba(0,0,0,0.14) 70%,
+              rgba(0,0,0,0.42) 100%
             )
           `,
         }}

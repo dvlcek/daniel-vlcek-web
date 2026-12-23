@@ -1,8 +1,9 @@
 .profile {
+  --portrait-border-width: 1px;
   width: min(100%, 420px);
   margin: 0;
   overflow: clip;
-  border: 1px solid var(--marketing-line-dark);
+  border: var(--portrait-border-width) solid var(--marketing-line-dark);
   border-radius: var(--marketing-radius-image);
   background: #0a1117;
   color: var(--marketing-fg-dark);
@@ -24,6 +25,31 @@
   border-top: 1px solid var(--marketing-line-dark);
 }
 
-.identity p:first-child { font-size: 1.125rem; font-weight: 550; line-height: 1.25; }
-.identity p + p { color: var(--marketing-muted-dark); font-size: .8125rem; }
+.identity p { color: var(--marketing-muted-dark); font-size: .8125rem; }
+.identity .name { color: var(--marketing-fg-dark); font-size: 1.125rem; font-weight: 550; line-height: 1.25; }
 .identity span { margin-inline: .2em; }
+
+.overlay {
+  --caption-gap: clamp(10px, 1.4vw, 16px);
+  --caption-radius: var(--marketing-radius-image);
+  position: relative;
+  border-radius: calc(var(--caption-radius) + var(--caption-gap) + var(--portrait-border-width));
+}
+
+.overlay .identity {
+  position: absolute;
+  z-index: 1;
+  inset-inline: var(--caption-gap);
+  bottom: var(--caption-gap);
+  border: 1px solid var(--marketing-acrylic-border);
+  border-radius: var(--caption-radius);
+  background: var(--marketing-acrylic-fallback);
+}
+
+@supports ((backdrop-filter: blur(16px)) or (-webkit-backdrop-filter: blur(16px))) {
+  .overlay .identity {
+    background: var(--marketing-acrylic-tint);
+    -webkit-backdrop-filter: blur(var(--marketing-acrylic-blur)) saturate(115%);
+    backdrop-filter: blur(var(--marketing-acrylic-blur)) saturate(115%);
+  }
+}

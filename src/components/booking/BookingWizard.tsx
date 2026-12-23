@@ -1,9 +1,12 @@
 "use client";
 
 import Link from "next/link";
+import { preload } from "react-dom";
 
 import { trackContactEvent } from "@/lib/contact-analytics";
 import { legalContactEmail } from "@/lib/legal-details";
+import { bookingBriefMaxLength, bookingCompanySizes, bookingProfileLabels } from "@/lib/booking/business-profile";
+import { bookingAvailabilityUrl } from "@/lib/booking/config";
 
 import {
   FormEvent,
@@ -15,7 +18,6 @@ import {
 } from "react";
 
 import {
-  ArrowLeft,
   CalendarDays,
   Check,
   ChevronLeft,
@@ -52,6 +54,8 @@ type DatePickerMode =
 type BookingDetails = {
   name: string;
   email: string;
+  company: string;
+  companySize: string;
   website: string;
   bottleneck: string;
 };
@@ -97,6 +101,9 @@ type ConfirmBookingResponse = {
 
   confirmationEmailSent?: boolean;
 
+  /** This booking also opens the client portal. */
+  clientPortal?: boolean;
+
   message?: string;
 };
 
@@ -106,9 +113,6 @@ type ConfirmBookingResponse = {
 
 const AVAILABILITY_CACHE_MS =
   30_000;
-
-const AVAILABILITY_DAYS =
-  30;
 
 let cachedAvailability:
   | AvailabilityResponse
@@ -145,8 +149,9 @@ function requestAvailability(force = false): Promise<AvailabilityResponse> {
     invalidateAvailability();
   }
 
-  const url = `/api/booking/availability?days=${AVAILABILITY_DAYS}${force ? "&fresh=1" : ""}`;
-  const promise: Promise<AvailabilityResponse> = fetch(url, { method: "GET", cache: "no-store" })
+  const url = force ? `${bookingAvailabilityUrl}&fresh=1` : bookingAvailabilityUrl;
+  // Match the contact page's early fetch hint. The endpoint still marks its responses no-store.
+  const promise: Promise<AvailabilityResponse> = fetch(url, force ? { cache: "no-store" } : undefined)
     .then(async (response) => {
       const result = (await response.json()) as AvailabilityResponse;
       if (!response.ok || !result.ok) {
@@ -192,8 +197,10 @@ export function preloadBookingAvailability(): void {
    UI
 ========================================================= */
 
+const dateNavigationClass = "grid size-9 place-items-center rounded-full border border-white/10 text-white/80 hover:border-[#FF8054]/50 hover:text-[#FF8054] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FF8054] disabled:opacity-30";
+
 const fieldClassName = `
-  h-[50px]
+  h-11
   w-full
 
   rounded-[12px]
@@ -205,7 +212,7 @@ const fieldClassName = `
 
   px-4
 
-  text-[13px]
+  text-base sm:text-sm
   text-white
 
   outline-none
@@ -223,16 +230,7 @@ const fieldClassName = `
 `;
 
 const labelClassName = `
-  mb-2
-
-  block
-
-  text-[9px]
-  font-semibold
-  uppercase
-  tracking-[0.22em]
-
-  text-white/65
+  mb-1.5 block text-xs font-medium text-white/80
 `;
 
 /* =========================================================
@@ -543,18 +541,7 @@ function BookingStepper({
 }) {
   return (
     <div
-      className="
-        mx-auto
-        flex
-        w-full
-        max-w-[680px]
-        items-center
-        px-5
-        pt-6
-
-        sm:px-7
-        sm:pt-7
-      "
+      className="mx-auto flex w-full max-w-[760px] items-center px-4 pt-3 sm:px-6 sm:pt-4"
     >
       <button
         type="button"
@@ -1071,101 +1058,24 @@ function AvailabilityPicker({
      LOADING
   ======================================================= */
 
-  if (
-    status ===
-      "loading" &&
-    !availability
-  ) {
+  if (status === "loading" && !availability) {
     return (
-      <div className="mt-7">
-        <p role="status" className="mb-3 text-[12px] text-white/65">Loading available times…</p>
-        <div
-          aria-hidden="true"
-          className="
-            flex
-            gap-2
-            overflow-hidden
-          "
-        >
-          {Array.from({
-            length:
-              5,
-          }).map(
-            (
-              _,
-              index,
-            ) => (
-              <div
-                key={
-                  index
-                }
-                className="
-                  h-[68px]
-                  min-w-[104px]
-                  flex-1
-                  motion-safe:animate-pulse
-                  rounded-[13px]
-                  border
-                  border-white/[0.05]
-                  bg-white/[0.025]
-                "
-              />
-            ),
-          )}
-        </div>
-
-        <div
-          aria-hidden="true"
-          className="
-            mt-5
-            rounded-[16px]
-            border
-            border-white/[0.055]
-            bg-black/[0.12]
-            p-5
-          "
-        >
-          <div
-            className="
-              h-[11px]
-              w-[130px]
-              motion-safe:animate-pulse
-              rounded-full
-              bg-white/[0.05]
-            "
-          />
-
-          <div
-            className="
-              mt-5
-              grid
-              grid-cols-2
-              gap-2
-
-              sm:grid-cols-3
-            "
-          >
-            {Array.from({
-              length:
-                6,
-            }).map(
-              (
-                _,
-                index,
-              ) => (
-                <div
-                  key={
-                    index
-                  }
-                  className="
-                    h-[44px]
-                    motion-safe:animate-pulse
-                    rounded-[11px]
-                    bg-white/[0.035]
-                  "
-                />
-              ),
-            )}
+      <div className="mt-2">
+        <p role="status" className="flex h-10 items-center text-xs font-medium text-white/75">Loading available times…</p>
+        <div aria-hidden="true" className="motion-safe:animate-pulse">
+          <div className="mt-2 flex gap-2 overflow-hidden">
+            {Array.from({ length: 7 }, (_, index) => (
+              <div key={index} className="h-[55px] min-w-[82px] rounded-[13px] border border-white/[0.05] bg-white/[0.025] sm:min-w-[105px]" />
+            ))}
+          </div>
+          <div className="mt-3 rounded-2xl border border-white/[0.06] bg-black/[0.13] p-3 sm:p-4">
+            <div className="h-4 w-28 rounded bg-white/[0.05]" />
+            <div className="mt-2 h-3 w-36 rounded bg-white/[0.05]" />
+            <div className="mt-2.5 grid grid-cols-3 gap-2 min-[380px]:grid-cols-4 sm:grid-cols-5">
+              {Array.from({ length: 8 }, (_, index) => (
+                <div key={index} className="h-11 rounded-[11px] bg-white/[0.035]" />
+              ))}
+            </div>
           </div>
         </div>
       </div>
@@ -1184,7 +1094,7 @@ function AvailabilityPicker({
     return (
       <div
         className="
-          mt-7
+          mt-3
           flex
           min-h-[250px]
           flex-col
@@ -1336,116 +1246,41 @@ function AvailabilityPicker({
 
   return (
     <>
-      {/* HEADER */}
-
-      <div
-        className="
-          mt-7
-
-          flex
-          items-center
-          justify-between
-
-          gap-4
-        "
-      >
-        <div>
-          <p
-            className="
-              text-[8px]
-              font-semibold
-              uppercase
-              tracking-[0.2em]
-
-              text-white/65
-            "
+      <div className="mt-2 flex items-center justify-between gap-2">
+        <p className="text-xs font-semibold text-white/85">Available dates</p>
+        <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
+          <button
+            type="button"
+            aria-label={pickerMode === "quick" ? "View calendar" : "Quick dates"}
+            onClick={() => setPickerMode(current => current === "quick" ? "calendar" : "quick")}
+            className="inline-flex h-10 items-center gap-1.5 rounded-full border border-white/10 bg-white/[0.025] px-2.5 text-xs font-medium text-white/80 hover:border-white/20 hover:bg-white/[0.05] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FF8054] sm:px-3"
           >
-            Available dates
-          </p>
-
-          <p
-            className="
-              mt-1
-
-              text-[9px]
-
-              text-white/65
-            "
-          >
-            {pickerMode ===
-            "quick"
-              ? "Closest available times"
-              : "30-day booking window"}
-          </p>
+            <CalendarDays size={13} aria-hidden="true" />
+            {pickerMode === "quick" ? <span><span className="hidden sm:inline">View </span>Calendar</span> : "Quick dates"}
+          </button>
+          {pickerMode === "quick" && (
+            <>
+              <button
+                type="button"
+                aria-label="Previous available dates"
+                disabled={!canScrollLeft}
+                onClick={() => scrollDates("left")}
+                className={dateNavigationClass}
+              >
+                <ChevronLeft size={15} aria-hidden="true" />
+              </button>
+              <button
+                type="button"
+                aria-label="Next available dates"
+                disabled={!canScrollRight}
+                onClick={() => scrollDates("right")}
+                className={dateNavigationClass}
+              >
+                <ChevronRight size={15} aria-hidden="true" />
+              </button>
+            </>
+          )}
         </div>
-
-        {/* VIEW SWITCH */}
-
-        <button
-          type="button"
-          onClick={() =>
-            setPickerMode(
-              (
-                current,
-              ) =>
-                current ===
-                "quick"
-                  ? "calendar"
-                  : "quick",
-            )
-          }
-          className="
-            group
-
-            inline-flex
-            h-[36px]
-
-            shrink-0
-
-            items-center
-            gap-2
-
-            rounded-full
-
-            border
-            border-white/[0.08]
-
-            bg-white/[0.025]
-
-            px-4
-
-            text-[9px]
-            font-semibold
-
-            text-white/65
-
-            transition-all
-            duration-200
-
-            hover:border-white/[0.15]
-            hover:bg-white/[0.045]
-            hover:text-white/72
-          "
-        >
-          <CalendarDays
-            size={
-              12
-            }
-            strokeWidth={
-              1.7
-            }
-            className="
-              transition-colors
-
-              group-hover:text-[#FF7040]
-            "
-          />
-
-          {pickerMode ===
-          "quick"
-            ? "View calendar"
-            : "Quick dates"}
-        </button>
       </div>
 
       <AnimatePresence
@@ -1490,116 +1325,6 @@ function AvailabilityPicker({
                 0.2,
             }}
           >
-            {/* NAV */}
-
-            <div
-              className="
-                mt-4
-
-                flex
-                items-center
-                justify-end
-
-                gap-2
-              "
-            >
-              <button
-                type="button"
-                aria-label="Previous available dates"
-                disabled={
-                  !canScrollLeft
-                }
-                onClick={() =>
-                  scrollDates(
-                    "left",
-                  )
-                }
-                className="
-                  flex
-                  h-[32px]
-                  w-[32px]
-
-                  items-center
-                  justify-center
-
-                  rounded-full
-
-                  border
-                  border-white/[0.075]
-
-                  bg-white/[0.02]
-
-                  text-white/65
-
-                  transition-all
-
-                  hover:border-white/[0.14]
-                  hover:bg-white/[0.045]
-                  hover:text-white/70
-
-                  disabled:pointer-events-none
-                  disabled:opacity-15
-                "
-              >
-                <ChevronLeft
-                  size={
-                    13
-                  }
-                  strokeWidth={
-                    1.7
-                  }
-                />
-              </button>
-
-              <button
-                type="button"
-                aria-label="Next available dates"
-                disabled={
-                  !canScrollRight
-                }
-                onClick={() =>
-                  scrollDates(
-                    "right",
-                  )
-                }
-                className="
-                  flex
-                  h-[32px]
-                  w-[32px]
-
-                  items-center
-                  justify-center
-
-                  rounded-full
-
-                  border
-                  border-white/[0.075]
-
-                  bg-white/[0.02]
-
-                  text-white/65
-
-                  transition-all
-
-                  hover:border-[#FF5A1F]/24
-                  hover:bg-[#FF5A1F]/[0.05]
-                  hover:text-[#FF7040]
-
-                  disabled:pointer-events-none
-                  disabled:opacity-15
-                "
-              >
-                <ChevronRight
-                  size={
-                    13
-                  }
-                  strokeWidth={
-                    1.7
-                  }
-                />
-              </button>
-            </div>
-
             {/* SCROLLER */}
 
             <div
@@ -1718,16 +1443,17 @@ function AvailabilityPicker({
                               }
                         }
                         className={`
-                          min-w-[105px]
+                          min-w-[82px] sm:min-w-[105px]
 
                           snap-start
+                          focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[#FF8054]
 
                           rounded-[13px]
 
                           border
 
-                          px-4
-                          py-3.5
+                          px-3
+                          py-2
 
                           text-left
 
@@ -1808,7 +1534,7 @@ function AvailabilityPicker({
                     group
 
                     flex
-                    min-w-[118px]
+                    min-w-[92px]
 
                     snap-start
 
@@ -1824,8 +1550,8 @@ function AvailabilityPicker({
 
                     bg-white/[0.012]
 
-                    px-4
-                    py-3.5
+                    px-3
+                    py-2
 
                     text-left
 
@@ -2400,7 +2126,7 @@ function AvailabilityPicker({
         <motion.div
           layout
           className="
-            mt-4
+            mt-3
 
             rounded-[16px]
 
@@ -2409,7 +2135,7 @@ function AvailabilityPicker({
 
             bg-black/[0.13]
 
-            p-5
+            p-3 sm:p-4
           "
         >
           <div
@@ -2424,12 +2150,9 @@ function AvailabilityPicker({
             <div>
               <span
                 className="
-                  text-[8px]
+                  text-xs
                   font-semibold
-                  uppercase
-                  tracking-[0.2em]
-
-                  text-white/65
+                  text-white/85
                 "
               >
                 Available times
@@ -2483,14 +2206,14 @@ function AvailabilityPicker({
 
           <div
             className="
-              mt-4
+              mt-2.5
 
               grid
-              grid-cols-2
+              grid-cols-3
 
               gap-2
 
-              sm:grid-cols-3
+              min-[380px]:grid-cols-4 sm:grid-cols-5
             "
           >
             {selectedDay.slots.map(
@@ -2530,14 +2253,16 @@ function AvailabilityPicker({
                           }
                     }
                     className={`
-                      h-[45px]
+                      h-11
 
                       rounded-[11px]
 
                       border
 
-                      text-[11px]
+                      text-[13px]
                       font-semibold
+                      tabular-nums
+                      focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FF8054]
 
                       transition-all
                       duration-200
@@ -2585,8 +2310,10 @@ function AvailabilityPicker({
    BOOKING WIZARD
 ========================================================= */
 
-export function BookingWizard() {
-  const bookingAttemptRef = useRef<string | null>(null);
+export function BookingWizard({ businessProfile = false }: { businessProfile?: boolean }) {
+  if (!availabilityPromise && !getFreshAvailability()) {
+    preload(bookingAvailabilityUrl, { as: "fetch", crossOrigin: "anonymous" });
+  }
   const focusStepHeading = useCallback((heading: HTMLHeadingElement | null) => { heading?.focus(); }, []);
   const timeHeadingRef = useRef<HTMLHeadingElement | null>(null);
   const focusOnReturnRef = useRef(false);
@@ -2597,6 +2324,7 @@ export function BookingWizard() {
       heading.focus();
     }
   }, []);
+  const bookingAttemptRef = useRef<string | null>(null);
   const reduceMotion =
     useReducedMotion();
 
@@ -2620,6 +2348,8 @@ export function BookingWizard() {
     useState<BookingDetails>({
       name: "",
       email: "",
+      company: "",
+      companySize: "",
       website: "",
       bottleneck: "",
     });
@@ -2647,7 +2377,7 @@ export function BookingWizard() {
     setSelectedDate,
   ] =
     useState<string | null>(
-      null,
+      () => availability?.days.find(day => day.slots.length > 0)?.date ?? null,
     );
 
   const [
@@ -2685,6 +2415,8 @@ export function BookingWizard() {
     setConfirmationEmailSent,
   ] =
     useState(false);
+
+  const [clientPortal, setClientPortal] = useState(false);
 
   /* =======================================================
      AVAILABILITY
@@ -2861,6 +2593,10 @@ export function BookingWizard() {
 
                   email:
                     details.email,
+                  ...(businessProfile ? {
+                    company: details.company,
+                    companySize: details.companySize,
+                  } : {}),
 
                   website:
                     details.website,
@@ -2993,6 +2729,7 @@ export function BookingWizard() {
             confirmResult.confirmationEmailSent,
           ),
         );
+        setClientPortal(Boolean(confirmResult.clientPortal));
 
         invalidateAvailability();
         availabilityRequestId.current += 1;
@@ -3041,8 +2778,6 @@ export function BookingWizard() {
   return (
     <div
       className="
-        min-h-[470px]
-
         bg-[#020608]/18
       "
     >
@@ -3107,14 +2842,9 @@ export function BookingWizard() {
               mx-auto
 
               w-full
-              max-w-[720px]
-
-              px-5
-              pb-8
-              pt-7
-
-              sm:px-7
-              sm:pb-9
+              max-w-[760px]
+              px-4 pb-4 pt-3
+              sm:px-6 sm:pb-6 sm:pt-4
             "
           >
             <h3
@@ -3130,21 +2860,6 @@ export function BookingWizard() {
             >
               Choose a time.
             </h3>
-
-            <p
-              className="
-                mt-2
-
-                text-[11px]
-                leading-[1.7]
-
-                text-white/65
-              "
-            >
-              Pick an available
-              30-minute discovery
-              call.
-            </p>
 
             {submitError && (
               <div role="alert" id="booking-form-error"
@@ -3270,14 +2985,9 @@ export function BookingWizard() {
                 mx-auto
 
                 w-full
-                max-w-[680px]
-
-                px-5
-                pb-8
-                pt-7
-
-                sm:px-7
-                sm:pb-9
+                max-w-[760px]
+                px-4 pb-4 pt-3
+                sm:px-6 sm:pb-6 sm:pt-4
               "
             >
               <div
@@ -3301,26 +3011,8 @@ export function BookingWizard() {
                       text-white
                     "
                   >
-                    A little context.
+                    Your details
                   </h3>
-
-                  <p
-                    className="
-                      mt-2
-
-                      max-w-[370px]
-
-                      text-[11px]
-                      leading-[1.7]
-
-                      text-white/65
-                    "
-                  >
-                    So I can come into
-                    the call prepared
-                    and focus on what
-                    actually matters.
-                  </p>
                 </div>
 
                 {selectedDay && (
@@ -3338,8 +3030,8 @@ export function BookingWizard() {
 
                       bg-white/[0.025]
 
-                      px-4
-                      py-3
+                      px-3
+                      py-2
 
                       text-right
 
@@ -3391,16 +3083,20 @@ export function BookingWizard() {
               <form
                 aria-describedby={submitError ? "booking-form-error" : undefined}
                 onInvalid={event => {
-                  const field = event.target as HTMLInputElement;
-                  if (field !== field.form?.querySelector(":invalid")) return;
+                  const field = event.target as HTMLInputElement | HTMLTextAreaElement;
+                  if (field !== field.form?.querySelector("input:invalid, textarea:invalid, select:invalid")) return;
                   setSubmitStatus("error");
+                  if (field.name === "companySize") {
+                    setSubmitError("Select your company size.");
+                    return;
+                  }
                   setSubmitError(`${field.labels?.[0]?.textContent?.replace("*", "").trim() ?? "Field"}: ${field.validationMessage}`);
                 }}
                 onSubmit={
                   handleBookingSubmit
                 }
                 className="
-                  mt-7
+                  mt-3
                 "
               >
                 {/* HONEYPOT */}
@@ -3431,324 +3127,61 @@ export function BookingWizard() {
                   </label>
                 </div>
 
-                <p className="mb-5 text-[12px] leading-6 text-white/65">
-                  Your details are used to arrange and manage this call. Read the{" "}
-                  <Link href="/privacy" className="rounded-sm underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#FF8054]">privacy notice</Link>.
-                </p>
-
-                {/* NAME + EMAIL */}
-
-                <div
-                  className="
-                    grid
-
-                    gap-4
-
-                    sm:grid-cols-2
-                  "
-                >
-                  <div>
-                    <label
-                      htmlFor="booking-name"
-                      className={
-                        labelClassName
-                      }
-                    >
-                      Name{" "}
-                      <span
-                        className="
-                          text-[#FF5A1F]
-                        "
-                      >
-                        *
-                      </span>
-                    </label>
-
-                    <input
-                      id="booking-name"
-                      type="text"
-                      required
-                      maxLength={
-                        120
-                      }
-                      autoComplete="name"
-                      autoFocus
-                      value={
-                        details.name
-                      }
-                      onChange={(
-                        event,
-                      ) =>
-                        updateDetail(
-                          "name",
-                          event
-                            .target
-                            .value,
-                        )
-                      }
-                      placeholder="Your name"
-                      className={
-                        fieldClassName
-                      }
-                    />
-                  </div>
-
-                  <div>
-                    <label
-                      htmlFor="booking-email"
-                      className={
-                        labelClassName
-                      }
-                    >
-                      Email{" "}
-                      <span
-                        className="
-                          text-[#FF5A1F]
-                        "
-                      >
-                        *
-                      </span>
-                    </label>
-
-                    <input
-                      id="booking-email"
-                      type="email"
-                      required
-                      maxLength={
-                        160
-                      }
-                      autoComplete="email"
-                      value={
-                        details.email
-                      }
-                      onChange={(
-                        event,
-                      ) =>
-                        updateDetail(
-                          "email",
-                          event
-                            .target
-                            .value,
-                        )
-                      }
-                      placeholder="you@company.com"
-                      className={
-                        fieldClassName
-                      }
-                    />
-                  </div>
-                </div>
-
-                {/* WEBSITE */}
-
-                <div
-                  className="
-                    mt-4
-                  "
-                >
-                  <div
-                    className="
-                      mb-2
-
-                      flex
-                      items-center
-                      justify-between
-                    "
-                  >
-                    <label
-                      htmlFor="booking-website"
-                      className="
-                        text-[9px]
-                        font-semibold
-                        uppercase
-                        tracking-[0.22em]
-
-                        text-white/65
-                      "
-                    >
-                      Website
-                    </label>
-
-                    <span
-                      className="
-                        text-[8px]
-                        uppercase
-                        tracking-[0.14em]
-
-                        text-white/65
-                      "
-                    >
-                      Optional
-                    </span>
-                  </div>
-
-                  <input
-                    id="booking-website"
-                    type="text"
-                    maxLength={
-                      250
-                    }
-                    autoComplete="url"
-                    value={
-                      details.website
-                    }
-                    onChange={(
-                      event,
-                    ) =>
-                      updateDetail(
-                        "website",
-                        event
-                          .target
-                          .value,
-                      )
-                    }
-                    placeholder="yourcompany.com"
-                    className={
-                      fieldClassName
-                    }
-                  />
-                </div>
-
-                {/* BOTTLENECK */}
-
-                <div
-                  className="
-                    mt-5
-
-                    rounded-[15px]
-
-                    border
-                    border-white/[0.065]
-
-                    bg-white/[0.018]
-
-                    p-4
-
-                    sm:p-5
-                  "
-                >
-                  <div
-                    className="
-                      flex
-                      items-start
-                      justify-between
-
-                      gap-4
-                    "
-                  >
+                <div className="grid gap-3">
+                  <div className="grid grid-cols-2 gap-3">
                     <div>
-                      <label
-                        htmlFor="booking-bottleneck"
-                        className="
-                          block
-
-                          text-[11px]
-                          font-medium
-
-                          text-white/72
-                        "
-                      >
-                        What&apos;s your
-                        biggest bottleneck
-                        right now?
-                      </label>
-
-                      <p
-                        className="
-                          mt-1.5
-
-                          max-w-[500px]
-
-                          text-[9.5px]
-                          leading-[1.6]
-
-                          text-white/65
-                        "
-                      >
-                        What&apos;s
-                        slowing you down,
-                        creating manual
-                        work, limiting
-                        growth, or simply
-                        not working as
-                        well as it should?
-                      </p>
+                      <label htmlFor="booking-name" className={labelClassName}>Name <span className="text-[#FF8054]" aria-hidden="true">*</span></label>
+                      <input id="booking-name" required type="text" maxLength={120} autoComplete="name" className={fieldClassName}
+                        value={details.name} onChange={event => updateDetail("name", event.target.value)} />
                     </div>
-
-                    <span
-                      className="
-                        shrink-0
-
-                        text-[8px]
-                        uppercase
-                        tracking-[0.14em]
-
-                        text-white/65
-                      "
-                    >
-                      Optional
-                    </span>
+                    <div>
+                      <label htmlFor="booking-email" className={labelClassName}>Email <span className="text-[#FF8054]" aria-hidden="true">*</span></label>
+                      <input id="booking-email" required type="email" maxLength={160} autoComplete="email" className={fieldClassName}
+                        value={details.email} onChange={event => updateDetail("email", event.target.value)} />
+                    </div>
                   </div>
 
-                  <textarea
-                    id="booking-bottleneck"
-                    rows={
-                      4
-                    }
-                    maxLength={
-                      2000
-                    }
-                    value={
-                      details.bottleneck
-                    }
-                    onChange={(
-                      event,
-                    ) =>
-                      updateDetail(
-                        "bottleneck",
-                        event
-                          .target
-                          .value,
-                      )
-                    }
-                    placeholder="For example: leads are handled manually, the website isn't converting, internal processes take too much time, or the current system doesn't scale..."
-                    className="
-                      mt-4
+                  {businessProfile && (
+                    <div className="grid gap-3 md:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]">
+                      <div>
+                        <label htmlFor="booking-company" className={labelClassName}>Company or project <span className="text-[#FF8054]" aria-hidden="true">*</span></label>
+                        <input id="booking-company" required autoComplete="organization" maxLength={160} className={fieldClassName}
+                          value={details.company} onChange={event => updateDetail("company", event.target.value)} />
+                      </div>
+                      <fieldset className="min-w-0">
+                        <legend className={labelClassName}>Company size <span className="text-[#FF8054]" aria-hidden="true">*</span></legend>
+                        <div className="grid grid-cols-5 gap-1 min-[380px]:gap-1.5">
+                          {bookingCompanySizes.map(size => (
+                            <label key={size} className="min-w-0 cursor-pointer">
+                              <input className="peer sr-only" type="radio" name="companySize" value={size} required
+                                aria-label={size === "solo" ? "Solo" : bookingProfileLabels.en.size[size]} checked={details.companySize === size}
+                                onChange={event => updateDetail("companySize", event.target.value)} />
+                              <span className="flex h-11 items-center justify-center whitespace-nowrap rounded-lg border border-white/10 bg-white/[0.025] text-[11px] font-medium tabular-nums text-white/80 transition-colors hover:border-white/25 peer-checked:border-[#FF8054] peer-checked:bg-[#FF8054]/10 peer-checked:text-[#FFD0BF] peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-[#FF8054] sm:text-xs">
+                                {size === "solo" ? "Solo" : bookingProfileLabels.en.size[size].replace(" people", "")}
+                              </span>
+                            </label>
+                          ))}
+                        </div>
+                      </fieldset>
+                    </div>
+                  )}
 
-                      min-h-[105px]
-                      w-full
+                  <div>
+                    <label htmlFor="booking-bottleneck" className={labelClassName}>
+                      What would you like to work on?{businessProfile ? <> <span className="text-[#FF8054]" aria-hidden="true">*</span></> : <span className="ml-1 text-white/60">(optional)</span>}
+                    </label>
+                    <textarea id="booking-bottleneck" rows={2} maxLength={businessProfile ? bookingBriefMaxLength : 2000}
+                      required={businessProfile} placeholder="A sentence or two is enough."
+                      value={details.bottleneck} onChange={event => updateDetail("bottleneck", event.target.value)}
+                      className={fieldClassName + " h-auto min-h-16 resize-y py-2"} />
+                  </div>
 
-                      resize-none
-
-                      rounded-[12px]
-
-                      border
-                      border-white/[0.085]
-
-                      bg-black/[0.12]
-
-                      px-4
-                      py-3.5
-
-                      text-[12.5px]
-                      leading-[1.65]
-
-                      text-white
-
-                      outline-none
-
-                      transition-all
-                      duration-200
-
-                      placeholder:text-white/65
-
-                      hover:border-white/[0.13]
-
-                      focus:border-[#FF5A1F]/40
-                      focus:bg-black/[0.18]
-                      focus:shadow-[0_0_0_3px_rgba(255,90,31,0.05)]
-                    "
-                  />
+                  <div>
+                    <label htmlFor="booking-website" className={labelClassName}>Company website <span className="ml-1 text-white/60">(optional)</span></label>
+                    <input id="booking-website" type="text" maxLength={250} autoComplete="url" className={fieldClassName}
+                      placeholder="yourcompany.com" value={details.website}
+                      onChange={event => updateDetail("website", event.target.value)} />
+                  </div>
                 </div>
 
                 {submitStatus ===
@@ -3779,64 +3212,11 @@ export function BookingWizard() {
                     </div>
                   )}
 
-                {/* ACTIONS */}
-
-                <div
-                  className="
-                    mt-6
-
-                    flex
-                    flex-col-reverse
-
-                    gap-3
-
-                    sm:flex-row
-                    sm:items-center
-                    sm:justify-between
-                  "
-                >
-                  <button
-                    type="button"
-                    onClick={() =>
-                      setView(
-                        "time",
-                      )
-                    }
-                    className="
-                      inline-flex
-                      h-[44px]
-
-                      items-center
-                      justify-center
-
-                      gap-2
-
-                      rounded-full
-
-                      px-4
-
-                      text-[10px]
-                      font-semibold
-
-                      text-white/65
-
-                      transition-colors
-
-                      hover:text-white/70
-                    "
-                  >
-                    <ArrowLeft
-                      size={
-                        13
-                      }
-                      strokeWidth={
-                        1.7
-                      }
-                    />
-
-                    Back
-                  </button>
-
+                <div className="mt-4 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+                  <p className="max-w-[270px] text-xs leading-5 text-white/65">
+                    We use your details to arrange your call. Read the{" "}
+                    <Link href="/privacy" className="rounded-sm underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#FF8054]">privacy notice</Link>.
+                  </p>
                   <motion.button
                     type="submit" data-booking-submit
                     disabled={
@@ -3876,10 +3256,11 @@ export function BookingWizard() {
 
                       px-6
 
-                      text-[11px]
+                      text-sm
                       font-semibold
 
-                      text-white
+                      text-[#160900]
+                      focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FF8054]
 
                       shadow-[0_14px_38px_rgba(255,90,31,0.17)]
 
@@ -3915,23 +3296,6 @@ export function BookingWizard() {
                   </motion.button>
                 </div>
 
-                <p
-                  className="
-                    mt-4
-
-                    text-center
-
-                    text-[8.5px]
-                    leading-[1.55]
-
-                    text-white/65
-                  "
-                >
-                  No payment. No
-                  commitment. Just a
-                  focused 30-minute
-                  discovery call.
-                </p>
               </form>
             </motion.div>
           )}
@@ -4211,6 +3575,13 @@ export function BookingWizard() {
                 will arrive 30 minutes
                 before the call.
               </p>
+
+              {clientPortal ? (
+                <p className="mt-4 max-w-[360px] text-[12px] leading-[1.7] text-white/80">
+                  Next, a separate email brings your personal link to the client portal. There you choose your own password and can
+                  prepare for the call, in writing or by voice. Preparing is optional.
+                </p>
+              ) : null}
 
               <div
                 className="

@@ -1,13 +1,13 @@
 import type { EditorialProject } from "./projects";
 
-const introduction = "VLKO Ventures built Lead Intelligence to capture source evidence, qualify opportunities and give staff a clear review step before approved leads reach the CRM.";
+const overview = "VLKO Ventures built Lead Intelligence to capture source evidence, qualify opportunities and give staff a clear review step before approved leads reach the CRM.";
 
 export const aiAutomationSystems: EditorialProject = {
   slug: "ai-automation-systems",
-  name: "AI & Automation Systems",
-  headline: "From research and qualification to a reviewed CRM handoff.",
-  introduction,
-  summary: introduction,
+  name: "Lead Intelligence",
+  hook: ["Software sorts the leads.", "A person decides."],
+  introduction: "I built Lead Intelligence for my own company, VLKO Ventures. It gathers the evidence about a possible client, scores it by the same rules every time and waits for a person to approve it.",
+  summary: overview,
   description: "How VLKO Ventures built Lead Intelligence to turn research and source evidence into qualified opportunities that staff can review and carry into their CRM.",
   classification: "VLKO Ventures · Internal project",
   ownership: "independent",
@@ -16,7 +16,6 @@ export const aiAutomationSystems: EditorialProject = {
   approvals: { classification: true, role: true, claims: true, media: true },
   role: "Workflow design and development",
   industry: "Business services",
-  projectType: "Lead Intelligence",
   scope: "Research, qualification and CRM",
   services: ["Lead Intelligence", "VLKO Ventures internal project"],
   media: [{
@@ -27,95 +26,73 @@ export const aiAutomationSystems: EditorialProject = {
     height: 1024,
     approved: true,
   }],
-  relatedServices: [{ title: "Automation & applied AI", href: "/services/automation-ai" }],
   seo: {
-    title: "AI & Automation Systems Case Study",
+    title: "Lead Intelligence — AI & Automation Case Study",
     description: "How VLKO Ventures built an internal workflow for evidence-led research, lead qualification, human review and CRM handoff.",
   },
   editorial: {
-    sections: [
-      {
-        id: "project-overview",
-        label: "Project overview",
-        navDescription: "Why VLKO Ventures built Lead Intelligence.",
-        heading: "Give every opportunity a clear next step.",
-        paragraphs: [
-          "VLKO Ventures built Lead Intelligence for its own business development. The team needed a repeatable way to find companies with a relevant business need, understand what made each opportunity worth pursuing, and decide what to do next.",
-          "The project connects that work from the first source to the existing CRM. A team member can return to an opportunity and see what was observed, why it was prioritized and what still needs to be checked.",
+    angle: "automation-ai",
+    glance: {
+      before: "Research, notes and CRM entries, all done by hand in different tools.",
+      built: "One intake, clear scoring rules, a check for repeats and a review queue connected to the CRM.",
+      now: "An internal tool, shown to work with made-up records. Live research sources still have to be validated.",
+    },
+    before: {
+      heading: ["The same facts,", "copied again and again."],
+      paragraphs: [
+        "Finding a possible client meant opening sources, writing notes, comparing them with earlier ones and typing the useful parts into the CRM.",
+        "Some leads were a published request. Others were only a hunch. Once both were a line in the notes, it took another round of research to tell them apart.",
+      ],
+    },
+    decision: {
+      heading: ["Every score", "has to explain itself."],
+      items: [
+        { title: "Evidence counts more than a guess", description: "A documented request scores higher than an assumed need, and the reviewer sees why." },
+        { title: "A repeat updates the same record", description: "The tool checks both the company and the opportunity. A second, different opportunity still gets a record of its own." },
+        { title: "Nothing enters the CRM by itself", description: "Approval is a deliberate step. A weak lead stays in the queue until someone has looked at it." },
+      ],
+    },
+    path: {
+      heading: ["One lead,", "from source to CRM."],
+      intro: "The software does the first two steps. A person does the third, and the fourth follows.",
+      steps: [
+        { title: "Collect", description: "The request is saved with its source, date and what was actually said." },
+        { title: "Score", description: "The same rules apply every time. Repeats are caught here." },
+        { title: "Decide", description: "A person opens the source, checks the fit and approves it or leaves it in review." },
+        { title: "Hand over", description: "Approval creates the lead in the CRM with its context attached." },
+      ],
+    },
+    control: {
+      heading: ["What stays", "with people."],
+      paragraphs: ["The score puts the queue in order. It never makes the decision. The person reviewing can correct the assessment before anything moves on."],
+      branch: {
+        from: "Opportunity in review",
+        options: [
+          { title: "Keep in review", description: "Check the evidence again or change the assessment." },
+          { title: "Approve for the CRM", description: "The lead is created, or linked to an existing one." },
         ],
       },
-      {
-        id: "challenge",
-        label: "The challenge",
-        navDescription: "Repeated research and fragmented notes.",
-        heading: "The same information kept moving between tools.",
-        paragraphs: [
-          "Manual research meant opening original sources, pulling details into notes, comparing them with earlier findings and re-entering selected information in the CRM. When evidence and working notes lived in different tools, reconstructing the reason for a decision took another pass.",
-          "Qualification also varied from one opportunity to the next. A published request for proposals gives the team more to act on than a general observation about a company. The workflow needed to preserve that difference and recognize when two research runs surfaced the same opportunity.",
-        ],
-      },
-      {
-        id: "solution",
-        label: "The solution",
-        navDescription: "How opportunities reach the review queue and CRM.",
-        heading: "Connect research to the sales workflow.",
-        paragraphs: [
-          "Lead Intelligence turns research inputs into structured opportunity records with source references, observed facts, a proposed fit and a suggested next action. Staff can preview and import a structured research report or review records received through the automated intake.",
-          "The system checks for repeat opportunities during intake and applies consistent qualification rules before placing records in a review queue. Staff check the original evidence, revise the assessment if needed and decide whether to promote the opportunity. An approved handoff creates or links a lead in the existing Business OS CRM.",
-        ],
-      },
-      {
-        id: "design-decisions",
-        label: "Design decisions",
-        navDescription: "How the workflow handles evidence, repeats and approvals.",
-        heading: "Make the reason for every decision visible.",
-        paragraphs: [
-          "Every opportunity uses the same structure so the team can compare records across research runs. The workflow preserves source references and observation dates alongside suggested problems or solutions, giving the reviewer a clear place to verify the evidence.",
-        ],
-        capabilities: [
-          { title: "Evidence guides qualification", description: "The scoring rules give a documented request more weight than an inferred need. Reviewers can see the reasons behind the order of the queue." },
-          { title: "Repeats update the same record", description: "The system checks the company and the specific opportunity together. A repeated finding can update an existing record while a distinct opportunity at the same company can be reviewed on its own." },
-          { title: "Staff control the CRM handoff", description: "The reviewer checks the source, confirms the fit and explicitly approves the move into the CRM. The handoff carries the opportunity and its context into the team's existing sales workflow." },
-        ],
-      },
-      {
-        id: "how-it-works",
-        label: "How it works",
-        navDescription: "A synthetic example from source document to CRM.",
-        heading: "From a source document to a CRM lead.",
-        paragraphs: [
-          "In a documented local test, a synthetic logistics company issued a request for proposals for a shipment portal. Its brief described duplicate data entry in dispatch and billing. The example uses that test scenario with the company name and commercial details omitted.",
-        ],
-        workflow: [
-          { title: "Research", description: "Capture the request and its source. The opportunity record includes dated evidence of an open request, the work it calls for and the process it describes." },
-          { title: "Intelligent analysis", description: "Organize the evidence so it is easy to review. Here, duplicate entry is a documented problem, and sharing shipment records is a proposed way to address it." },
-          { title: "Qualification", description: "Apply the same rules used for other opportunities. The explicit request and relevant integration work move the record up the queue. An identity check catches repeat submissions." },
-          { title: "Human review", description: "A staff member checks the original brief, checks the fit and confirms the published submission route before choosing to approve the record." },
-          { title: "CRM integration", description: "Approval creates a lead and logs the handoff in the existing CRM. The reviewer can then track the next action against that lead." },
-        ],
-      },
-      {
-        id: "business-impact",
-        label: "Business impact",
-        navDescription: "What the local workflow tests demonstrated.",
-        heading: "Less re-entry. A clearer queue for review.",
-        paragraphs: [
-          "The repository records a local automation run that created source-linked discovery records and scored them. The review test confirmed that explicit staff approval created a CRM lead. A replay test confirmed that resubmitting the same intake did not create an extra record.",
-          "The intake, scoring and CRM handoff were demonstrated with synthetic records. Live research providers and scheduled execution still require separate validation in the intended environment.",
-        ],
-        outcomes: [
-          { title: "Fewer repeated steps", description: "Reusable intake and an internal CRM handoff can reduce repeated research, administration and the need to copy findings between tools." },
-          { title: "More consistent prioritization", description: "Standard fields and evidence-based rules give staff a shared view of the queue, what supports each opportunity and where to focus their time." },
-          { title: "A foundation for further automation", description: "The same review and handoff can support additional approved sources while keeping important decisions with staff." },
-        ],
-      },
+    },
+    change: {
+      heading: ["What changes", "in the daily work."],
+      columns: ["By hand", "With the tool"],
+      rows: [
+        { before: "Copy details from sources into notes.", after: "Each record keeps its source, date and facts." },
+        { before: "Judge every lead a little differently.", after: "The same rules apply, with the reasons visible." },
+        { before: "Research the same opportunity twice.", after: "A repeat updates the record that’s already there." },
+        { before: "Type the lead into the CRM again.", after: "Approval creates it, with the context attached." },
+      ],
+      basis: "Checked in local tests with synthetic records: intake, scoring, approval and a repeated submission. No time savings are claimed here.",
+    },
+    after: {
+      heading: ["What’s still", "ahead."],
+      paragraphs: ["Live research sources and scheduled runs still have to be validated where they’ll be used. Until then, I call this an internal tool and not a finished product."],
+    },
+    fit: [
+      "Your team copies details from emails, forms or documents into another system.",
+      "Two people would judge the same request differently.",
+      "You’d like AI to help, but the final decision has to stay with someone.",
     ],
     relatedSlugs: ["mini-sklady", "pokracuj-studio"],
-    cta: {
-      heading: "What could your business stop doing manually?",
-      description: "Let's identify where your business loses time and design an intelligent automation system around your actual operations.",
-      primary: "Book a discovery call",
-      secondary: "Back to selected work",
-    },
   },
 };

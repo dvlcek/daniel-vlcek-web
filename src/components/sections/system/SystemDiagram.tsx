@@ -1,10 +1,10 @@
 "use client";
 
-import { lazy, Suspense, useEffect, useId, useRef, useState, useSyncExternalStore, type KeyboardEvent, type ReactNode, type Ref } from "react";
+import { lazy, Suspense, useEffect, useId, useRef, useState, useSyncExternalStore, type CSSProperties, type KeyboardEvent, type ReactNode, type Ref } from "react";
 import { Activity, ArrowRight, AudioLines, BarChart3, Check, ChevronRight, CirclePause, FolderKanban, Globe2, Inbox, Play, RotateCcw, UsersRound, Workflow, X, Zap } from "lucide-react";
 import { AnimatePresence, motion, useInView, useIsPresent } from "motion/react";
 import { BrandSymbol } from "@/components/ui/BrandLogo";
-import { enquiry, stages, workflowEvents, type DemoState, type View, type WorkspaceSelection } from "./system.data";
+import { analyticsPeriods, enquiry, stages, workflowEvents, type DemoState, type View, type WorkspaceSelection } from "./system.data";
 import styles from "./SystemDiagram.module.css";
 
 const WorkspaceViews = lazy(() => import("./WorkspaceViews"));
@@ -33,6 +33,7 @@ const wiredPaths = [
 
 const motionQuery = "(prefers-reduced-motion: reduce)";
 const headerClearance = 104;
+const loopHold = 3200;
 const getServerSnapshot = () => false;
 
 function subscribeToMotion(callback: () => void) {
@@ -49,8 +50,9 @@ function subscribeToVisibility(callback: () => void) {
 const prefersReducedMotion = () => window.matchMedia(motionQuery).matches;
 const isPageVisible = () => document.visibilityState === "visible";
 
-function WorkflowView({ step, running, id, headingId, open }: {
+function WorkflowView({ step, reached, running, id, headingId, open }: {
   step: number;
+  reached: number;
   running: boolean;
   id: string;
   headingId: string;
@@ -58,6 +60,8 @@ function WorkflowView({ step, running, id, headingId, open }: {
 }) {
   const completed = step === stages.complete;
   const event = workflowEvents[step - 1];
+  const recent = analyticsPeriods["7 days"].enquiries;
+  const enquiries = recent.reduce<number>((total, value) => total + value, Number(reached >= stages.analytics));
 
   return <>
     <div className={styles.overviewHeader}>
@@ -88,13 +92,20 @@ function WorkflowView({ step, running, id, headingId, open }: {
       {nodes.map(({ id: nodeId, title, Icon, stage, through, label, pending, detail }, index) => {
         const status = step > through ? "Done" : step >= stage ? "Processing" : "Ready";
         const source = `${id}-node-${nodeId}`;
-        return <button key={nodeId} id={source} type="button" className={`${styles.node} ${styles[nodeId]}`} data-active={status === "Processing"} aria-labelledby={`${source}-name`} aria-describedby={`${source}-status ${source}-detail`} onClick={() => open(nodeId, source)}>
+        return <button key={nodeId} id={source} type="button" className={`${styles.node} ${styles[nodeId]}`} data-active={status === "Processing"} onClick={() => open(nodeId, source)}>
           <span className={styles.nodeTop}>
             <span className={styles.nodeIcon}><Icon size={17} aria-hidden="true" /></span>
-            <span id={`${source}-status`} className={styles.nodeStatus} data-status={status}>{status === "Done" && <Check size={12} />}{status}</span>
+            <span className={styles.nodeStatus} data-status={status}>{status === "Done" && <Check size={12} aria-hidden="true" />}{status}</span>
           </span>
-          <span id={`${source}-name`} className={styles.nodeName}>{title} <ChevronRight size={15} aria-hidden="true" /></span>
-          <span id={`${source}-detail`} className={styles.nodeDetail}>{step >= stage ? detail : pending}</span>
+          <span className={styles.nodeName}>{title} <ChevronRight size={15} aria-hidden="true" /></span>
+          <span className={styles.nodeDetail}>{step >= stage ? detail : pending}</span>
+          {nodeId === "crm" && <span className={styles.nodePreview}><strong>{reached >= stages.crm ? 2 : 1}</strong> Open leads</span>}
+          {nodeId === "analytics" && <span className={styles.nodePreview}>
+            <strong>{enquiries}</strong> Enquiries · 7 days
+            <span className={styles.miniBars} aria-hidden="true">
+              {recent.map((value, i) => <i key={i} style={{ height: `${(value + Number(i === recent.length - 1 && reached >= stages.analytics)) * 2}px` }} />)}
+            </span>
+          </span>}
           <span className={styles.mobileStep}>{index + 1}. {label}</span>
         </button>;
       })}
@@ -103,7 +114,7 @@ function WorkflowView({ step, running, id, headingId, open }: {
     <div className={styles.run}>
       <span className={styles.runIcon} data-completed={completed}>{completed ? <Check size={16} /> : <AudioLines size={17} />}</span>
       <div className={styles.runText}>
-        <strong aria-live={completed ? "polite" : "off"}>{event?.title ?? "Ready to process enquiry"}</strong>
+        <strong>{event?.title ?? "Ready to process enquiry"}</strong>
         <span>{enquiry.company} · {enquiry.project}</span>
       </div>
       <div className={styles.progress} role="progressbar" aria-label="Workflow progress" aria-valuemin={0} aria-valuemax={stages.complete} aria-valuenow={step}>
@@ -114,11 +125,12 @@ function WorkflowView({ step, running, id, headingId, open }: {
   </>;
 }
 
-function WorkspaceScene({ headingId, reducedMotion, children, ref }: { headingId: string; reducedMotion: boolean; children: ReactNode; ref?: Ref<HTMLElement> }) {
+function WorkspaceScene({ headingId, reducedMotion, panel, children, ref }: { headingId: string; reducedMotion: boolean; panel: boolean; children: ReactNode; ref?: Ref<HTMLElement> }) {
   const present = useIsPresent();
   return <motion.section
     ref={ref}
     className={styles.view}
+    data-panel={panel || undefined}
     aria-labelledby={headingId}
     aria-hidden={present ? undefined : true}
     inert={!present}
@@ -146,6 +158,8 @@ function WorkspacePanel({ headingId, title, close, children }: { headingId: stri
 export function SystemDiagram() {
   const id = useId();
   const monitor = useRef<HTMLDivElement>(null);
+  const workspaceRef = useRef<HTMLDivElement>(null);
+  const sceneRef = useRef<HTMLElement>(null);
   const dockButtons = useRef<Array<HTMLButtonElement | null>>([]);
   const returnTo = useRef("");
   const focusNext = useRef("");
@@ -160,19 +174,41 @@ export function SystemDiagram() {
   const reducedMotion = useSyncExternalStore(subscribeToMotion, prefersReducedMotion, getServerSnapshot);
   const visible = useSyncExternalStore(subscribeToVisibility, isPageVisible, getServerSnapshot);
   const inView = useInView(monitor, { amount: "some", margin: `-${headerClearance}px 0px 0px 0px` });
+  const [frameHeight, setFrameHeight] = useState<number | null>(null);
   const wantsPlay = playPreference ?? !reducedMotion;
-  const playing = wantsPlay && inView && visible && run.step < stages.complete;
+  const playing = wantsPlay && inView && visible;
   const activeModule = view === "automation" || view === "website" ? "workflow" : view;
   const title = dock.find(({ id: module }) => module === view)?.label ?? (view === "website" ? "Website" : "Automation");
   const headingId = `${id}-heading-${view}`;
 
   useEffect(() => {
     if (!playing) return;
+    // Loop the same enquiry: hold on the completed run, then start again without duplicating records.
     const timer = window.setTimeout(() => {
-      setRun(({ step, reached }) => ({ step: step + 1, reached: Math.max(reached, step + 1) }));
-    }, run.step === 0 ? 1050 : 1250);
+      setRun(({ step, reached }) => step >= stages.complete
+        ? { step: 0, reached }
+        : { step: step + 1, reached: Math.max(reached, step + 1) });
+    }, run.step >= stages.complete ? loopHold : run.step === 0 ? 1050 : 1250);
     return () => window.clearTimeout(timer);
   }, [playing, run.step]);
+
+  useEffect(() => {
+    // The workflow overview defines the frame; every other module renders inside the same height.
+    const workspace = workspaceRef.current;
+    const scene = sceneRef.current;
+    if (!workspace || !scene || view !== "workflow") return;
+    let width = -1;
+    const observer = new ResizeObserver(() => {
+      const { paddingTop, paddingBottom } = getComputedStyle(workspace);
+      const next = Math.ceil(scene.offsetHeight + parseFloat(paddingTop) + parseFloat(paddingBottom));
+      const widthChanged = scene.offsetWidth !== width;
+      width = scene.offsetWidth;
+      // Keep the tallest workflow state at this width so the loop never makes the page jump.
+      setFrameHeight((current) => current === null || widthChanged ? next : Math.max(current, next));
+    });
+    observer.observe(scene);
+    return () => observer.disconnect();
+  }, [view]);
 
   useEffect(() => {
     if (!focusNext.current) return;
@@ -229,8 +265,6 @@ export function SystemDiagram() {
     dockButtons.current[next]?.focus();
   }
 
-  const complete = run.step === stages.complete;
-
   return <div ref={monitor} className={styles.monitor} data-systems-experience onKeyDown={(event) => {
     if (event.key === "Escape" && !event.defaultPrevented && view !== "workflow") {
       event.preventDefault();
@@ -246,18 +280,18 @@ export function SystemDiagram() {
         <div className={styles.systemActions}>
           <span className={styles.demoLabel}>Demo</span>
           <div className={styles.playback}>
-            <button type="button" className={styles.iconButton} aria-label={wantsPlay && !complete ? "Pause workflow" : "Play workflow"} title={wantsPlay && !complete ? "Pause workflow" : "Play workflow"} onClick={() => complete ? replay() : setPlayPreference(!wantsPlay)}>
-              {wantsPlay && !complete ? <CirclePause size={17} /> : <Play size={16} />}
+            <button type="button" className={styles.iconButton} aria-label={wantsPlay ? "Pause workflow" : "Play workflow"} title={wantsPlay ? "Pause workflow" : "Play workflow"} onClick={() => setPlayPreference(!wantsPlay)}>
+              {wantsPlay ? <CirclePause size={17} /> : <Play size={16} />}
             </button>
             <button type="button" className={styles.iconButton} aria-label="Replay workflow" title="Replay workflow" onClick={replay}><RotateCcw size={16} /></button>
           </div>
         </div>
       </div>
 
-      <div className={styles.workspace} id={`${id}-workspace`}>
+      <div ref={workspaceRef} className={styles.workspace} id={`${id}-workspace`} data-framed={frameHeight !== null} style={frameHeight === null ? undefined : { "--frame-height": `${frameHeight}px` } as CSSProperties}>
         <AnimatePresence initial={false} mode="popLayout">
-          <WorkspaceScene key={view} headingId={headingId} reducedMotion={reducedMotion}>
-            {view === "workflow" ? <WorkflowView step={run.step} running={playing} id={id} headingId={headingId} open={open} /> :
+          <WorkspaceScene key={view} ref={view === "workflow" ? sceneRef : undefined} panel={view !== "workflow"} headingId={headingId} reducedMotion={reducedMotion}>
+            {view === "workflow" ? <WorkflowView step={run.step} reached={run.reached} running={playing} id={id} headingId={headingId} open={open} /> :
               <WorkspacePanel headingId={headingId} title={title} close={() => goToWorkflow()}>
                 <WorkspaceViews view={view} demo={{ reached: run.reached, reviewed, tasksDone }} selection={selection} select={(patch) => setSelection((current) => ({ ...current, ...patch }))} onReview={() => setReviewed((current) => !current)} onTask={(task) => setTasksDone((current) => current.includes(task) ? current.filter((value) => value !== task) : [...current, task])} open={open} />
               </WorkspacePanel>}

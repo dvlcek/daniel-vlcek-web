@@ -2,8 +2,8 @@ import { AboutPage } from "@/components/about/AboutPage";
 import { pageMetadata } from "@/lib/metadata";
 
 export const metadata = pageMetadata(
-  "About Daniel — Your Technical Partner",
-  "Meet Daniel VLKO and see how he works with business owners to find bottlenecks, build websites and connected systems, and plan for ongoing care.",
+  "About Daniel",
+  "Daniel VLKO designs, builds and maintains custom software and automation for growing businesses. Background, approach and how we work together.",
   "/about",
 );
 

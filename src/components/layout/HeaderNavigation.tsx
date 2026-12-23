@@ -106,7 +106,7 @@ export function HeaderNavigation({ workHref, launch = false, showBookingArrow = 
   }, [pathname]);
 
   return (
-    <header className={styles.header} data-compact={compact}>
+    <header className={styles.header} data-compact={compact} data-home={pathname === "/" && !launch}>
       <Container>
         <div className={`${styles.bar} flex items-center justify-between text-white`}>
           {/* Brand */}
@@ -122,6 +122,7 @@ export function HeaderNavigation({ workHref, launch = false, showBookingArrow = 
               transition-opacity
               duration-200
               hover:opacity-75
+              lg:justify-self-start
             "
           >
             <BrandLogo className="w-32 max-w-full sm:w-36" />
@@ -182,7 +183,7 @@ export function HeaderNavigation({ workHref, launch = false, showBookingArrow = 
             })}
           </nav>
 
-          <div className="flex shrink-0 items-center gap-2">
+          <div className="flex shrink-0 items-center gap-2 lg:justify-self-end">
           <button
             ref={menuButtonRef}
             type="button"
@@ -199,7 +200,7 @@ export function HeaderNavigation({ workHref, launch = false, showBookingArrow = 
           <Link
             href="/contact" data-contact-source="header"
             aria-current={pathname === "/contact" ? "page" : undefined}
-            className={`${styles.barLink} button-secondary
+            className={`${styles.barLink} ${styles.bookingLink} button-secondary
               group
               hidden lg:flex
               min-h-11

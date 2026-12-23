@@ -1,0 +1,128 @@
+.surface {
+  position: relative;
+  isolation: isolate;
+  background: var(--marketing-bg-light);
+}
+
+/* Dark sections keep their own background; this only scopes the pattern layer. */
+.surfaceDark {
+  position: relative;
+  isolation: isolate;
+}
+
+.clip {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  clip-path: inset(0);
+  pointer-events: none;
+}
+
+.pattern {
+  position: fixed;
+  display: block;
+  height: auto;
+  color: var(--marketing-muted-light);
+  /* Full ink in the page gutter, only a trace of it behind the 1152px content. */
+  --ink: linear-gradient(to right, #000, rgb(0 0 0 / 0.3) max(0px, calc((100vw - 1152px) / 2)), transparent 92%);
+  mask-image: var(--ink);
+}
+
+.routes {
+  opacity: 0.19;
+  stroke-width: 1;
+  stroke-linejoin: round;
+}
+
+.nodes {
+  opacity: 0.24;
+}
+
+.accentNodes {
+  fill: var(--marketing-accent-on-light);
+  opacity: 0.24;
+}
+
+/* White ink on dark sections, tuned to the same visual weight as the light version. */
+.onDark .pattern {
+  color: var(--marketing-fg-dark);
+}
+
+.onDark .routes {
+  opacity: 0.12;
+}
+
+.onDark .nodes {
+  opacity: 0.16;
+}
+
+.onDark .accentNodes {
+  fill: var(--marketing-accent-on-dark);
+  opacity: 0.3;
+}
+
+.fadeIn {
+  mask-image: linear-gradient(to bottom, transparent 30%, #000 70%);
+}
+
+.fadeOut {
+  mask-image: linear-gradient(to bottom, #000 30%, transparent 70%);
+}
+
+.services {
+  top: 0;
+  right: 0;
+  width: min(45%, 33rem);
+  transform: scaleX(-1);
+}
+
+.workflow {
+  top: 7vh;
+  left: 0;
+  width: min(31%, 29rem);
+  mask-image:
+    var(--ink),
+    linear-gradient(to bottom, transparent, #000 14% 82%, transparent);
+  mask-composite: intersect;
+}
+
+.faqLeft,
+.faqRight {
+  top: 50%;
+  width: 18rem;
+  opacity: 0.76;
+  /* The ink must end within the gutter outside the 760px accordion. */
+  mask-image:
+    linear-gradient(to right, #000, transparent min(85%, calc((100vw - 760px) / 2 - 24px))),
+    linear-gradient(to bottom, transparent, #000 18% 82%, transparent);
+  mask-composite: intersect;
+}
+
+.faqLeft {
+  left: 0;
+  transform: translateY(-50%);
+}
+
+.faqRight {
+  right: 0;
+  transform: translateY(-50%) scaleX(-1);
+}
+
+.faqLeft .accentNodes,
+.faqRight .accentNodes {
+  display: none;
+}
+
+@media (max-width: 1023px) {
+  .faqLeft,
+  .faqRight {
+    display: none;
+  }
+}
+
+@media (max-width: 767px) {
+  .services,
+  .workflow {
+    opacity: 0.45;
+  }
+}

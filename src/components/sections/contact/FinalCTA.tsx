@@ -4,6 +4,7 @@ import { ArrowRight } from "lucide-react";
 
 import { MarketingReveal } from "@/components/site/MarketingReveal";
 import { Container } from "@/components/ui/Container";
+import { IntelligentSystemsPattern } from "@/components/pages/IntelligentSystemsPattern";
 import styles from "./FinalCTA.module.css";
 
 export function FinalCTA() {
@@ -13,6 +14,8 @@ export function FinalCTA() {
       aria-labelledby="closing-heading"
       className={styles.section}
     >
+      <IntelligentSystemsPattern placement="faqLeft" tone="dark" fade="out" />
+      <IntelligentSystemsPattern placement="faqRight" tone="dark" fade="out" />
       <MarketingReveal />
       <Container className={styles.container}>
         <div className={styles.layout}>
@@ -22,13 +25,13 @@ export function FinalCTA() {
               id="closing-heading"
               className={`section-heading ${styles.heading}`}
             >
-              Let&apos;s talk about{" "}
-              <span>what you need.</span>
+              Let’s fix what{" "}
+              <span>slows you down.</span>
             </h2>
 
             <p className={styles.description}>
-              Tell me what you want to build or what keeps slowing your team
-              down. We&apos;ll use the call to work out where to start.
+              Bring one problem your team faces every week, or an idea you want to
+              build. Together we’ll find the best place to start.
             </p>
 
             <div className={styles.actions}>
@@ -37,7 +40,7 @@ export function FinalCTA() {
                 data-contact-source="final-cta"
                 className={styles.primary}
               >
-                <span>Book a free 30-minute call</span>
+                <span>Book a strategy call</span>
 
                 <ArrowRight
                   size={18}
@@ -53,6 +56,7 @@ export function FinalCTA() {
                 hello@danielvlko.com
               </a>
             </div>
+            <p className={styles.note}>Free 30-minute call. No obligation.</p>
 
           </div>
         </div>

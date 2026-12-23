@@ -45,3 +45,5 @@ export const bookingConfig = {
   bufferBeforeMinutes: 0,
   bufferAfterMinutes: 15,
 } as const satisfies BookingConfig;
+
+export const bookingAvailabilityUrl = `/api/booking/availability?days=${bookingConfig.bookingHorizonDays}`;

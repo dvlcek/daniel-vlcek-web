@@ -1,12 +1,9 @@
 .section {
-  --faq-bg: var(--marketing-bg-light);
   --faq-fg: var(--marketing-fg-light);
   --faq-muted: var(--marketing-muted-light);
   --faq-accent: var(--marketing-accent-on-light);
   --faq-line: var(--marketing-line-light);
 
-  position: relative;
-  background: var(--faq-bg);
   color: var(--faq-fg);
   scroll-margin-top: 5rem;
 }
@@ -28,16 +25,16 @@
 }
 
 .heading {
-  margin: 0 0 clamp(28px, 4vw, 48px);
+  margin: 0 0 clamp(1.5rem, 3vw, 2.25rem);
   max-width: none;
 
   color: var(--faq-fg);
-  font-size: var(--marketing-type-section);
+  font-size: var(--marketing-type-editorial);
   font-weight: 500;
-  line-height: 1.08;
-  letter-spacing: -.045em;
-
+  line-height: var(--marketing-heading-leading);
+  letter-spacing: var(--marketing-heading-tracking);
   text-align: center;
+
   text-wrap: balance;
 }
 
@@ -63,8 +60,8 @@
   justify-content: space-between;
   gap: 24px;
 
-  min-height: 64px;
-  padding: 19px 0;
+  min-height: 60px;
+  padding: 15px 0;
 
   color: var(--faq-fg);
   cursor: pointer;
@@ -114,9 +111,56 @@
 }
 .icon::after {
   transform: translate(-50%, -50%) rotate(90deg);
+  transition: transform 360ms var(--marketing-ease);
 }
+/* The vertical bar turns flat: plus becomes minus. */
 .item[open] > .summary .icon::after {
-  display: none;
+  transform: translate(-50%, -50%) rotate(0deg);
+}
+
+.summary,
+.icon {
+  transition: color 200ms var(--marketing-ease);
+}
+
+/* Smooth disclosure where the browser can animate to auto height. */
+@supports (interpolate-size: allow-keywords) {
+  .item {
+    interpolate-size: allow-keywords;
+  }
+
+  .item::details-content {
+    block-size: 0;
+    overflow: clip;
+    transition:
+      block-size 420ms var(--marketing-ease),
+      content-visibility 420ms allow-discrete;
+  }
+
+  .item[open]::details-content {
+    block-size: auto;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .item[open] .answer {
+    animation: faq-answer 520ms var(--marketing-ease) both;
+  }
+}
+
+@keyframes faq-answer {
+  from {
+    opacity: 0;
+    translate: 0 -6px;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
+.item[open] > .summary {
+  color: var(--faq-accent);
 }
 
 /* Answer */
@@ -143,6 +187,10 @@
   .summary:hover {
     color: var(--faq-accent);
   }
+
+  .summary:hover .icon {
+    color: var(--faq-accent);
+  }
 }
 
 /* Keyboard accessibility */
@@ -158,18 +206,13 @@
 @media (max-width: 1023px) {
   .summary {
     gap: 16px;
-    padding-block: 17px;
-    min-height: 60px;
+    min-height: 56px;
   }
 }
 
 /* Mobile */
 
 @media (max-width: 767px) {
-  .container {
-    padding-block: 56px 64px;
-  }
-
   .question {
     font-size: 1rem;
   }

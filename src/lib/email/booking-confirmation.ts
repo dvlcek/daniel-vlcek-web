@@ -1,3 +1,4 @@
+import { siteConfig } from "@/lib/site";
 import { DateTime } from "luxon";
 import { BoundedResend as Resend } from "@/lib/email/client";
 
@@ -417,9 +418,9 @@ function buildHtml(
                   color:#aaa9a4;
                 "
               >
-                Daniel VLKO
+                ${escapeHtml(siteConfig.name)}
                 <br />
-                Software Developer &amp; Automation Architect
+                ${escapeHtml(siteConfig.role)}
                 <br />
                 danielvlko.com
               </td>
@@ -466,8 +467,8 @@ function buildText(
     "If something comes up, you can reschedule or cancel your booking here:",
     input.manageUrl,
     "",
-    "Daniel VLKO",
-    "Software Developer & Automation Architect",
+    siteConfig.name,
+    siteConfig.role,
     "danielvlko.com",
   ].join("\n");
 }

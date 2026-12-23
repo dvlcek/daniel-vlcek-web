@@ -1,5 +1,4 @@
 .section {
-  background: var(--marketing-bg-light);
   color: var(--marketing-fg-light);
   scroll-margin-top: 5rem;
   --process-accent: var(--marketing-accent-on-light);
@@ -10,7 +9,8 @@
 }
 .container { width: 100%; max-width: var(--marketing-container); margin-inline: auto; min-width: 0; }
 .header {
-  padding-top: clamp(52px, 6vw, 88px);
+  padding-top: clamp(2.5rem, 4vw, 3.5rem);
+  border-top: 1px solid var(--process-border);
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -19,9 +19,8 @@
   margin-bottom: clamp(32px, 4vw, 52px);
 }
 .header > div { min-width: 0; }
-.heading { margin: 0; max-width: none; font-size: var(--marketing-type-section); line-height: 1.08; letter-spacing: -.045em; text-wrap: balance; }
-.heading span { color: var(--process-accent); }
-.intro { margin: 0; max-width: 580px; color: var(--process-muted); line-height: 1.65; text-wrap: pretty; }
+.heading { margin: 0; max-width: none; font-size: var(--marketing-type-editorial); line-height: var(--marketing-heading-leading); letter-spacing: var(--marketing-heading-tracking); text-wrap: balance; }
+.heading span { display: inline-block; color: var(--process-accent); text-wrap: balance; }
 .steps {
   --step-gap: clamp(16px, 2vw, 28px);
   display: grid;
@@ -33,68 +32,58 @@
 }
 .step { position: relative; min-width: 0; display: flex; flex-direction: column; text-align: center; }
 .step:not(:last-child)::after {
-  /* Half the icon group plus 10px of clearance on both ends. */
-  --connector-offset: 63px;
+  /* Half the icon plus clearance on both ends. */
+  --connector-offset: 37px;
   content: "";
   position: absolute;
   inset-block-start: 16px;
   inset-inline-start: calc(50% + var(--connector-offset));
   inset-inline-end: calc(var(--connector-offset) - 50% - var(--step-gap));
-  border-block-start: 1px dashed var(--process-connector);
+  border-block-start: 1px solid var(--process-connector);
   pointer-events: none;
 }
-.number { display: block; margin-top: 18px; color: var(--process-muted); font-size: .875rem; line-height: 1.2; font-weight: 500; font-variant-numeric: tabular-nums; }
+.marker { display: none; }
 .stepBody { min-width: 0; }
 .diagram {
   display: flex;
   justify-content: center;
   align-items: center;
-  gap: 12px;
-}
-.diagramResult {
   color: var(--process-accent);
-  transition: transform 240ms var(--process-ease);
 }
-.diagramArrow {
-  color: var(--process-muted);
-  transition: color 200ms var(--process-ease);
-}
-.stepTitle { margin: 6px 0 0; font-size: clamp(1.25rem, 1.7vw, 1.5rem); line-height: 1.2; font-weight: 500; letter-spacing: -.03em; }
+.stepTitle { margin: 20px 0 0; font-size: clamp(1.25rem, 1.7vw, 1.5rem); line-height: 1.2; font-weight: 500; letter-spacing: -.03em; }
 .stepDescription { margin: 10px auto 0; max-width: 24ch; color: var(--process-muted); font-size: .9375rem; line-height: 1.65; text-wrap: pretty; }
-.closing { display: flex; align-items: center; justify-content: center; gap: clamp(16px, 3vw, 32px); margin-top: clamp(32px, 4vw, 48px); padding: 24px 0 clamp(52px, 6vw, 88px); border-top: 1px solid var(--process-border); }
+.closing { display: flex; align-items: center; justify-content: center; gap: clamp(16px, 3vw, 32px); margin-top: clamp(32px, 4vw, 48px); padding: 24px 0 var(--marketing-section-space); border-top: 1px solid var(--process-border); }
 .closingCopy { min-width: 0; }
 .closingCopy h3 { margin: 0; font-size: clamp(1.125rem, 1.8vw, 1.375rem); line-height: 1.3; font-weight: 500; letter-spacing: -.025em; }
 .cta { display: inline-flex; align-items: center; justify-content: center; gap: 16px; min-height: var(--marketing-button-height); flex-shrink: 0; border-radius: var(--marketing-radius-pill); background: var(--marketing-fg-light); color: #fff; text-align: center; text-decoration: none; }
 .cta svg { flex-shrink: 0; }
 .cta:focus-visible { outline: 2px solid var(--process-accent); outline-offset: 4px; }
 @media (hover: hover) and (pointer: fine) {
-  .step:hover .diagramArrow { color: var(--process-accent); }
-  .step:hover .diagramResult { transform: translateX(3px); }
   .cta:hover { background: #1c2831; }
 }
 @media (max-width: 1023px) {
   .steps {
-    --step-gap: 28px;
-    --number-column: 28px;
+    --step-gap: 22px;
+    --marker-column: 28px;
     grid-template-columns: minmax(0, 1fr);
     max-width: 560px;
     margin-inline: auto;
   }
   .step {
     display: grid;
-    grid-template-areas: "number diagram" ". body";
-    grid-template-columns: var(--number-column) minmax(0, 1fr);
+    grid-template-areas: "marker diagram" ". body";
+    grid-template-columns: var(--marker-column) minmax(0, 1fr);
     gap: 10px 16px;
     text-align: left;
   }
   .step:not(:last-child)::after {
     inset-block: 29px calc(-1 * var(--step-gap) - 3px);
-    inset-inline: calc((var(--number-column) - 1px) / 2) auto;
+    inset-inline: calc((var(--marker-column) - 1px) / 2) auto;
     border-block-start: 0;
-    border-inline-start: 1px dashed var(--process-connector);
+    border-inline-start: 1px solid var(--process-connector);
   }
   .diagram { grid-area: diagram; justify-content: flex-start; }
-  .number { grid-area: number; align-self: center; margin-top: 0; color: var(--process-accent); text-align: center; }
+  .marker { display: block; grid-area: marker; place-self: center; width: 9px; height: 9px; border-radius: 50%; background: var(--process-accent); }
   .stepBody { grid-area: body; }
   .stepTitle { margin-top: 0; }
   .stepDescription { margin: 6px 0 0; max-width: none; }
@@ -106,8 +95,4 @@
 }
 @media (max-width: 359px) {
   .cta { width: 100%; padding-inline: 16px; }
-}
-@media (prefers-reduced-motion: reduce) {
-  .diagramArrow, .diagramResult { transition: none; }
-  .step:hover .diagramResult { transform: none; }
 }

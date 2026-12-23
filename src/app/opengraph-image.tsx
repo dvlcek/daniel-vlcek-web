@@ -2,9 +2,9 @@ import {
   createSocialImage,
   socialImageSize,
 } from "@/lib/social-image";
+import { siteConfig } from "@/lib/site";
 
-export const alt =
-  "Daniel VLKO — Software Developer & Automation Architect";
+export const alt = siteConfig.title;
 
 export const size =
   socialImageSize;

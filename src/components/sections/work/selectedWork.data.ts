@@ -51,7 +51,7 @@ export const featuredCaseStudy: WorkCaseStudy = {
   title: "Daniel VLKO",
 
   subtitle:
-    "A technology studio website combining custom design, purposeful motion and an integrated discovery experience.",
+    "My own website, designed to explain how I work and give business owners a clear way to start a conversation.",
 
   description:
     "A custom-developed website designed around clear service positioning, responsive experiences, performance and a distinctive visual identity.",

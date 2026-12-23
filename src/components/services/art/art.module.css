@@ -1,0 +1,56 @@
+/* Interface drawings for the service pages. Colours come from the DrawOnEnter tone. */
+.art.art { stroke-width: 1.5; }
+
+.text, .strong, .small, .accentText { stroke: none; font-family: inherit; font-size: 13px; letter-spacing: -.01em; }
+.text { fill: var(--art-text); }
+.strong { fill: var(--art-text); font-size: 15px; font-weight: 600; }
+.small { fill: var(--art-muted); }
+.accentText { fill: var(--draw-accent); font-weight: 600; }
+
+.art { --art-text: #f5f3ef; --art-muted: #b6bec5; }
+.onLight { --art-text: #071017; --art-muted: #52616d; }
+
+.raised { fill: #111a20; stroke: var(--draw-line); }
+.onLight .raised { fill: #f6f3ee; }
+.solid { fill: var(--marketing-accent); stroke: none; }
+.solidText { stroke: none; fill: var(--marketing-button-fg); font-size: 13px; font-weight: 600; }
+.wash { fill: color-mix(in srgb, var(--draw-accent) 14%, var(--draw-fill)); stroke: var(--draw-accent); }
+
+/* Wide scenes shrink on phones, so their labels grow to stay readable. */
+@media (width < 40rem) {
+  .scene :is(.text, .small, .accentText, .solidText) { font-size: 16.5px; }
+  .scene .strong { font-size: 18px; }
+}
+
+/* The workflow has a horizontal and a vertical drawing. */
+.tall { max-width: 26rem; margin-inline: auto; }
+.wide.wide { display: none; }
+@media (min-width: 56.25rem) {
+  .wide.wide { display: block; }
+  .tall.tall { display: none; }
+}
+
+/* Layers light up with the matching text. */
+.plate { transition: stroke 260ms var(--marketing-ease), fill 260ms var(--marketing-ease); }
+
+.pulse { stroke: var(--marketing-accent); stroke-width: 3; opacity: 0; }
+
+@media (prefers-reduced-motion: no-preference) {
+  /* A short light runs along each connection twice, then the drawing rests. */
+  [data-entered] .pulse {
+    stroke-dasharray: .1 2;
+    animation: pulse 1100ms cubic-bezier(.45, 0, .55, 1) var(--pulse-delay, 0ms) 2 both;
+  }
+  [data-entered] .settle { animation: settle 700ms var(--marketing-ease) var(--pulse-delay, 0ms) backwards; }
+
+  @keyframes pulse {
+    0% { opacity: 0; stroke-dashoffset: .1; }
+    15%, 80% { opacity: 1; }
+    100% { opacity: 0; stroke-dashoffset: -1; }
+  }
+  @keyframes settle { from { opacity: 0; } }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .plate { transition: none; }
+}

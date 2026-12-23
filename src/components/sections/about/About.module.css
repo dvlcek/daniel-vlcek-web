@@ -1,5 +1,5 @@
 .section {
-  background: radial-gradient(ellipse at 65% 0%, #101b24 0%, transparent 62%), var(--marketing-bg-dark);
+  background: #0a1117;
   color: var(--marketing-fg-dark);
   scroll-margin-top: 5rem;
 }
@@ -9,8 +9,7 @@
 .content, .portrait { min-width: 0; }
 .portrait { width: min(100%, 420px); justify-self: center; }
 
-.eyebrow { color: var(--marketing-accent-on-dark); }
-.heading { max-width: 19ch; margin-top: .65rem; font-size: var(--marketing-type-editorial); text-wrap: balance; }
+.heading { max-width: none; margin-top: 0; font-size: var(--marketing-type-editorial); text-wrap: balance; }
 .copy {
   max-width: 61ch;
   margin-top: var(--marketing-intro-gap);
@@ -20,17 +19,6 @@
   text-wrap: pretty;
 }
 .copy p + p { margin-top: .7rem; }
-
-.principles {
-  display: grid;
-  gap: .45rem 1rem;
-  margin: 1.25rem 0 0;
-  padding: .8rem 0 0;
-  border-top: 1px solid var(--marketing-line-dark);
-  list-style: none;
-}
-.principles li { display: flex; align-items: center; gap: .6rem; padding-block: .2rem; font-size: .9rem; }
-.principles svg { color: var(--marketing-accent-on-dark); flex: none; }
 
 .aboutLink {
   display: inline-flex;
@@ -44,12 +32,12 @@
 .aboutLink:hover { color: var(--marketing-accent-on-dark); }
 .aboutLink:focus-visible { outline: 2px solid var(--marketing-accent-on-dark); outline-offset: 4px; }
 
+@media (width < 768px) {
+  .portrait { width: min(100%, 20rem); justify-self: start; }
+}
+
 @media (min-width: 768px) {
   .layout { grid-template-columns: minmax(0, .8fr) minmax(0, 1fr); align-items: center; }
   .content { grid-area: 1 / 2; }
   .portrait { grid-area: 1 / 1; justify-self: start; }
-}
-
-@media (min-width: 1120px) {
-  .principles { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }

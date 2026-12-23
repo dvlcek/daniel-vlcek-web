@@ -9,7 +9,7 @@ export function System() {
       <MarketingReveal />
       <Container className={styles.container}>
         <p className={styles.intro} data-marketing-reveal="intro">
-          See how a <span>website enquiry</span> reaches the right team, triggers a follow-up draft and updates reporting.
+          Watch one <span>website enquiry</span> go from form to follow-up.
         </p>
         <div className={styles.display}>
           <SystemDiagram />

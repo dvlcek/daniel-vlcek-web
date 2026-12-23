@@ -1,0 +1,42 @@
+.home .label {
+  color: var(--marketing-muted-dark);
+  font-size: 0.75rem;
+  letter-spacing: var(--marketing-eyebrow-tracking);
+}
+
+.home .body {
+  font-size: 0.75rem;
+}
+
+.home .link {
+  font-size: 0.8125rem;
+  overflow-wrap: anywhere;
+  word-break: normal;
+}
+
+.home .link {
+  text-decoration-line: underline;
+  text-decoration-color: transparent;
+  text-underline-offset: 0.24em;
+  transition: text-decoration-color 240ms var(--marketing-ease);
+}
+
+.home .link:hover {
+  text-decoration-color: currentColor;
+}
+
+@media (width < 640px) {
+  .home .grid {
+    grid-template-columns: minmax(0, 0.75fr) minmax(0, 1.25fr);
+    gap: 1.5rem 1rem;
+  }
+
+  .home .grid > :first-child,
+  .home .grid > :last-child {
+    grid-column: 1 / -1;
+  }
+
+  .home .explore {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

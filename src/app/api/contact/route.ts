@@ -906,7 +906,7 @@ danielvlko.com
                   line-height:1.5;
                 "
               >
-                Daniel VLKO
+                ${escapeHtml(siteConfig.name)}
               </div>
 
               <div
@@ -917,8 +917,7 @@ danielvlko.com
                   line-height:1.5;
                 "
               >
-                Software Developer &amp;
-                Automation Architect
+                ${escapeHtml(siteConfig.role)}
               </div>
 
               <div
@@ -982,8 +981,8 @@ ${normalizedBookingUrl}
     : ""
 }
 
-Daniel VLKO
-Software Developer & Automation Architect
+${siteConfig.name}
+${siteConfig.role}
 
 danielvlko.com
     `.trim();

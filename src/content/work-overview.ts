@@ -1,61 +1,72 @@
+import { getService } from "./services";
+
 type WorkOverview = {
+  ownership: string;
   discipline: string;
-  headline: string;
   description: string;
-  pillars?: { title: string; description: string }[];
+  /** What happens in practice, condensed from the approved case study. */
+  steps?: { title: string; description: string }[];
   cta: string;
   layout?: "featured" | "platform";
 };
 
 export const workOverview: Partial<Record<string, WorkOverview>> = {
   "mini-sklady": {
-    discipline: "Web Development / Business Automation",
-    headline: "From online reservation to digital access.",
-    description: "A connected system bringing storage reservations, recurring billing and customer access into one digital experience.",
+    ownership: "Client project",
+    discipline: "Self-storage · Live platform",
+    description: "The owners started with a business idea and no systems at all. Now customers rent online and the monthly routine runs on its own, with one admin system behind it.",
+    steps: [
+      { title: "Reserve", description: "The customer picks a unit and a start date online, without an account." },
+      { title: "Pay", description: "Billing starts on the first rental day and repeats every month." },
+      { title: "Get in", description: "Once the payment is confirmed, the access code arrives." },
+      { title: "Stay in control", description: "The owner sees units, contracts and payments in one place." },
+    ],
     cta: "Explore the system",
     layout: "featured",
   },
   "pokracuj-studio": {
-    discipline: "Web Development / Creative Direction",
-    headline: "A website built around recording enquiries.",
-    description: "An established recording studio gained its own website and a dedicated channel for customer inquiries and booking requests, with analytics to track website activity.",
+    ownership: "Client project",
+    discipline: "Recording studio · Live website",
+    description: "The studio was known on Instagram but had no website of its own. Now musicians can look around, check prices and request a session on one page. Each request reaches the studio sorted by purpose.",
     cta: "View case study",
+    layout: "featured",
+  },
+  "vlko-finance": {
+    ownership: "My own product",
+    discipline: "Invoicing & finance · Live in Slovakia",
+    description: "I designed it, built it and run it. A client accepts a quote online, the quote becomes an invoice, and at the end of the month the accountant gets one package.",
+    steps: [
+      { title: "Quote", description: "The client opens a link and accepts the offer online." },
+      { title: "Invoice", description: "The details carry over. Nobody types them again." },
+      { title: "Payment", description: "The owner sees what’s paid and what’s overdue." },
+      { title: "Accountant", description: "Documents and tables leave in one download." },
+    ],
+    cta: "See how I built it",
+    layout: "featured",
+  },
+  "vlko-business-os": {
+    ownership: "My own system",
+    discipline: "VLKO Ventures · In active development",
+    description: "I built it around how my own company works: leads, clients, projects, automations and a portal for every client. It’s also the clearest example of what I can build around yours.",
+    cta: "Look inside",
   },
   "ai-automation-systems": {
-    discipline: "AI / Business Automation",
-    headline: "From research to qualified leads in the CRM.",
-    description: "VLKO Ventures’ internal system organizes research, applies consistent qualification rules and lets staff approve opportunities before they enter the CRM.",
+    ownership: "Internal tool",
+    discipline: "VLKO Ventures · AI & automation",
+    description: "I built this for my own business. It collects the evidence, scores every opportunity by the same rules and catches repeats. Nothing enters the CRM until someone approves it.",
     cta: "Explore the workflow",
   },
   "intelligent-business-platform": {
-    discipline: "Custom Software / Business Systems",
-    headline: "Your entire business. Connected.",
-    description: "A custom platform that brings customer records, project delivery and client updates together in one workspace.",
-    pillars: [
-      { title: "Time", description: "Reduce repetitive administrative work." },
-      { title: "Control", description: "Maintain visibility across business operations." },
-      { title: "Intelligence", description: "Use connected information to support decisions." },
-      { title: "Growth", description: "Build a digital foundation that can evolve with the business." },
-    ],
+    ownership: "Demonstration build",
+    discipline: "Custom business system",
+    description: "This one shows what a system for your own company could look like: every job moves from first enquiry to delivery without leaving the workspace.",
     cta: "Discover the platform",
     layout: "platform",
   },
 };
 
-export const workServiceLinks = [
-  {
-    title: "Websites & digital experiences",
-    description: "Help customers find you, understand your services and get in touch.",
-    href: "/services/web-development",
-  },
-  {
-    title: "Business platforms & custom software",
-    description: "Keep customers, projects and responsibilities in one system built around your team.",
-    href: "/services/custom-software",
-  },
-  {
-    title: "AI & business automation",
-    description: "Automate routine steps so your team can spend more time on work that needs them.",
-    href: "/services/automation-ai",
-  },
-];
+export const workServiceLinks = ([
+  { slug: "custom-software", description: "Keep customers, projects and responsibilities in one system built around your team." },
+  { slug: "automation-ai", description: "Automate routine steps so your team can spend more time on work that needs them." },
+  { slug: "web-development", description: "Help customers find you, understand your services and get in touch." },
+] as const).map(({ slug, description }) => ({ title: getService(slug).name, description, href: `/services/${slug}` }));

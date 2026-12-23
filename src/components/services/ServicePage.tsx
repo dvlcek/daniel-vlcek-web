@@ -1,171 +1,191 @@
+import type { ReactNode } from "react";
+import Image from "next/image";
 import Link from "@/components/site/MarketingLink";
 import { ArrowRight } from "lucide-react";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { Container } from "@/components/ui/Container";
-import { enquiryWorkflowExample, services, type Service } from "@/content/services";
-import { legalContactEmail } from "@/lib/legal-details";
+import { IntelligentSystemsPattern } from "@/components/pages/IntelligentSystemsPattern";
+import patternStyles from "@/components/pages/IntelligentSystemsPattern.module.css";
+import { FinalCTA } from "@/components/sections/contact/FinalCTA";
+import faqStyles from "@/components/sections/faq/HomeFAQ.module.css";
+import { getPublishedProject } from "@/content/projects";
+import { getService, type Service, type ServiceSlug } from "@/content/services";
 import styles from "./ServicePage.module.css";
 
 export function ServiceContactLink() {
   return (
     <Link href="/contact" data-contact-source="services" className={`button-primary button-size button-text ${styles.primary}`}>
-      <span>Book a discovery call</span>
+      <span>Book a strategy call</span>
       <ArrowRight size={17} aria-hidden="true" className="button-arrow shrink-0" />
     </Link>
   );
 }
 
-export function ServiceNextStep() {
+/** Page frame. Each service composes its own sections inside it. */
+export function ServiceShell({ children }: { children: ReactNode }) {
   return (
-    <section aria-labelledby="next-step-heading" className={`section-space ${styles.dark}`}>
-      <Container>
-        <p className={`eyebrow ${styles.accent}`}>The next step</p>
-        <h2 id="next-step-heading" className="section-heading intro-gap">Start with the business problem.</h2>
-        <p className={`section-copy intro-gap ${styles.muted}`}>
-          Tell me what you want to build or improve and which tools you use today.
-          We will discuss your priorities and the most useful next step.
-        </p>
-        <div className="action-gap"><ServiceContactLink /></div>
-        <p className={`small-copy ${styles.expectation}`}>Free 30-minute discovery call. No obligation.</p>
-        <p className={`small-copy ${styles.expectation}`}>
-          Prefer email?{" "}
-          <a href={`mailto:${legalContactEmail}`} className={styles.textLink}>{legalContactEmail}</a>
-        </p>
+    <>
+      <Header />
+      <main id="main-content" tabIndex={-1} className={styles.page}>
+        {children}
+        <FinalCTA />
+      </main>
+      <Footer />
+    </>
+  );
+}
+
+export function ServiceHero({ service, title, lead, art, layout = "split" }: {
+  service: Service; title: ReactNode; lead: string; art: ReactNode; layout?: "split" | "stacked";
+}) {
+  return (
+    <section aria-labelledby="service-title" className={`${styles.hero} ${styles.dark} ${patternStyles.surfaceDark}`}>
+      <IntelligentSystemsPattern placement="services" tone="dark" />
+      <Container className={styles.container}>
+        <nav aria-label="Breadcrumb">
+          <ol className={styles.breadcrumbs}>
+            <li><Link href="/services">Services</Link></li>
+            <li aria-current="page">{service.name}</li>
+          </ol>
+        </nav>
+        <div className={styles[layout]}>
+          <div className={styles.heroCopy}>
+            <h1 id="service-title">{title}</h1>
+            <div>
+              <p className={styles.lead}>{lead}</p>
+              <ServiceContactLink />
+              <p className={styles.note}>Free 30-minute call. No obligation.</p>
+            </div>
+          </div>
+          <div className={styles.heroArt}>{art}</div>
+        </div>
       </Container>
     </section>
   );
 }
 
-export function ServicePage({ service }: { service: Service }) {
+export function Section({ id, title, intro, tone = "light", pattern, children }: {
+  id: string; title: ReactNode; intro?: string; tone?: "light" | "dark"; pattern?: "services" | "workflow"; children: ReactNode;
+}) {
+  const dark = tone === "dark";
   return (
-    <>
-      <Header />
-      <main id="main-content" tabIndex={-1} className={styles.page}>
-        <section aria-labelledby="service-title" className={styles.hero}>
-          <Container>
-            <nav aria-label="Breadcrumb">
-              <ol className={`small-copy ${styles.breadcrumbs}`}>
-                <li><Link href="/">Home</Link></li>
-                <li><Link href="/services">Services</Link></li>
-                <li aria-current="page">{service.name}</li>
-              </ol>
-            </nav>
-            <p className={`eyebrow ${styles.accent}`}>{service.name} / {service.outcome}</p>
-            <h1 id="service-title" className={`display-heading ${styles.heroTitle}`}>{service.title}</h1>
-            <p className={`section-copy ${styles.heroCopy}`}>{service.description}</p>
-            <div className="action-gap"><ServiceContactLink /></div>
-            <p className={`small-copy ${styles.expectation}`}>Free 30-minute discovery call. No obligation.</p>
-          </Container>
-        </section>
+    <section id={id} aria-labelledby={`${id}-heading`} className={`${styles.anchor} ${dark ? `${styles.dark} ${patternStyles.surfaceDark}` : patternStyles.surface}`}>
+      {pattern && <IntelligentSystemsPattern placement={pattern} tone={tone} />}
+      <Container className={`${styles.container} ${styles.section}`}>
+        <header className={styles.intro} data-marketing-reveal="intro">
+          <h2 id={`${id}-heading`} className={styles.heading}>{title}</h2>
+          {intro && <p>{intro}</p>}
+        </header>
+        {children}
+      </Container>
+    </section>
+  );
+}
 
-        <section aria-labelledby="problems-heading" className="section-space">
-          <Container className={styles.split}>
-            <div>
-              <p className={`eyebrow ${styles.accent}`}>When this helps</p>
-              <h2 id="problems-heading" className="section-heading intro-gap">Does this sound familiar?</h2>
-              <p className={`section-copy intro-gap ${styles.muted}`}>{service.problemIntro}</p>
-            </div>
-            <ul className={`body-copy ${styles.problemList}`}>{service.problems.map(problem => <li key={problem}>{problem}</li>)}</ul>
-          </Container>
-        </section>
+export function CaseStudy({ slug, title, points }: { slug: string; title: ReactNode; points: readonly string[] }) {
+  // Only a published, owner-approved client case study can appear here.
+  const published = getPublishedProject(slug);
+  const project = published && "editorial" in published && published.ownership === "client" ? published : undefined;
+  const image = project?.media[0];
+  if (!project || !image) return null;
+  return (
+    <section aria-labelledby="case-study-heading" className={`${styles.dark} ${patternStyles.surfaceDark}`}>
+      <Container className={`${styles.container} ${styles.section} ${styles.caseStudy}`}>
+        <figure data-marketing-reveal="project">
+          <Image src={image.src} alt={image.alt} width={image.width} height={image.height}
+            sizes="(min-width: 1280px) 660px, (min-width: 960px) 55vw, calc(100vw - 40px)" />
+        </figure>
+        <div>
+          <p className={styles.category}><span>Client project</span> · {project.name}</p>
+          <h2 id="case-study-heading" className={styles.subheading}>{title}</h2>
+          <ul className={styles.points} role="list">{points.map(point => <li key={point}>{point}</li>)}</ul>
+          <Link href={`/work/${project.slug}`} className={styles.textLink}>
+            Read the {project.name} case study<ArrowRight size={17} aria-hidden="true" />
+          </Link>
+        </div>
+      </Container>
+    </section>
+  );
+}
 
-        <section aria-labelledby="solution-heading" className={`section-space ${styles.dark}`}>
-          <Container>
-            <p className={`eyebrow ${styles.accent}`}>What I build</p>
-            <div className={`intro-gap ${styles.split}`}>
-              <h2 id="solution-heading" className="section-heading">{service.solutionTitle}</h2>
-              <p className={`section-copy ${styles.muted}`}>{service.solution}</p>
-            </div>
-            <h3 className="card-title content-gap">What the scope can include</h3>
-            <p className={`body-copy intro-gap ${styles.muted}`}>These are possible deliverables. Your project includes only the items we agree in scope.</p>
-            <dl className={styles.rows}>
-              {service.deliverables.map(item => (
-                <div key={item.title} className={styles.row}>
-                  <dt className="card-title card-title--small">{item.title}</dt>
-                  <dd className={`body-copy ${styles.muted}`}>{item.description}</dd>
-                </div>
-              ))}
-            </dl>
-            <p className={`body-copy intro-gap ${styles.muted}`}>{service.boundary}</p>
-            <div className="action-gap">
-              <Link href="/contact" data-contact-source="services" className={`button-secondary button-text ${styles.textLink}`}>Discuss your project scope</Link>
-            </div>
-          </Container>
-        </section>
+/** Delivery steps that run on into what happens after launch. */
+export function Partnership({ service, title, after, layout }: {
+  service: Service; title: ReactNode; layout: "line" | "column";
+  after: { title: string; text: string; items: readonly { title: string; description: string }[] };
+}) {
+  return (
+    <Section id="process" title={title} pattern="workflow">
+      <div className={styles[layout]}>
+        <ol className={styles.steps} role="list">
+          {service.process.map(step => (
+            <li key={step.title} data-marketing-reveal="step"><h3>{step.title}</h3><p>{step.description}</p></li>
+          ))}
+        </ol>
+        <div className={styles.after} data-marketing-reveal="detail">
+          <div>
+            <h3 className={styles.subheading}>{after.title}</h3>
+            <p>{after.text}</p>
+          </div>
+          <dl>
+            {after.items.map(item => <div key={item.title}><dt>{item.title}</dt><dd>{item.description}</dd></div>)}
+          </dl>
+        </div>
+      </div>
+    </Section>
+  );
+}
 
-        {service.slug === "automation-ai" && (
-          <section id={enquiryWorkflowExample.id} aria-labelledby="workflow-example-heading" className={`section-space ${styles.example}`}>
-            <Container>
-              <p className={`eyebrow ${styles.accent}`}>Illustrative workflow</p>
-              <h2 id="workflow-example-heading" className="section-heading intro-gap">{enquiryWorkflowExample.title}</h2>
-              <p className={`section-copy intro-gap ${styles.muted}`}>{enquiryWorkflowExample.summary}</p>
-              <ol className={`${styles.steps} ${styles.exampleSteps}`} role="list">
-                {enquiryWorkflowExample.steps.map(step => (
-                  <li key={step.title} className={styles.step}>
-                    <h3 className="card-title card-title--small">{step.title}</h3>
-                    <p className={`body-copy ${styles.muted}`}>{step.description}</p>
-                  </li>
-                ))}
-              </ol>
-            </Container>
-          </section>
-        )}
+export function Engagement({ service, title, tone = "dark" }: { service: Service; title: ReactNode; tone?: "light" | "dark" }) {
+  return (
+    <section aria-labelledby="cooperation-heading" className={tone === "dark" ? `${styles.dark} ${patternStyles.surfaceDark}` : patternStyles.surface}>
+      <IntelligentSystemsPattern placement="services" tone={tone} />
+      <Container className={`${styles.container} ${styles.section} ${styles.engagement}`}>
+        <div data-marketing-reveal="intro">
+          <h2 id="cooperation-heading" className={styles.heading}>{title}</h2>
+          <p className={styles.price}>{service.startingPrice}</p>
+          <p className={styles.note}>Excludes VAT where applicable. We agree the deliverables, price, timing and responsibilities before work starts. Ongoing work has its own agreement.</p>
+        </div>
+        <div>
+          <dl className={styles.options}>
+            {service.engagements.map(item => <div key={item.title}><dt>{item.title}</dt><dd>{item.description}</dd></div>)}
+          </dl>
+          <p className={styles.note}>{service.boundary}</p>
+        </div>
+      </Container>
+    </section>
+  );
+}
 
-        <section aria-labelledby="process-heading" className="section-space">
-          <Container>
-            <p className={`eyebrow ${styles.accent}`}>How we work</p>
-            <h2 id="process-heading" className="section-heading intro-gap">Understand first. Build with a clear scope.</h2>
-            <ol className={styles.steps}>
-              {service.process.map((step, index) => (
-                <li key={step.title} className={styles.step}>
-                  <span aria-hidden="true" className={`eyebrow ${styles.accent}`}>0{index + 1}</span>
-                  <h3 className="card-title card-title--small">{step.title}</h3>
-                  <p className={`body-copy ${styles.muted}`}>{step.description}</p>
-                </li>
-              ))}
-            </ol>
-          </Container>
-        </section>
-
-        <section aria-labelledby="cooperation-heading" className={`section-space ${styles.dark}`}>
-          <Container>
-            <p className={`eyebrow ${styles.accent}`}>Cooperation options</p>
-            <h2 id="cooperation-heading" className="section-heading intro-gap">Start at the right level.</h2>
-            <dl className={styles.rows}>
-              {service.engagements.map(item => (
-                <div key={item.title} className={styles.row}>
-                  <dt className="card-title card-title--small">{item.title}</dt>
-                  <dd className={`body-copy ${styles.muted}`}>{item.description}</dd>
-                </div>
-              ))}
-            </dl>
-            <p className={`body-copy intro-gap ${styles.muted}`}>Scope, cost, timing and responsibilities are agreed for each project. Any ongoing work requires a separate agreement.</p>
-          </Container>
-        </section>
-
-        <section aria-labelledby="faq-heading" className="section-space">
-          <Container>
-            <p className={`eyebrow ${styles.accent}`}>Practical questions</p>
-            <h2 id="faq-heading" className="section-heading intro-gap">Before we start.</h2>
-            <div className={styles.faq}>
-              {service.faqs.map(faq => (
-                <details key={faq.question}>
-                  <summary className="body-copy">{faq.question}</summary>
-                  <p className={`body-copy section-copy ${styles.muted}`}>{faq.answer}</p>
-                </details>
-              ))}
-            </div>
-            <nav aria-label="Other services" className={styles.related}>
-              {services.filter(item => item.slug !== service.slug).map(item => (
-                <Link key={item.slug} href={`/services/${item.slug}`} className={`button-text ${styles.textLink}`}>Explore {item.name.toLowerCase()}</Link>
-              ))}
-            </nav>
-          </Container>
-        </section>
-        <ServiceNextStep />
-      </main>
-      <Footer />
-    </>
+export function QuestionsAndNext({ service, related }: { service: Service; related: readonly { slug: ServiceSlug; reason: string }[] }) {
+  return (
+    <section aria-labelledby="faq-heading" className={`${faqStyles.section} ${patternStyles.surface}`}>
+      <IntelligentSystemsPattern placement="faqLeft" />
+      <IntelligentSystemsPattern placement="faqRight" />
+      <Container className={faqStyles.container}>
+        <div className={faqStyles.layout}>
+          <h2 id="faq-heading" className={`section-heading ${faqStyles.heading}`}>Good questions to ask first</h2>
+          <div className={faqStyles.accordion}>
+            {service.faqs.map(({ question, answer }) => (
+              <details key={question} name="service-faq" className={faqStyles.item}>
+                <summary className={faqStyles.summary}>
+                  <span className={faqStyles.question}>{question}</span>
+                  <span className={faqStyles.icon} aria-hidden="true" />
+                </summary>
+                <div className={faqStyles.answer}><p>{answer}</p></div>
+              </details>
+            ))}
+          </div>
+          <nav aria-label="Other services" className={styles.related}>
+            {related.map(({ slug, reason }) => (
+              <Link key={slug} href={`/services/${slug}`}>
+                <span>{reason}</span>
+                <strong>{getService(slug).name}<ArrowRight size={17} aria-hidden="true" /></strong>
+              </Link>
+            ))}
+          </nav>
+        </div>
+      </Container>
+    </section>
   );
 }

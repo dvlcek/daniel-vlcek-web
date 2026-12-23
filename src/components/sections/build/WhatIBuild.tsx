@@ -1,18 +1,21 @@
 ﻿import Link from "@/components/site/MarketingLink";
 import { Container } from "@/components/ui/Container";
+import { IntelligentSystemsPattern } from "@/components/pages/IntelligentSystemsPattern";
+import patternStyles from "@/components/pages/IntelligentSystemsPattern.module.css";
 import { ServiceShowcase } from "./ServiceShowcase";
 import styles from "./WhatIBuild.module.css";
 
 export function WhatIBuild() {
   return (
-    <section id="services" aria-labelledby="services-heading" className={styles.section}>
+    <section id="services" aria-labelledby="services-heading" className={`${styles.section} ${patternStyles.surface}`}>
+      <IntelligentSystemsPattern placement="services" />
       <Container className={styles.container}>
         <header className={styles.intro} data-marketing-reveal="intro">
           <h2 id="services-heading" className={styles.heading}>
-            Digital systems. <span>Real business impact.</span>
+            Three ways to <span>take work off your team.</span>
           </h2>
           <p className={styles.introCopy}>
-            Websites that bring in enquiries. Software and automation that make the work easier to deliver.
+            Start with what you need today. Add the rest when you’re ready.
           </p>
         </header>
         <ServiceShowcase />

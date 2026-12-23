@@ -7,6 +7,7 @@ import { BoundedResend as Resend } from "@/lib/email/client";
 import {
   createBookingIcs,
 } from "@/lib/booking/ics";
+import { siteConfig } from "@/lib/site";
 
 /* =========================================================
    TYPES
@@ -389,9 +390,9 @@ function buildHtml(
                   color:#aaa9a4;
                 "
               >
-                Daniel VLKO
+                ${escapeHtml(siteConfig.name)}
                 <br />
-                Software Developer &amp; Automation Architect
+                ${escapeHtml(siteConfig.role)}
                 <br />
                 danielvlko.com
               </td>
@@ -437,8 +438,8 @@ function buildText(
     "",
     "If you would like to choose another time, you can book a new discovery call through danielvlko.com.",
     "",
-    "Daniel VLKO",
-    "Software Developer & Automation Architect",
+    siteConfig.name,
+    siteConfig.role,
     "danielvlko.com",
   ].join(
     "\n",

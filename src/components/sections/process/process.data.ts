@@ -1,39 +1,29 @@
-import { Activity, ClipboardList, CodeXml, ListChecks, Map, MessagesSquare, MonitorCheck, Rocket, SlidersHorizontal, Workflow } from "lucide-react";
+import { Map, MessagesSquare, MonitorCheck, Search, SlidersHorizontal } from "lucide-react";
 
 export const processSteps = [
   {
-    number: "01",
-    title: "Discover",
-    description: "We discuss how you work today and agree on the problem to solve.",
-    from: MessagesSquare,
-    to: ListChecks,
+    title: "Understand",
+    description: "We look at how your business runs and where time gets lost.",
+    icon: MessagesSquare,
   },
   {
-    number: "02",
-    title: "Architect",
-    description: "We map how your tools will work together and agree on what to build first.",
-    from: Workflow,
-    to: Map,
+    title: "Prioritise",
+    description: "Together we choose the problem worth solving first.",
+    icon: Search,
   },
   {
-    number: "03",
+    title: "Plan",
+    description: "You get a clear scope, price and timeline before work starts.",
+    icon: Map,
+  },
+  {
     title: "Build",
-    description: "I build and test in milestones so you can review progress and give feedback.",
-    from: CodeXml,
-    to: MonitorCheck,
+    description: "Your team tries the system early, so it fits real work.",
+    icon: MonitorCheck,
   },
   {
-    number: "04",
-    title: "Launch",
-    description: "I verify the live system and walk you through how to run it.",
-    from: Rocket,
-    to: ClipboardList,
-  },
-  {
-    number: "05",
-    title: "Evolve",
-    description: "With an agreed support plan, I monitor the system and improve it as your needs change.",
-    from: Activity,
-    to: SlidersHorizontal,
+    title: "Improve",
+    description: "With a support plan, the system changes as your needs do.",
+    icon: SlidersHorizontal,
   },
 ] as const;
