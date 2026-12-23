@@ -6,6 +6,8 @@ import {
   PrismaClient,
 } from "@/generated/prisma/client";
 
+import { buildPoolConfig } from "@/lib/db-config";
+
 /* =========================================================
    GLOBAL PRISMA CACHE
 ========================================================= */
@@ -32,13 +34,7 @@ function createPrismaClient(): PrismaClient {
   }
 
   const adapter =
-    new PrismaPg({
-      connectionString,
-      connectionTimeoutMillis: 5000,
-      statement_timeout: 10_000,
-      max: 5,
-      idleTimeoutMillis: 30_000,
-    });
+    new PrismaPg(buildPoolConfig(connectionString));
 
   return new PrismaClient({
     adapter,
